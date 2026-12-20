@@ -288,6 +288,9 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
             </div>
           </div>
 
+          <button class="btn-sm primary" id="share-app-btn" style="width:100%;padding:11px 14px">📤 Chia sẻ link cho phụ huynh khác</button>
+          <p class="muted small center" id="share-app-msg" style="min-height:16px"></p>
+
           <details class="privacy-accordion">
             <summary>🛡️ Chính sách quyền riêng tư (Việt / English)</summary>
             ${PRIVACY_HTML}
@@ -440,6 +443,32 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
           renderDashboard();
         });
       });
+
+      const shareAppBtn = overlayEl.querySelector('#share-app-btn');
+      const shareAppMsg = overlayEl.querySelector('#share-app-msg');
+      if (shareAppBtn) {
+        shareAppBtn.addEventListener('click', () => {
+          const url = 'https://nck197.github.io/be-hoc-choi-cung-gau/app/';
+          hapticTap();
+          sfx('pop');
+          if (navigator.share) {
+            navigator
+              .share({
+                title: 'Bé học chơi cùng Gấu',
+                text: '18 trò chơi học chữ cái, số, toán & tiếng Anh song ngữ miễn phí cho bé 2–11 tuổi!',
+                url
+              })
+              .catch(() => {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(url)
+              .then(() => {
+                if (shareAppMsg) shareAppMsg.textContent = '✅ Đã sao chép link để dán vào Zalo / Messenger!';
+              })
+              .catch(() => {});
+          }
+        });
+      }
     }
   }
 

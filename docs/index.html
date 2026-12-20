@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bé học chơi cùng Gấu – Học song ngữ miễn phí cho bé 2–11 tuổi</title>
+  <meta name="description" content="18 trò chơi song ngữ Việt – Anh miễn phí, không quảng cáo, chơi ngay trên iPhone, iPad, Android và máy tính cho bé 2–11 tuổi.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bé học chơi cùng Gấu – 18 trò chơi song ngữ cho bé 2–11 tuổi">
+  <meta property="og:description" content="Bấm vào chơi ngay miễn phí! Học chữ cái, đếm số, màu sắc, toán, trí nhớ & 20 Sticker. Không quảng cáo, chơi được cả khi tắt mạng.">
+  <meta property="og:url" content="https://nck197.github.io/be-hoc-choi-cung-gau/">
+  <meta property="og:image" content="https://nck197.github.io/be-hoc-choi-cung-gau/share-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="./app/icons/icon-180.png">
   <link rel="icon" type="image/png" href="./app/icons/icon-192.png">
   <style>
@@ -101,7 +110,9 @@
 
       <div class="cta-row">
         <a class="btn" href="./app/">🎮 Mở ứng dụng &amp; chơi ngay</a>
+        <button type="button" class="btn alt" id="share-btn" style="border:0;cursor:pointer;font-size:17px;padding:13px 22px">📤 Chia sẻ link cho bạn bè</button>
       </div>
+      <p id="share-msg" style="margin:-10px 0 14px;font-weight:700;color:#15803d;font-size:14px;min-height:20px"></p>
 
       <div class="install-grid">
         <div class="guide-box">
@@ -139,5 +150,27 @@
       </div>
     </div>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('share-btn');
+      var msg = document.getElementById('share-msg');
+      var shareUrl = 'https://nck197.github.io/be-hoc-choi-cung-gau/app/';
+      var shareTitle = 'Bé học chơi cùng Gấu';
+      var shareText = 'Mời bé chơi 18 trò chơi học chữ cái, số, toán & tiếng Anh song ngữ miễn phí, không quảng cáo!';
+      btn.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            msg.textContent = '✅ Đã sao chép link! Bạn chỉ cần dán vào Zalo / Messenger để gửi cho mọi người.';
+          }).catch(function () {
+            window.prompt('Sao chép link để chia sẻ:', shareUrl);
+          });
+        } else {
+          window.prompt('Sao chép link để chia sẻ:', shareUrl);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
