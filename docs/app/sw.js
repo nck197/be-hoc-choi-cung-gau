@@ -1,13 +1,13 @@
 // Service Worker offline-first cho Bé học chơi cùng Gấu (Web/PWA trên iPhone & iPad)
-const CACHE = "behocchoi-pwa-v2-mxvwrllf";
+const CACHE = "behocchoi-pwa-v2-mxvwvcvo";
 const ASSETS = [
   "./",
   "./assets/index-CCcGNYGA.css",
-  "./assets/index-cJL37zbF.js",
-  "./assets/web-1QpKY6Ht.js",
-  "./assets/web-CU0hD5dO.js",
-  "./assets/web-DnPQor09.js",
-  "./assets/web-mdvotVC9.js",
+  "./assets/index-GWuCnjZB.js",
+  "./assets/web-BOjfGeI5.js",
+  "./assets/web-CKGEvFuy.js",
+  "./assets/web-CxYFOrhJ.js",
+  "./assets/web-C_gcaPA7.js",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -31,6 +31,20 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((resp) => {
+          if (resp && resp.status === 200) {
+            const copy = resp.clone();
+            caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          }
+          return resp;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

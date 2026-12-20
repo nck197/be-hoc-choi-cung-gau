@@ -42,8 +42,8 @@ export function filterSpeech(pairs, { keepEnglishWord = false } = {}) {
 }
 
 export const LANG_OPTIONS = [
-  { id: 'vi', flag: '🇻🇳', short: 'VI', label: 'Tiếng Việt' },
-  { id: 'en', flag: '🇺🇸', short: 'EN', label: 'English' },
+  { id: 'vi', flag: '🌐', short: 'VI', label: 'Tiếng Việt' },
+  { id: 'en', flag: '🌐', short: 'EN', label: 'English' },
   { id: 'both', flag: '🌐', short: 'VI+EN', label: 'Song ngữ' }
 ];
 

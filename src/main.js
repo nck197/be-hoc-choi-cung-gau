@@ -139,9 +139,9 @@ function setLanguage(nextLang) {
   store.updateSettings({ language: nextLang });
   const msg =
     nextLang === 'vi'
-      ? '🇻🇳 Đã chuyển sang Tiếng Việt'
+      ? '🌐 Đã chuyển sang Tiếng Việt'
       : nextLang === 'en'
-        ? '🇺🇸 Switched to English'
+        ? '🌐 Switched to English'
         : '🌐 Chế độ Song ngữ (Việt + Anh)';
   showToast(msg);
   refreshCurrentScreen();
@@ -164,7 +164,7 @@ function showAgeMenu() {
       <div class="lang-bar" role="group" aria-label="${ui.chooseLang}">
         ${LANG_OPTIONS.map(
           (opt) =>
-            `<button type="button" class="lang-chip ${lang === opt.id ? 'active' : ''}" data-set-lang="${opt.id}">${opt.flag} ${opt.label}</button>`
+            `<button type="button" class="lang-chip ${lang === opt.id ? 'active' : ''}" data-set-lang="${opt.id}">${opt.label}</button>`
         ).join('')}
       </div>
 
@@ -341,9 +341,9 @@ const parentCtrl = createParentController({
   onLanguageChange: (nextLang) => {
     const msg =
       nextLang === 'vi'
-        ? '🇻🇳 Đã chuyển sang Tiếng Việt'
+        ? '🌐 Đã chuyển sang Tiếng Việt'
         : nextLang === 'en'
-          ? '🇺🇸 Switched to English'
+          ? '🌐 Switched to English'
           : '🌐 Chế độ Song ngữ (Việt + Anh)';
     showToast(msg);
     refreshCurrentScreen();
