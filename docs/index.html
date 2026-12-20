@@ -3,33 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bé học chơi cùng Gấu – Ứng dụng học song ngữ cho trẻ em</title>
+  <title>Bé học chơi cùng Gấu – Học song ngữ miễn phí cho bé 2–11 tuổi</title>
+  <link rel="apple-touch-icon" href="./app/icons/icon-180.png">
+  <link rel="icon" type="image/png" href="./app/icons/icon-192.png">
   <style>
-    body { font-family: ui-rounded, -apple-system, "Segoe UI", system-ui, sans-serif; margin: 0; color: #3a2a1e; background: linear-gradient(180deg, #bfe6f5 0%, #eaf7fd 60%, #e5f5da 100%); min-height: 100vh; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 60px; }
-    .card { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 10px 28px rgba(58,42,30,.1); }
-    h1 { margin-top: 0; font-size: 32px; }
-    .badge { display: inline-block; background: #ffd24a; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; margin-bottom: 10px; }
-    ul { line-height: 1.7; padding-left: 20px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-    .btn { display: inline-block; text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 999px; background: #e8503a; color: #fff; }
-    .btn.alt { background: #fff3d6; color: #3a2a1e; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-rounded, -apple-system, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      color: #3a2a1e;
+      background: linear-gradient(180deg, #9ad8f4 0%, #bfe6f5 48%, #e5f5da 100%);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 56px; }
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(58,42,30,.12);
+    }
+    .hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .app-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 6px 16px rgba(58,42,30,.16);
+      flex: none;
+    }
+    .badge {
+      display: inline-block;
+      background: #ffd24a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: #e8503a;
+      color: #fff;
+      box-shadow: 0 5px 0 rgba(160, 40, 24, 0.25);
+    }
+    .btn.alt {
+      background: #fff4d6;
+      color: #3a2a1e;
+      font-size: 15px;
+      padding: 11px 18px;
+      box-shadow: 0 3px 0 rgba(58,42,30,.1);
+    }
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .guide-box {
+      background: #f5fbff;
+      border: 2px solid #d7eefb;
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+    .guide-box h2 { margin: 0 0 8px; font-size: 17px; }
+    .guide-box ol { margin: 0; padding-left: 20px; line-height: 1.65; font-size: 14.5px; }
+    ul.features { line-height: 1.7; padding-left: 20px; margin-top: 10px; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #f0e8df;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
-      <span class="badge">iPhone &amp; iPad · 100% Ngoại tuyến · Không quảng cáo</span>
-      <h1>🐻 Bé học chơi cùng Gấu</h1>
-      <p>Ứng dụng học tập song ngữ <strong>Tiếng Việt – Tiếng Anh</strong> an toàn cho trẻ em từ <strong>2 đến 11 tuổi</strong>, chia theo 5 nhóm tuổi phù hợp với từng giai đoạn phát triển.</p>
-      <ul>
-        <li>18 trò chơi giáo dục: Chữ cái A–Z, Đếm số, Màu sắc, Hình dạng, Lật thẻ trí nhớ, Ghép chữ, Toán cộng trừ nhân chia, Quy luật dãy số và Từ vựng tiếng Anh.</li>
-        <li>Hỗ trợ tối đa 4 hồ sơ bé, bộ sưu tập 20 Sticker thành tích và báo cáo tiến độ học cho phụ huynh.</li>
-        <li>Góc phụ huynh bảo vệ bằng Cổng phụ huynh (Parental Gate) với bộ hẹn giờ chơi thông minh.</li>
-        <li>Không thu thập dữ liệu cá nhân, không quảng cáo, hoạt động hoàn toàn ngoại tuyến.</li>
+      <div class="hero">
+        <img class="app-icon" src="./app/icons/icon-192.png" alt="Biểu tượng Bé học chơi cùng Gấu">
+        <div>
+          <span class="badge">Miễn phí 100% · Chạy Offline · Không quảng cáo</span>
+          <h1>Bé học chơi cùng Gấu</h1>
+          <p style="margin:6px 0 0;color:#6c5746">Học chữ cái, số đếm, toán &amp; tiếng Anh song ngữ cho bé 2–11 tuổi</p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn" href="./app/">🎮 Mở ứng dụng &amp; chơi ngay</a>
+      </div>
+
+      <div class="install-grid">
+        <div class="guide-box">
+          <h2>📱 Cài lên iPhone / iPad (như app thật)</h2>
+          <ol>
+            <li>Bấm nút <strong>Mở ứng dụng &amp; chơi ngay</strong> bằng trình duyệt <strong>Safari</strong>.</li>
+            <li>Chạm nút <strong>Chia sẻ (⬆️)</strong> ở thanh dưới cùng Safari.</li>
+            <li>Chọn <strong>Thêm vào Màn hình chính</strong> (<em>Add to Home Screen</em>) → bấm <strong>Thêm</strong>.</li>
+            <li>Mở biểu tượng 🐻 từ màn hình chính — chạy toàn màn hình &amp; không cần mạng!</li>
+          </ol>
+        </div>
+
+        <div class="guide-box">
+          <h2>🤖 Cài lên điện thoại Android</h2>
+          <ol>
+            <li>Bấm nút <strong>Mở ứng dụng &amp; chơi ngay</strong> bằng trình duyệt <strong>Chrome</strong>.</li>
+            <li>Chạm dấu <strong>⋮</strong> góc trên bên phải.</li>
+            <li>Chọn <strong>Thêm vào Màn hình chính</strong> hoặc <strong>Cài đặt ứng dụng</strong>.</li>
+            <li>Chơi mọi lúc mọi nơi kể cả khi không có Wi-Fi / 4G!</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 style="font-size:19px;margin-bottom:6px">✨ Điểm nổi bật</h2>
+      <ul class="features">
+        <li><strong>18 trò chơi giáo dục</strong> chia theo 5 nhóm tuổi (2–11 tuổi): Chữ cái A–Z, Đếm số, Màu sắc, Hình dạng, Lật thẻ trí nhớ, Ghép chữ, Toán cộng trừ nhân chia, Quy luật dãy số và Từ vựng tiếng Anh.</li>
+        <li><strong>Đa hồ sơ bé (tối đa 4 bé)</strong> cùng <strong>Sổ Sticker 20 huy hiệu</strong> và thống kê học tập riêng cho từng bé.</li>
+        <li><strong>Góc phụ huynh</strong> có phép tính xác thực người lớn, bộ hẹn giờ chơi thông minh, bật/tắt âm thanh và giao diện Sáng/Tối.</li>
+        <li><strong>An toàn tuyệt đối:</strong> Không quảng cáo, không đăng ký tài khoản, không thu thập dữ liệu trẻ em.</li>
       </ul>
-      <div class="links">
-        <a class="btn" href="./privacy.html">🛡️ Chính sách quyền riêng tư (Privacy Policy)</a>
+
+      <div class="footer-links">
+        <a class="btn alt" href="./privacy.html">🛡️ Chính sách quyền riêng tư</a>
         <a class="btn alt" href="./support.html">💬 Hỗ trợ (Support)</a>
       </div>
     </div>
