@@ -1,0 +1,153 @@
+// Bộ kiểm thử tự động xác minh logic ứng dụng & tiêu chuẩn Apple App Store
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  LETTERS,
+  PICNIC_ITEMS,
+  VOCAB_BASIC,
+  VOCAB_HARD,
+  COLORS,
+  SHAPES,
+  MEMORY_POOL,
+  AGES,
+  GAME_META
+} from '../src/data/content.js';
+import { STICKERS, evaluateNewStickers } from '../src/data/stickers.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, '..');
+
+let passed = 0;
+let failed = 0;
+
+function check(label, condition, detail = '') {
+  if (condition) {
+    passed++;
+    console.log(`  [PASS] ${label}`);
+  } else {
+    failed++;
+    console.error(`  [FAIL] ${label}${detail ? ' -> ' + detail : ''}`);
+  }
+}
+
+function readPngHeader(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const sig = buf.subarray(0, 8).toString('hex');
+  if (sig !== '89504e470d0a1a0a') throw new Error('Not a valid PNG: ' + filePath);
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  const bitDepth = buf[24];
+  const colorType = buf[25]; // 2 = Truecolour RGB (NO alpha), 6 = RGBA
+  return { width, height, bitDepth, colorType };
+}
+
+console.log('\n1. Kiểm tra dữ liệu học tập & logic trò chơi');
+check('Có đủ 26 chữ cái A-Z duy nhất', LETTERS.length === 26 && new Set(LETTERS.map((x) => x.c)).size === 26);
+check(
+  'VOCAB_BASIC không có từ trùng lặp (đã sửa lỗi apple/ball v1)',
+  VOCAB_BASIC.length === new Set(VOCAB_BASIC.map((x) => x.en.toLowerCase())).size && VOCAB_BASIC.length >= 35
+);
+check(
+  'VOCAB_HARD không trùng lặp và chuẩn US English',
+  VOCAB_HARD.length === new Set(VOCAB_HARD.map((x) => x.en.toLowerCase())).size &&
+    !VOCAB_HARD.some((x) => x.en === 'neighbour')
+);
+check('Có 8 màu sắc & 6 hình dạng SVG & 12 thẻ trí nhớ', COLORS.length === 8 && SHAPES.length === 6 && MEMORY_POOL.length === 12);
+check('5 nhóm tuổi phù hợp Apple Kids Category (<= 11 tuổi)', AGES.length === 5 && !AGES.some((a) => a.title.includes('12')));
+
+const allAgeGames = AGES.flatMap((a) => a.games);
+check(
+  'Mọi trò chơi trong AGES đều có metadata trong GAME_META',
+  allAgeGames.every((k) => Boolean(GAME_META[k])) && allAgeGames.length === 18
+);
+check('Có đủ 20 Sticker duy nhất', STICKERS.length === 20 && new Set(STICKERS.map((s) => s.id)).size === 20);
+
+const testProfile = { stars: 15, gamesPlayed: 3, streakDays: 3, gameStats: { find: { plays: 1, bestStars: 3 }, count: { plays: 1, bestStars: 2 }, spell: { plays: 1, bestStars: 3 } }, unlockedStickers: ['welcome_bear'] };
+const unlocked = evaluateNewStickers(testProfile);
+check('Hệ thống mở khóa Sticker hoạt động đúng', unlocked.length >= 5);
+
+// Giả lập localStorage để kiểm thử runtime cho storage.js (đa hồ sơ, hẹn giờ active, kế thừa sao v1)
+const memStorage = new Map([['stars', '7']]);
+globalThis.localStorage = {
+  getItem: (k) => (memStorage.has(k) ? memStorage.get(k) : null),
+  setItem: (k, v) => memStorage.set(k, String(v))
+};
+const { store } = await import('../src/services/storage.js');
+check('Store tự động kế thừa số sao từ phiên bản v1', store.activeProfile.stars === 7);
+const addedP = store.addProfile('Bé Bông', 'rabbit');
+check('Tạo hồ sơ bé thứ 2 hoạt động đúng', addedP && store.profiles.length === 2 && store.activeProfile.name === 'Bé Bông');
+store.setTimerLimit(5);
+const lockedEarly = store.addActivePlayTime(60000);
+const lockedAtLimit = store.addActivePlayTime(4 * 60000);
+check('Bộ hẹn giờ chỉ khóa khi đủ thời gian chơi thực tế', !lockedEarly && lockedAtLimit && store.settings.timerLocked === true);
+const res = store.recordGameResult('count', { correctFirst: 6, total: 6 });
+check('Ghi nhận kết quả game đạt tối đa 3 sao và mở khóa sticker mới', res.earnedStars === 3 && res.newlyUnlocked.length >= 1);
+
+console.log('\n2. Kiểm tra bản build Web & đồng bộ iOS');
+const distHtml = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
+const iosHtml = fs.readFileSync(path.join(root, 'ios/App/App/public/index.html'), 'utf8');
+check('dist/index.html đã xóa sạch meta claude:search', !distHtml.includes('claude:search'));
+check('Bản iOS không đăng ký Service Worker (tránh lỗi cache WKWebView)', !iosHtml.includes('serviceWorker'));
+check('ios/App/App/public/index.html khớp với dist/index.html', distHtml === iosHtml);
+
+console.log('\n3. Kiểm tra App Icon & Splash Screen chuẩn Apple App Store');
+const appIconPath = path.join(root, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png');
+const iconInfo = readPngHeader(appIconPath);
+check(
+  'App Icon iOS đúng 1024x1024px và KHÔNG có kênh alpha (colorType=2)',
+  iconInfo.width === 1024 && iconInfo.height === 1024 && iconInfo.colorType === 2,
+  JSON.stringify(iconInfo)
+);
+
+const splashJson = JSON.parse(
+  fs.readFileSync(path.join(root, 'ios/App/App/Assets.xcassets/Splash.imageset/Contents.json'), 'utf8')
+);
+const splashFiles = splashJson.images.map((i) => i.filename);
+check('Splash.imageset có đủ 6 biến thể Sáng/Tối tên file riêng biệt', new Set(splashFiles).size === 6);
+for (const fname of splashFiles) {
+  const fp = path.join(root, 'ios/App/App/Assets.xcassets/Splash.imageset', fname);
+  const info = readPngHeader(fp);
+  check(
+    `Splash ${fname} đúng 2732x2732px RGB không alpha`,
+    info.width === 2732 && info.height === 2732 && info.colorType === 2,
+    JSON.stringify(info)
+  );
+}
+
+console.log('\n4. Kiểm tra cấu hình Xcode, Info.plist & Privacy Manifest');
+const infoPlist = fs.readFileSync(path.join(root, 'ios/App/App/Info.plist'), 'utf8');
+check('Info.plist có ITSAppUsesNonExemptEncryption = false', infoPlist.includes('<key>ITSAppUsesNonExemptEncryption</key>') && infoPlist.includes('<false/>'));
+check('Info.plist dùng arm64 (không còn armv7 lỗi thời)', infoPlist.includes('<string>arm64</string>') && !infoPlist.includes('armv7'));
+check('Info.plist hỗ trợ đủ 4 hướng màn hình trên iPad', infoPlist.includes('UIInterfaceOrientationPortraitUpsideDown') && infoPlist.includes('UISupportedInterfaceOrientations~ipad'));
+check('Info.plist khai báo ngôn ngữ vi & en', infoPlist.includes('<string>vi</string>') && infoPlist.includes('<string>en</string>'));
+
+const privacyManifest = fs.readFileSync(path.join(root, 'ios/App/App/PrivacyInfo.xcprivacy'), 'utf8');
+check(
+  'PrivacyInfo.xcprivacy khai báo không tracking, không thu thập dữ liệu, có mã lý do UserDefaults CA92.1',
+  privacyManifest.includes('<key>NSPrivacyTracking</key>') &&
+    privacyManifest.includes('<false/>') &&
+    privacyManifest.includes('NSPrivacyAccessedAPICategoryUserDefaults') &&
+    privacyManifest.includes('CA92.1')
+);
+
+const pbxproj = fs.readFileSync(path.join(root, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8');
+const openBraces = (pbxproj.match(/\{/g) || []).length;
+const closeBraces = (pbxproj.match(/\}/g) || []).length;
+check('project.pbxproj cân bằng ngoặc hợp lệ', openBraces === closeBraces && openBraces > 20);
+check('project.pbxproj hỗ trợ Universal iPhone & iPad (TARGETED_DEVICE_FAMILY = "1,2")', pbxproj.includes('TARGETED_DEVICE_FAMILY = "1,2"'));
+check('project.pbxproj đã nhúng PrivacyInfo.xcprivacy vào Resources', pbxproj.includes('PrivacyInfo.xcprivacy in Resources'));
+
+const pkgSwift = fs.readFileSync(path.join(root, 'ios/App/CapApp-SPM/Package.swift'), 'utf8');
+for (const plugin of ['CapacitorCommunityTextToSpeech', 'CapacitorApp', 'CapacitorHaptics', 'CapacitorSplashScreen', 'CapacitorStatusBar']) {
+  check(`Swift Package Manager đã tích hợp ${plugin}`, pkgSwift.includes(plugin));
+}
+
+console.log('\n5. Kiểm tra cấu hình Cloud Build & Tài liệu App Store');
+for (const rel of ['codemagic.yaml', '.github/workflows/ios-release.yml', 'docs/privacy.html', 'docs/support.html', 'docs/index.html', 'APP_STORE_GUIDE.md']) {
+  check(`Tồn tại file ${rel}`, fs.existsSync(path.join(root, rel)));
+}
+
+console.log(`\n=== KẾT QUẢ KIỂM THỬ: ${passed} ĐẠT / ${failed} LỖI ===\n`);
+if (failed > 0) process.exit(1);

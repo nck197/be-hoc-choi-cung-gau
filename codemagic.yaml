@@ -1,0 +1,60 @@
+# Codemagic CI/CD - Build iOS & tự động đẩy lên TestFlight / App Store Connect (không cần máy Mac)
+# Xem hướng dẫn chi tiết trong file APP_STORE_GUIDE.md
+
+workflows:
+  ios-appstore-release:
+    name: iOS App Store Release (iPhone & iPad)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    # Kết nối App Store Connect API Key trong Codemagic -> Teams -> Integrations
+    integrations:
+      app_store_connect: codemagic
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.behocchoi.gau # Đổi đúng theo Bundle ID bạn đăng ký trên Apple Developer
+      vars:
+        BUNDLE_ID: "com.behocchoi.gau"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+        APP_STORE_APPLE_ID: 0000000000 # Thay bằng Apple ID số của ứng dụng trong App Store Connect -> App Information
+      node: 22.19.0
+      xcode: latest
+
+    scripts:
+      - name: Install Node dependencies
+        script: |
+          npm ci
+
+      - name: Build web assets & sync Capacitor iOS
+        script: |
+          npm run build
+          npx cap sync ios
+
+      - name: Set up code signing profiles on Xcode project
+        script: |
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+
+      - name: Increment build number from TestFlight
+        script: |
+          cd ios/App
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+
+      - name: Build signed IPA for App Store
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

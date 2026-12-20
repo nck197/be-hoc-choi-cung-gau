@@ -1,0 +1,27 @@
+{
+  "name": "be-hoc-choi-cung-gau",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ứng dụng học chữ cái, số, toán và tiếng Anh song ngữ cho bé 2-11 tuổi (iPhone & iPad)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cap:sync": "npm run build && npx cap sync ios",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
+    "vite": "^7.3.1"
+  }
+}

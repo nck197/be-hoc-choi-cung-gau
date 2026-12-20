@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Bé học chơi cùng Gấu</title>
+  <meta name="description" content="Ứng dụng học chữ cái, số, toán và tiếng Anh song ngữ Việt - Anh an toàn, không quảng cáo cho trẻ 2-11 tuổi.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#bfe6f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e3f57" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bé học chơi">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header id="top">
+    <div class="top-left">
+      <button id="home" class="icon-btn" aria-label="Về trang chủ" title="Trang chủ">🏠</button>
+      <button id="profile-pill" class="pill-btn" aria-label="Hồ sơ bé">
+        <span id="profile-avatar">🐻</span>
+        <span id="profile-name">Bé Gấu</span>
+      </button>
+    </div>
+    <div class="top-right">
+      <button id="stickers-btn" class="pill-btn star-pill" aria-label="Sổ Sticker và Số sao">
+        <span id="stars">⭐ 0</span>
+        <span class="badge-dot" id="sticker-dot" hidden></span>
+      </button>
+      <button id="mute-btn" class="icon-btn" aria-label="Tắt hoặc bật âm thanh" title="Âm thanh">🔊</button>
+      <button id="gear" class="icon-btn" aria-label="Góc phụ huynh" title="Góc phụ huynh">⚙️</button>
+    </div>
+  </header>
+
+  <main id="view" role="main"></main>
+  <div id="ov" class="overlay" hidden role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
