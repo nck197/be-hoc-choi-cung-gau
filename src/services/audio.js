@@ -1,15 +1,18 @@
-// Hệ thống Âm thanh & Giọng đọc chuẩn iOS
-// - Trên iOS Native: dùng AVSpeechSynthesizer qua @capacitor-community/text-to-speech (category: 'playback' phát được cả khi gạt nút im lặng)
-// - Trên Trình duyệt Web: fallback mượt sang Web Speech API có xử lý chống treo WebKit
-// - Hiệu ứng âm thanh bằng Web Audio API tự mở khóa ngay lần chạm đầu tiên
+// Hệ thống Âm thanh & Giọng đọc chuẩn iOS / Web v2.5
+// 1. Ưu tiên phát gói giọng đọc chất lượng cao thu sẵn (MP3: HoaiMyNeural VI + AnaNeural EN)
+// 2. Tự động dự phòng sang Native AVSpeechSynthesizer (iOS) hoặc Web Speech API cho câu toán ngẫu nhiên
+// 3. Hiệu ứng âm thanh bằng Web Audio API tự mở khóa ngay lần chạm đầu tiên
 
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech, QueueStrategy } from '@capacitor-community/text-to-speech';
+import { AUDIO_MANIFEST } from '../data/audioManifest.js';
 import { store } from './storage.js';
 
 const isNative = Capacitor.isNativePlatform();
 
 let audioCtx = null;
+let voicePlayer = null;
+let activePlayResolve = null;
 let speechToken = 0;
 let webVoiceCache = {};
 let nativeVoiceIndexCache = null;
@@ -29,9 +32,18 @@ function ensureAudioCtx() {
   return audioCtx;
 }
 
+function ensureVoicePlayer() {
+  if (!voicePlayer && typeof Audio !== 'undefined') {
+    voicePlayer = new Audio();
+    voicePlayer.preload = 'auto';
+  }
+  return voicePlayer;
+}
+
 export function unlockAudioOnGesture() {
   const unlock = () => {
     ensureAudioCtx();
+    ensureVoicePlayer();
     window.removeEventListener('pointerdown', unlock);
     window.removeEventListener('touchstart', unlock);
   };
@@ -83,7 +95,73 @@ export function sfx(kind) {
   }
 }
 
-// Tìm giọng đọc tự nhiên nhất trên iOS (AVSpeechSynthesizer)
+export function lookupAudioUrl(text, lang) {
+  if (!text || !lang) return null;
+  const lang2 = lang.slice(0, 2).toLowerCase();
+  const clean = String(text).trim().toLowerCase().replace(/[!.,]+$/g, '');
+  return AUDIO_MANIFEST[`${lang2}|${clean}`] || null;
+}
+
+function stopVoicePlayer() {
+  if (voicePlayer) {
+    try {
+      voicePlayer.pause();
+      voicePlayer.onended = null;
+      voicePlayer.onerror = null;
+    } catch {
+      // Bỏ qua
+    }
+  }
+  if (activePlayResolve) {
+    const r = activePlayResolve;
+    activePlayResolve = null;
+    r(false);
+  }
+}
+
+function playRecordedClip(url, myToken) {
+  return new Promise((resolve) => {
+    if (myToken !== speechToken) {
+      resolve(false);
+      return;
+    }
+    const player = ensureVoicePlayer();
+    if (!player) {
+      resolve(false);
+      return;
+    }
+
+    stopVoicePlayer();
+    let settled = false;
+    const done = (ok) => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(guard);
+        if (activePlayResolve === done) activePlayResolve = null;
+        player.onended = null;
+        player.onerror = null;
+        resolve(ok);
+      }
+    };
+    activePlayResolve = done;
+
+    const guard = setTimeout(() => done(true), 8000);
+
+    try {
+      player.src = url;
+      player.playbackRate = (store.settings.speechRate || 0.9) <= 0.8 ? 0.88 : 1.0;
+      player.onended = () => done(true);
+      player.onerror = () => done(false);
+      const p = player.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => done(false));
+      }
+    } catch {
+      done(false);
+    }
+  });
+}
+
 async function getNativeVoiceIndex(lang) {
   if (!isNative) return undefined;
   try {
@@ -108,7 +186,6 @@ async function getNativeVoiceIndex(lang) {
   }
 }
 
-// Tìm giọng đọc tốt nhất trên trình duyệt web
 function getWebVoice(lang) {
   const key = lang.slice(0, 2);
   if (webVoiceCache[key] !== undefined) return webVoiceCache[key];
@@ -140,6 +217,7 @@ if (!isNative && typeof window !== 'undefined' && 'speechSynthesis' in window) {
 
 export function stopSpeech() {
   speechToken++;
+  stopVoicePlayer();
   if (isNative) {
     TextToSpeech.stop().catch(() => {});
   } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -151,19 +229,14 @@ export function stopSpeech() {
   }
 }
 
-function speakOnce(text, lang, myToken) {
+function speakViaTTS(text, lang, myToken) {
   return new Promise((resolve) => {
     if (myToken !== speechToken) {
       resolve();
       return;
     }
-    if (!store.settings.tts || !text) {
-      setTimeout(resolve, 260);
-      return;
-    }
 
     const rate = store.settings.speechRate || 0.9;
-    // Thời gian bảo vệ động theo độ dài câu để không bao giờ treo cứng 9-27 giây
     const safetyMs = Math.min(6500, Math.max(2200, text.length * 145));
     let settled = false;
     const finish = () => {
@@ -199,7 +272,6 @@ function speakOnce(text, lang, myToken) {
       return;
     }
 
-    // Web Speech API fallback (có trễ 45ms sau cancel để tránh bug mất tiếng trên Safari/WebKit)
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       clearTimeout(guard);
       setTimeout(resolve, 350);
@@ -227,8 +299,27 @@ function speakOnce(text, lang, myToken) {
   });
 }
 
+async function speakOnce(text, lang, myToken) {
+  if (myToken !== speechToken) return;
+  if (!store.settings.tts || !text) {
+    await new Promise((r) => setTimeout(r, 240));
+    return;
+  }
+
+  // 1. Ưu tiên phát file MP3 giọng đọc tự nhiên thu sẵn
+  const clipUrl = lookupAudioUrl(text, lang);
+  if (clipUrl) {
+    const played = await playRecordedClip(clipUrl, myToken);
+    if (played || myToken !== speechToken) return;
+  }
+
+  // 2. Dự phòng sang TTS hệ thống cho phép toán động hoặc khi chưa cache MP3
+  await speakViaTTS(text, lang, myToken);
+}
+
 export function speakSingle(text, lang = 'en-US') {
   const my = ++speechToken;
+  stopVoicePlayer();
   if (isNative) {
     TextToSpeech.stop()
       .catch(() => {})
@@ -247,6 +338,7 @@ export function speakSingle(text, lang = 'en-US') {
 
 export function speakSeq(items, onComplete) {
   const my = ++speechToken;
+  stopVoicePlayer();
   if (isNative) {
     TextToSpeech.stop().catch(() => {});
   } else {

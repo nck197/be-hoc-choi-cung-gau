@@ -186,30 +186,30 @@ export const AGES = [
     emoji: '🧸',
     title: '2–3 tuổi',
     titleEn: 'Ages 2–3',
-    subtitle: 'Chữ cái & từ đầu tiên',
-    subtitleEn: 'ABCs & first words',
+    subtitle: '29 chữ cái Việt, ABC & từ đầu tiên',
+    subtitleEn: 'Vietnamese ABC, English ABC & first words',
     color: '#ff9f43',
-    games: ['learn', 'find', 'picnic']
+    games: ['learnVi', 'learn', 'find', 'picnic']
   },
   {
     id: 1,
     emoji: '🎈',
     title: '3–4 tuổi',
     titleEn: 'Ages 3–4',
-    subtitle: 'Số đếm, màu sắc, hình dạng, trí nhớ',
-    subtitleEn: 'Counting, colors, shapes & memory',
+    subtitle: 'Tìm chữ Việt, đếm số, màu sắc, hình dạng, trí nhớ',
+    subtitleEn: 'Vietnamese letters, counting, colors, shapes & memory',
     color: '#ee5253',
-    games: ['count', 'color', 'shape', 'memory1']
+    games: ['findVi', 'count', 'color', 'shape', 'memory1']
   },
   {
     id: 2,
     emoji: '🎒',
     title: '5–6 tuổi',
     titleEn: 'Ages 5–6',
-    subtitle: 'Ghép chữ, từ vựng, cộng trừ, trí nhớ',
-    subtitleEn: 'Spelling, words, +/- to 10 & memory',
+    subtitle: 'Ghép vần, dấu thanh, ghép chữ Anh, cộng trừ 10',
+    subtitleEn: 'Syllables, tones, English spelling, +/- to 10 & memory',
     color: '#10ac84',
-    games: ['spell', 'wordpic', 'add10', 'memory2']
+    games: ['ghepVan', 'dauThanh', 'spell', 'wordpic', 'add10', 'memory2']
   },
   {
     id: 3,
@@ -234,20 +234,24 @@ export const AGES = [
 ];
 
 export const GAME_META = {
-  learn: { emoji: '🔤', title: 'Học chữ cái', titleEn: 'Learn ABCs', skill: 'Chữ cái', skillEn: 'Alphabet' },
-  find: { emoji: '🔍', title: 'Tìm chữ cái', titleEn: 'Find the Letter', skill: 'Chữ cái', skillEn: 'Alphabet' },
+  learnVi: { emoji: '🇻🇳', title: '29 Chữ cái Tiếng Việt', titleEn: '29 Vietnamese Letters', skill: 'Tiếng Việt', skillEn: 'Vietnamese' },
+  findVi: { emoji: '🔎', title: 'Tìm chữ Ă, Â, Đ, Ê...', titleEn: 'Find Vietnamese Letters', skill: 'Tiếng Việt', skillEn: 'Vietnamese' },
+  ghepVan: { emoji: '🧩', title: 'Tập ghép vần & Đánh vần', titleEn: 'Vietnamese Syllables', skill: 'Tiền tiểu học', skillEn: 'Phonics' },
+  dauThanh: { emoji: '🎵', title: 'Luyện 6 dấu thanh', titleEn: 'Vietnamese Tones', skill: 'Tiền tiểu học', skillEn: 'Tones' },
+  learn: { emoji: '🔤', title: 'Học chữ cái A–Z', titleEn: 'Learn ABCs', skill: 'Chữ cái Anh', skillEn: 'Alphabet' },
+  find: { emoji: '🔍', title: 'Tìm chữ cái A–Z', titleEn: 'Find the Letter', skill: 'Chữ cái Anh', skillEn: 'Alphabet' },
   picnic: { emoji: '🧺', title: 'Gấu đi picnic', titleEn: 'Bear’s Picnic', skill: 'Từ đầu tiên', skillEn: 'First Words' },
   count: { emoji: '🔢', title: 'Đếm số', titleEn: 'Counting 1–10', skill: 'Số học', skillEn: 'Numbers' },
   color: { emoji: '🎨', title: 'Màu sắc', titleEn: 'Colors', skill: 'Nhận biết', skillEn: 'Recognition' },
   shape: { emoji: '🔷', title: 'Hình dạng', titleEn: 'Shapes', skill: 'Nhận biết', skillEn: 'Recognition' },
   memory1: { emoji: '🃏', title: 'Lật thẻ trí nhớ', titleEn: 'Memory Match', skill: 'Trí nhớ', skillEn: 'Memory' },
-  spell: { emoji: '🔠', title: 'Ghép chữ cơ bản', titleEn: 'Easy Spelling', skill: 'Đánh vần', skillEn: 'Spelling' },
+  spell: { emoji: '🔠', title: 'Ghép chữ tiếng Anh', titleEn: 'Easy Spelling', skill: 'Đánh vần Anh', skillEn: 'Spelling' },
   wordpic: { emoji: '🖼️', title: 'Đây là gì?', titleEn: 'What Is This?', skill: 'Từ vựng', skillEn: 'Vocabulary' },
   add10: { emoji: '➕', title: 'Cộng trừ trong 10', titleEn: 'Add & Subtract 10', skill: 'Toán học', skillEn: 'Math' },
   memory2: { emoji: '🧠', title: 'Siêu trí nhớ', titleEn: 'Super Memory', skill: 'Trí nhớ', skillEn: 'Memory' },
   math2: { emoji: '🧮', title: 'Toán vui', titleEn: 'Fun Math', skill: 'Toán học', skillEn: 'Math' },
   pat1: { emoji: '🔮', title: 'Dãy số bí ẩn', titleEn: 'Number Patterns', skill: 'Tư duy', skillEn: 'Logic' },
-  spell2: { emoji: '✍️', title: 'Ghép từ nâng cao', titleEn: 'Word Spelling+', skill: 'Đánh vần', skillEn: 'Spelling' },
+  spell2: { emoji: '✍️', title: 'Ghép từ nâng cao', titleEn: 'Word Spelling+', skill: 'Đánh vần Anh', skillEn: 'Spelling' },
   mean1: { emoji: '📖', title: 'Nghĩa của từ', titleEn: 'Word Match', skill: 'Từ vựng', skillEn: 'Vocabulary' },
   math3: { emoji: '⚡', title: 'Toán nhanh', titleEn: 'Speed Math', skill: 'Toán học', skillEn: 'Math' },
   pat2: { emoji: '🧩', title: 'Quy luật khó', titleEn: 'Logic Sequences', skill: 'Tư duy', skillEn: 'Logic' },

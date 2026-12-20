@@ -155,6 +155,7 @@ export function runQuiz({
   hintOnMiss = true,
   showScore = false,
   keepEnglishWord = false,
+  forceVietnamese = false,
   onAgain,
   onMenu,
   onCelebrate,
@@ -181,7 +182,9 @@ export function runQuiz({
         [currentRound.en, 'en-US'],
         [currentRound.vi, 'vi-VN']
       ];
-    const promptSpeech = filterSpeech(rawSpeech, { keepEnglishWord });
+    const promptSpeech = forceVietnamese
+      ? rawSpeech.filter(([, l]) => l.startsWith('vi'))
+      : filterSpeech(rawSpeech, { keepEnglishWord });
 
     viewEl.innerHTML = `
       <section class="game-stage">
@@ -253,14 +256,16 @@ export function runQuiz({
       const cheer = pk(CHEERS);
       setSay(`${cheer[0]} ${currentRound.we}`, `${cheer[1]} ${currentRound.wv}`);
 
-      const winSpeech = filterSpeech(
-        [
-          [cheer[0], 'en-US'],
-          [cheer[1], 'vi-VN'],
-          ...currentRound.win
-        ],
-        { keepEnglishWord }
-      );
+      const winSpeech = forceVietnamese
+        ? [[cheer[1], 'vi-VN'], ...currentRound.win.filter(([, l]) => l.startsWith('vi'))]
+        : filterSpeech(
+            [
+              [cheer[0], 'en-US'],
+              [cheer[1], 'vi-VN'],
+              ...currentRound.win
+            ],
+            { keepEnglishWord }
+          );
 
       speakSeq(winSpeech, () => {
         roundIdx++;
@@ -295,13 +300,13 @@ export function runQuiz({
       }
 
       const retrySpeech = [];
-      if (lang === 'en') {
-        if (spokenEn) retrySpeech.push([spokenEn, 'en-US']);
-        retrySpeech.push(['Try again!', 'en-US']);
-      } else if (lang === 'vi') {
+      if (forceVietnamese || lang === 'vi') {
         if (spokenVi) retrySpeech.push([spokenVi, 'vi-VN']);
         else if (spokenEn && keepEnglishWord) retrySpeech.push([spokenEn, 'en-US']);
         retrySpeech.push(['Thử lại nhé!', 'vi-VN']);
+      } else if (lang === 'en') {
+        if (spokenEn) retrySpeech.push([spokenEn, 'en-US']);
+        retrySpeech.push(['Try again!', 'en-US']);
       } else {
         if (spokenEn) retrySpeech.push([spokenEn, 'en-US']);
         retrySpeech.push(['Try again!', 'en-US']);

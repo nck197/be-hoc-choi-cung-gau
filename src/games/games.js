@@ -10,6 +10,7 @@ import {
   SHAPES,
   MEMORY_POOL
 } from '../data/content.js';
+import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../data/vietnamese.js';
 import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
 import { sfx, speakSeq, speakSingle, stopSpeech } from '../services/audio.js';
@@ -50,6 +51,169 @@ function colorSvg(c) {
 
 export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
   const common = { viewEl, onMenu, onCelebrate, onToast };
+
+  // 0a. Học 29 Chữ cái Tiếng Việt chuẩn Bộ GD&ĐT (nổi bật 7 chữ đặc trưng Ă, Â, Đ, Ê, Ô, Ơ, Ư)
+  function learnVi() {
+    stopSpeech();
+    let cur = 0;
+    const visited = new Set();
+
+    viewEl.innerHTML = `
+      <section class="learn-layout">
+        <div class="learn-left">
+          <button class="say learn-card" id="card" aria-label="Chạm để nghe lại"></button>
+          <div class="nav">
+            <button class="big" id="pv" aria-label="Chữ trước">◀</button>
+            <button class="big" id="sp" aria-label="Nghe lại">🔊</button>
+            <button class="big" id="nx" aria-label="Chữ sau">▶</button>
+          </div>
+        </div>
+        <div class="learn-right">
+          <div class="grid vi-grid" id="letter-grid"></div>
+          <div class="vi-legend"><span class="legend-dot"></span> 7 chữ đặc trưng Tiếng Việt: Ă, Â, Đ, Ê, Ô, Ơ, Ư</div>
+        </div>
+      </section>
+    `;
+
+    const grid = viewEl.querySelector('#letter-grid');
+    VI_LETTERS.forEach((item, idx) => {
+      const b = document.createElement('button');
+      b.className = 'lt' + (item.special ? ' special' : '');
+      b.textContent = item.c;
+      b.addEventListener('click', () => selectLetter(idx));
+      grid.appendChild(b);
+    });
+
+    function selectLetter(i) {
+      cur = i;
+      const x = VI_LETTERS[i];
+      if (!visited.has(i)) {
+        visited.add(i);
+        if (visited.size === 6) {
+          store.recordGameResult('learnVi', { correctFirst: 6, total: 6 });
+        }
+      }
+      viewEl.querySelector('#card').innerHTML = `
+        <div class="L">${x.c} ${x.low}</div>
+        <div class="E"><span class="b">${x.e}</span></div>
+        <div class="en">${x.call}</div>
+        <div class="vi">${cap(x.word)}</div>
+      `;
+      Array.from(grid.children).forEach((b, j) => {
+        b.classList.toggle('on', j === i);
+        b.classList.toggle('seen', visited.has(j));
+      });
+      hapticTap();
+      sfx('pop');
+      speakSeq([[x.read, 'vi-VN']]);
+    }
+
+    viewEl.querySelector('#pv').addEventListener('click', () => selectLetter((cur + VI_LETTERS.length - 1) % VI_LETTERS.length));
+    viewEl.querySelector('#nx').addEventListener('click', () => selectLetter((cur + 1) % VI_LETTERS.length));
+    viewEl.querySelector('#sp').addEventListener('click', () => selectLetter(cur));
+    viewEl.querySelector('#card').addEventListener('click', () => selectLetter(cur));
+
+    selectLetter(0);
+  }
+
+  // 0b. Tìm chữ cái Tiếng Việt (ưu tiên cặp chữ bé hay nhầm: A/Ă/Â, D/Đ, E/Ê, O/Ô/Ơ, U/Ư)
+  function findVi() {
+    const specials = shuffle(VI_LETTERS.filter((x) => x.special)).slice(0, 4);
+    const regulars = shuffle(VI_LETTERS.filter((x) => !x.special)).slice(0, 2);
+    const sample = shuffle([...specials, ...regulars]);
+
+    runQuiz({
+      ...common,
+      gameKey: 'findVi',
+      rounds: sample.length,
+      hintOnMiss: true,
+      forceVietnamese: true,
+      onAgain: findVi,
+      buildRound: (r) => {
+        const item = sample[r];
+        const opts = shuffle([item.c, ...item.conf.slice(0, 2)]);
+        return {
+          en: `Find letter ${item.c}!`,
+          vi: `${item.call} đâu nhỉ?`,
+          say: [[`${item.call} đâu nhỉ?`, 'vi-VN']],
+          opts,
+          answerIndex: opts.indexOf(item.c),
+          nm: mapOf(VI_LETTERS, (x) => x.c, (x) => x.call),
+          nmVi: mapOf(VI_LETTERS, (x) => x.c, (x) => x.call),
+          win: [[item.read, 'vi-VN']],
+          we: `${item.c}  ${item.e}`,
+          wv: `${item.call} · ${cap(item.word)} ${item.e}`
+        };
+      }
+    });
+  }
+
+  // 0c. Tập ghép vần & đánh vần chuẩn tiền tiểu học (5–6 tuổi)
+  function ghepVan() {
+    const sample = shuffle(VI_SYLLABLES).slice(0, 6);
+    runQuiz({
+      ...common,
+      gameKey: 'ghepVan',
+      rounds: sample.length,
+      hintOnMiss: true,
+      forceVietnamese: true,
+      onAgain: ghepVan,
+      buildRound: (r) => {
+        const item = sample[r];
+        const opts = shuffle([item.rime, ...item.wrongs]);
+        return {
+          vis: `
+            <div class="spell-emo">${item.e}</div>
+            <div class="syl-eq">
+              <span class="syl-part">${item.onset}</span>
+              <span class="syl-plus">+</span>
+              <span class="syl-blank">?</span>
+              <span class="syl-plus">=</span>
+              <span class="syl-hint">${item.full}</span>
+            </div>
+          `,
+          en: `Blend "${item.word}"!`,
+          vi: `Ghép vần từ "${item.full}" nhé!`,
+          say: [[`Ghép vần từ ${item.full} nhé!`, 'vi-VN']],
+          opts,
+          answerIndex: opts.indexOf(item.rime),
+          num: true,
+          win: [[item.spell, 'vi-VN']],
+          we: `${item.onset} + ${item.rime} = ${item.word}!`,
+          wv: `${item.onset} + ${item.rime} = ${item.word} (${item.full})`
+        };
+      }
+    });
+  }
+
+  // 0d. Luyện 6 thanh điệu Tiếng Việt (không dấu, sắc, huyền, hỏi, ngã, nặng)
+  function dauThanh() {
+    const sample = shuffle(VI_TONES).slice(0, 6);
+    runQuiz({
+      ...common,
+      gameKey: 'dauThanh',
+      rounds: sample.length,
+      hintOnMiss: true,
+      forceVietnamese: true,
+      onAgain: dauThanh,
+      buildRound: (r) => {
+        const item = sample[r];
+        const opts = shuffle([item.word, ...item.wrongs]);
+        return {
+          vis: `<div class="wordpic-emo">${item.e}</div><div class="tone-base">${cap(item.full)}</div>`,
+          en: `Choose the right tone!`,
+          vi: `Từ nào viết đúng: ${item.full}?`,
+          say: [[`Từ nào viết đúng: ${item.full}?`, 'vi-VN']],
+          opts,
+          answerIndex: opts.indexOf(item.word),
+          txt: true,
+          win: [[`${cap(item.full)}, ${item.toneName}!`, 'vi-VN']],
+          we: `${item.word} (${item.toneName})`,
+          wv: `${cap(item.word)} · ${item.toneName}`
+        };
+      }
+    });
+  }
 
   // 1. Học chữ cái A-Z
   function learn() {
@@ -863,6 +1027,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
   }
 
   return {
+    learnVi,
+    findVi,
+    ghepVan,
+    dauThanh,
     learn,
     find,
     picnic,

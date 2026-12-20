@@ -173,6 +173,24 @@ export const STICKERS = [
     check: (p) => (p.streakDays || 1) >= 3
   },
   {
+    id: 'vi_abc',
+    emoji: '🪷',
+    en: 'Lotus Learner',
+    vi: 'Bé yêu Tiếng Việt',
+    rule: 'Chơi 29 Chữ cái hoặc Tìm chữ Việt',
+    ruleEn: 'Play Vietnamese Letters',
+    check: (p) => Boolean(p.gameStats?.learnVi?.plays || p.gameStats?.findVi?.plays)
+  },
+  {
+    id: 'vi_van',
+    emoji: '🎓',
+    en: 'Phonics Scholar',
+    vi: 'Trạng nguyên ghép vần',
+    rule: 'Hoàn thành Tập ghép vần hoặc Luyện dấu thanh',
+    ruleEn: 'Finish Syllables or Tones',
+    check: (p) => Boolean(p.gameStats?.ghepVan?.plays || p.gameStats?.dauThanh?.plays)
+  },
+  {
     id: 'games_15',
     emoji: '🦄',
     en: 'Magic Unicorn',

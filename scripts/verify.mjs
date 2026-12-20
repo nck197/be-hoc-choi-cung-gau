@@ -15,6 +15,8 @@ import {
   GAME_META
 } from '../src/data/content.js';
 import { STICKERS, evaluateNewStickers } from '../src/data/stickers.js';
+import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
+import { AUDIO_MANIFEST } from '../src/data/audioManifest.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -59,10 +61,26 @@ check('5 nhóm tuổi phù hợp Apple Kids Category (<= 11 tuổi)', AGES.lengt
 
 const allAgeGames = AGES.flatMap((a) => a.games);
 check(
-  'Mọi trò chơi trong AGES đều có metadata trong GAME_META',
-  allAgeGames.every((k) => Boolean(GAME_META[k])) && allAgeGames.length === 18
+  'Mọi trò chơi trong AGES đều có metadata trong GAME_META (22 trò chơi)',
+  allAgeGames.every((k) => Boolean(GAME_META[k])) && allAgeGames.length === 22
 );
-check('Có đủ 20 Sticker duy nhất', STICKERS.length === 20 && new Set(STICKERS.map((s) => s.id)).size === 20);
+check('Có đủ 22 Sticker duy nhất', STICKERS.length === 22 && new Set(STICKERS.map((s) => s.id)).size === 22);
+check(
+  'Có đủ 29 chữ cái Tiếng Việt (gồm 7 chữ đặc trưng Ă, Â, Đ, Ê, Ô, Ơ, Ư)',
+  VI_LETTERS.length === 29 &&
+    ['Ă', 'Â', 'Đ', 'Ê', 'Ô', 'Ơ', 'Ư'].every((ch) => VI_LETTERS.some((x) => x.c === ch && x.special))
+);
+check('Có 16 bài ghép vần & 14 bài luyện 6 thanh điệu Tiếng Việt', VI_SYLLABLES.length === 16 && VI_TONES.length === 14);
+const audioKeys = Object.keys(AUDIO_MANIFEST);
+check(
+  'Gói giọng đọc chất lượng cao MP3 có >= 220 clip hợp lệ (HoaiMy VI + Ana EN)',
+  audioKeys.length >= 220 &&
+    audioKeys.every((k) => {
+      const fp = path.join(root, 'public', AUDIO_MANIFEST[k].replace(/^\.\//, ''));
+      return fs.existsSync(fp) && fs.statSync(fp).size > 200;
+    }),
+  `count=${audioKeys.length}`
+);
 
 const testProfile = { stars: 15, gamesPlayed: 3, streakDays: 3, gameStats: { find: { plays: 1, bestStars: 3 }, count: { plays: 1, bestStars: 2 }, spell: { plays: 1, bestStars: 3 } }, unlockedStickers: ['welcome_bear'] };
 const unlocked = evaluateNewStickers(testProfile);

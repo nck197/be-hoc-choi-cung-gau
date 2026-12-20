@@ -23,6 +23,8 @@ function walk(dir, base = '') {
     const rel = base ? `${base}/${entry.name}` : entry.name;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
+      // Giọng đọc MP3 được cache tự động ngay khi phát để trang mở tức thì (< 0.5s)
+      if (rel === 'audio') continue;
       list.push(...walk(full, rel));
     } else if (entry.name !== 'sw.js') {
       list.push(`./${rel}`);
