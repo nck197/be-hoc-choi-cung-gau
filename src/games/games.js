@@ -168,12 +168,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
               <span class="syl-part">${item.onset}</span>
               <span class="syl-plus">+</span>
               <span class="syl-blank">?</span>
-              <span class="syl-plus">=</span>
-              <span class="syl-hint">${item.full}</span>
             </div>
           `,
-          en: `Blend "${item.word}"!`,
-          vi: `Ghép vần từ "${item.full}" nhé!`,
+          en: `Blend the syllable!`,
+          vi: `Nghe và ghép vần đúng nhé!`,
           say: [[`Ghép vần từ ${item.full} nhé!`, 'vi-VN']],
           opts,
           answerIndex: opts.indexOf(item.rime),
@@ -200,9 +198,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
         const item = sample[r];
         const opts = shuffle([item.word, ...item.wrongs]);
         return {
-          vis: `<div class="wordpic-emo">${item.e}</div><div class="tone-base">${cap(item.full)}</div>`,
-          en: `Choose the right tone!`,
-          vi: `Từ nào viết đúng: ${item.full}?`,
+          vis: `<div class="wordpic-emo">${item.e}</div>`,
+          en: `Listen & choose the right tone!`,
+          vi: `Nghe và chọn từ viết đúng dấu nhé!`,
           say: [[`Từ nào viết đúng: ${item.full}?`, 'vi-VN']],
           opts,
           answerIndex: opts.indexOf(item.word),
