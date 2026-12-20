@@ -179,6 +179,86 @@ button:focus-visible {
   padding: 0 15px;
 }
 
+.lang-pill {
+  font-size: 14px;
+  padding: 0 11px;
+  white-space: nowrap;
+}
+
+.lang-bar {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 660px;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 5px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+:root[data-theme="dark"] .lang-bar {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lang-bar {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.lang-chip {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 10px;
+  background: transparent;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.lang-chip.active {
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.lang-chip:active {
+  transform: translateY(2px);
+}
+
+.lang-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lang-modal-opt {
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--card-soft);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.lang-modal-opt.active {
+  border-color: var(--cloth);
+  background: var(--sun);
+  color: #3a2a1e;
+}
+
+@media (max-width: 420px) {
+  .icon-btn { width: 42px; height: 42px; font-size: 19px; }
+  .pill-btn { height: 42px; padding: 0 10px; font-size: 14px; }
+  .star-pill { font-size: 16px; padding: 0 11px; }
+  .lang-pill { font-size: 13px; padding: 0 9px; }
+  #profile-name { max-width: 62px; }
+}
+
 #profile-name {
   max-width: 92px;
   overflow: hidden;

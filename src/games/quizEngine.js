@@ -1,7 +1,7 @@
-// Khung trò chơi trắc nghiệm & màn hình hoàn thành dùng chung
-// Có thanh tiến trình, nút nghe lại câu hỏi, đánh giá 1-3 sao, mở khóa Sticker mới và pháo giấy ăn mừng
+// Khung trò chơi trắc nghiệm & màn hình hoàn thành dùng chung (hỗ trợ Tiếng Việt / English / Song ngữ)
 
 import { CHEERS } from '../data/content.js';
+import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
 import { sfx, speakSeq, stopSpeech } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
@@ -63,7 +63,7 @@ export function cap(s) {
 
 export function renderProgressDots(total, current) {
   return `
-    <div class="progress-dots" aria-label="Câu ${current + 1} trên ${total}">
+    <div class="progress-dots" aria-label="${current + 1}/${total}">
       ${Array.from({ length: total }, (_, idx) => {
         const cls = idx < current ? 'dot done' : idx === current ? 'dot cur' : 'dot';
         return `<span class="${cls}"></span>`;
@@ -75,7 +75,7 @@ export function renderProgressDots(total, current) {
 export function renderCompleteScreen({
   viewEl,
   gameKey,
-  title = 'Giỏi quá!',
+  title,
   subtitle,
   emoji = '🎉',
   correctFirst,
@@ -85,6 +85,9 @@ export function renderCompleteScreen({
   onCelebrate
 }) {
   stopSpeech();
+  const ui = t();
+  const lang = getLang();
+  const heading = title || ui.completeTitle;
   const { earnedStars, newlyUnlocked } = store.recordGameResult(gameKey, { correctFirst, total });
   const starsHtml = [1, 2, 3]
     .map((n) => `<span class="res-star ${n <= earnedStars ? 'lit' : ''}">⭐</span>`)
@@ -93,10 +96,10 @@ export function renderCompleteScreen({
   const stickerBanner = newlyUnlocked.length
     ? `
       <div class="unlock-banner">
-        <div class="unlock-title">🎁 Bé vừa mở khóa Sticker mới!</div>
+        <div class="unlock-title">${ui.newStickerTitle}</div>
         <div class="unlock-items">
           ${newlyUnlocked
-            .map((s) => `<div class="unlock-chip"><span>${s.emoji}</span><b>${s.vi}</b></div>`)
+            .map((s) => `<div class="unlock-chip"><span>${s.emoji}</span><b>${lang === 'en' ? s.en : s.vi}</b></div>`)
             .join('')}
         </div>
       </div>
@@ -107,15 +110,15 @@ export function renderCompleteScreen({
     <section class="complete-screen">
       <div class="complete-emo">${emoji}</div>
       ${renderBear('cheer', 'md')}
-      <div class="res-stars" aria-label="Đạt ${earnedStars} trên 3 sao">${starsHtml}</div>
+      <div class="res-stars" aria-label="${earnedStars}/3">${starsHtml}</div>
       <div class="say">
-        <div class="en">${title}</div>
+        <div class="en">${heading}</div>
         <div class="vi">${subtitle}</div>
       </div>
       ${stickerBanner}
       <div class="complete-actions">
-        <button class="big" id="btn-again">🔄 Chơi lại</button>
-        <button class="big alt" id="btn-menu">🏠 Chọn trò khác</button>
+        <button class="big" id="btn-again">${ui.playAgain}</button>
+        <button class="big alt" id="btn-menu">${ui.moreGames}</button>
       </div>
     </section>
   `;
@@ -136,10 +139,12 @@ export function renderCompleteScreen({
   hapticSuccess();
   if (typeof onCelebrate === 'function') onCelebrate();
 
-  speakSeq([
-    ['Yay! You did it!', 'en-US'],
-    ['Bé giỏi quá!', 'vi-VN']
-  ]);
+  speakSeq(
+    filterSpeech([
+      ['Yay! You did it!', 'en-US'],
+      ['Bé giỏi quá!', 'vi-VN']
+    ])
+  );
 }
 
 export function runQuiz({
@@ -149,6 +154,7 @@ export function runQuiz({
   buildRound,
   hintOnMiss = true,
   showScore = false,
+  keepEnglishWord = false,
   onAgain,
   onMenu,
   onCelebrate,
@@ -165,14 +171,24 @@ export function runQuiz({
     currentRound = buildRound(roundIdx);
     missed = false;
     busy = false;
-    const promptSpeech = currentRound.say || [[currentRound.en, 'en-US']];
+    const lang = getLang();
+    const ui = t();
+
+    // Chuẩn hóa danh sách câu đọc theo ngôn ngữ đang chọn
+    const rawSpeech =
+      currentRound.say ||
+      [
+        [currentRound.en, 'en-US'],
+        [currentRound.vi, 'vi-VN']
+      ];
+    const promptSpeech = filterSpeech(rawSpeech, { keepEnglishWord });
 
     viewEl.innerHTML = `
       <section class="game-stage">
         ${renderProgressDots(rounds, roundIdx)}
         <div class="stage-head">
           ${renderBear('happy', 'sm')}
-          <button class="say say-btn" id="say-box" aria-label="Nghe lại câu hỏi">
+          <button class="say say-btn" id="say-box" aria-label="Replay">
             <span class="say-replay" aria-hidden="true">🔊</span>
             <div class="en" id="en"></div>
             <div class="vi" id="vi"></div>
@@ -186,8 +202,12 @@ export function runQuiz({
     const setSay = (en, vi) => {
       const a = viewEl.querySelector('#en');
       const b = viewEl.querySelector('#vi');
-      if (a) a.textContent = en;
-      if (b) b.textContent = vi;
+      const lines = formatSay(en, vi);
+      if (a) a.textContent = lines.primary;
+      if (b) {
+        b.textContent = lines.secondary;
+        b.hidden = !lines.secondary;
+      }
     };
     setSay(currentRound.en, currentRound.vi);
 
@@ -207,14 +227,14 @@ export function runQuiz({
         (currentRound.num ? ' num' : '') +
         (currentRound.svgOpt ? ' svg-opt' : '');
       btn.innerHTML = opt;
-      btn.addEventListener('click', () => handleTap(i, btn, setSay));
+      btn.addEventListener('click', () => handleTap(i, btn, setSay, lang, ui));
       choicesEl.appendChild(btn);
     });
 
     speakSeq(promptSpeech);
   }
 
-  function handleTap(idx, btn, setSay) {
+  function handleTap(idx, btn, setSay, lang, ui) {
     if (busy) return;
     if (idx === currentRound.answerIndex) {
       busy = true;
@@ -226,13 +246,23 @@ export function runQuiz({
 
       const unlockedNow = store.addStar(1);
       if (unlockedNow.length && onToast) {
-        onToast(`🎁 Mở khóa Sticker: ${unlockedNow[0].emoji} ${unlockedNow[0].vi}`);
+        const s = unlockedNow[0];
+        onToast(ui.toastSticker(s.emoji, lang === 'en' ? s.en : s.vi));
       }
 
       const cheer = pk(CHEERS);
-      setSay(`${cheer[0]} ${currentRound.we}`, currentRound.wv);
+      setSay(`${cheer[0]} ${currentRound.we}`, `${cheer[1]} ${currentRound.wv}`);
 
-      speakSeq([[cheer[0], 'en-US'], ...currentRound.win], () => {
+      const winSpeech = filterSpeech(
+        [
+          [cheer[0], 'en-US'],
+          [cheer[1], 'vi-VN'],
+          ...currentRound.win
+        ],
+        { keepEnglishWord }
+      );
+
+      speakSeq(winSpeech, () => {
         roundIdx++;
         if (roundIdx < rounds) {
           renderNext();
@@ -240,9 +270,7 @@ export function runQuiz({
           renderCompleteScreen({
             viewEl,
             gameKey,
-            subtitle: showScore
-              ? `Bé trả lời đúng ngay lần đầu ${firstTryOk}/${rounds} câu!`
-              : 'Bé hoàn thành xuất sắc rồi!',
+            subtitle: showScore ? ui.completeSubOk(firstTryOk, rounds) : ui.completeSubDone,
             correctFirst: firstTryOk,
             total: rounds,
             onAgain,
@@ -256,15 +284,29 @@ export function runQuiz({
       hapticError();
       sfx('bad');
       animateBear(viewEl, 'tilt');
-      const spokenName = currentRound.nm && currentRound.nm[currentRound.opts[idx]];
-      setSay(spokenName || 'Try again!', 'Thử lại nhé!');
+      const spokenEn = currentRound.nm && currentRound.nm[currentRound.opts[idx]];
+      const spokenVi = currentRound.nmVi && currentRound.nmVi[currentRound.opts[idx]];
+      setSay(spokenEn || 'Try again!', spokenVi || 'Thử lại nhé!');
       if (hintOnMiss) {
         const rightBtn = viewEl.querySelector('#choices')?.children[currentRound.answerIndex];
         if (rightBtn) rightBtn.classList.add('hint');
       } else {
         btn.disabled = true;
       }
-      speakSeq(spokenName ? [[spokenName, 'en-US'], ['Try again!', 'en-US']] : [['Try again!', 'en-US']]);
+
+      const retrySpeech = [];
+      if (lang === 'en') {
+        if (spokenEn) retrySpeech.push([spokenEn, 'en-US']);
+        retrySpeech.push(['Try again!', 'en-US']);
+      } else if (lang === 'vi') {
+        if (spokenVi) retrySpeech.push([spokenVi, 'vi-VN']);
+        else if (spokenEn && keepEnglishWord) retrySpeech.push([spokenEn, 'en-US']);
+        retrySpeech.push(['Thử lại nhé!', 'vi-VN']);
+      } else {
+        if (spokenEn) retrySpeech.push([spokenEn, 'en-US']);
+        retrySpeech.push(['Try again!', 'en-US']);
+      }
+      speakSeq(retrySpeech);
     }
   }
 

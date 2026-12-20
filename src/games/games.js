@@ -1,5 +1,5 @@
 // Toàn bộ 18 hoạt động giáo dục cho 5 nhóm tuổi (2–11 tuổi)
-// Đã sửa toàn bộ lỗi của bản v1 + bổ sung Lật thẻ trí nhớ, Ghép từ nâng cao, phép trừ trực quan
+// Hỗ trợ đầy đủ 3 chế độ ngôn ngữ: Tiếng Việt ('vi'), English ('en') và Song ngữ ('both')
 
 import {
   LETTERS,
@@ -10,6 +10,7 @@ import {
   SHAPES,
   MEMORY_POOL
 } from '../data/content.js';
+import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
 import { sfx, speakSeq, speakSingle, stopSpeech } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
@@ -50,7 +51,7 @@ function colorSvg(c) {
 export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
   const common = { viewEl, onMenu, onCelebrate, onToast };
 
-  // 1. Học chữ cái A-Z (Bố cục tối ưu cả iPhone nhỏ và iPad ngang 2 cột)
+  // 1. Học chữ cái A-Z
   function learn() {
     stopSpeech();
     let cur = 0;
@@ -59,11 +60,11 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     viewEl.innerHTML = `
       <section class="learn-layout">
         <div class="learn-left">
-          <button class="say learn-card" id="card" aria-label="Chạm để nghe lại"></button>
+          <button class="say learn-card" id="card" aria-label="Replay"></button>
           <div class="nav">
-            <button class="big" id="pv" aria-label="Chữ trước">◀</button>
-            <button class="big" id="sp" aria-label="Nghe lại">🔊</button>
-            <button class="big" id="nx" aria-label="Chữ sau">▶</button>
+            <button class="big" id="pv" aria-label="Previous">◀</button>
+            <button class="big" id="sp" aria-label="Replay">🔊</button>
+            <button class="big" id="nx" aria-label="Next">▶</button>
           </div>
         </div>
         <div class="learn-right">
@@ -84,6 +85,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     function selectLetter(i) {
       cur = i;
       const x = LETTERS[i];
+      const lang = getLang();
       if (!visited.has(i)) {
         visited.add(i);
         if (visited.size === 5) {
@@ -93,8 +95,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       viewEl.querySelector('#card').innerHTML = `
         <div class="L">${x.c} ${x.c.toLowerCase()}</div>
         <div class="E"><span class="b">${x.e}</span></div>
-        <div class="en">${x.ph}</div>
-        <div class="vi">${x.vi}</div>
+        <div class="en">${lang === 'vi' ? cap(x.vi) : x.ph}</div>
+        ${lang === 'en' ? '' : `<div class="vi">${lang === 'vi' ? x.ph : x.vi}</div>`}
       `;
       Array.from(grid.children).forEach((b, j) => {
         b.classList.toggle('on', j === i);
@@ -102,11 +104,23 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       });
       hapticTap();
       sfx('pop');
-      speakSeq([
-        [`${x.c}!`, 'en-US'],
-        [x.fx, 'en-US'],
-        [x.vi, 'vi-VN']
-      ]);
+      const speech =
+        lang === 'en'
+          ? [
+              [`${x.c}!`, 'en-US'],
+              [x.fx, 'en-US']
+            ]
+          : lang === 'vi'
+            ? [
+                [`Chữ ${x.c}`, 'vi-VN'],
+                [x.vi, 'vi-VN']
+              ]
+            : [
+                [`${x.c}!`, 'en-US'],
+                [x.fx, 'en-US'],
+                [x.vi, 'vi-VN']
+              ];
+      speakSeq(speech);
     }
 
     viewEl.querySelector('#pv').addEventListener('click', () => selectLetter((cur + 25) % 26));
@@ -127,28 +141,34 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       hintOnMiss: true,
       onAgain: find,
       buildRound: (r) => {
-        const t = sample[r];
-        const m = makeChoicesFromPool(t, LETTERS, (x) => x.c);
+        const tItem = sample[r];
+        const m = makeChoicesFromPool(tItem, LETTERS, (x) => x.c);
         return {
-          en: askPrompt(`the letter ${t.c}`),
-          vi: `Chữ ${t.c} đâu nhỉ?`,
+          en: askPrompt(`the letter ${tItem.c}`),
+          vi: `Chữ ${tItem.c} đâu nhỉ?`,
+          say: [
+            [askPrompt(`the letter ${tItem.c}`), 'en-US'],
+            [`Chữ ${tItem.c} đâu nhỉ?`, 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           nm: mapOf(LETTERS, (x) => x.c, (x) => x.c),
+          nmVi: mapOf(LETTERS, (x) => x.c, (x) => `Chữ ${x.c}`),
           win: [
-            [t.fx, 'en-US'],
-            [t.vi, 'vi-VN']
+            [tItem.fx, 'en-US'],
+            [tItem.vi, 'vi-VN']
           ],
-          we: `${t.c}  ${t.e}`,
-          wv: `${t.ph} · ${t.vi}`
+          we: `${tItem.c}  ${tItem.e}`,
+          wv: `${tItem.c} · ${tItem.vi}`
         };
       }
     });
   }
 
-  // 3. Gấu đi picnic (Ngẫu nhiên 5 món mỗi lượt thay vì cố định)
+  // 3. Gấu đi picnic
   function picnic() {
     const items = shuffle(PICNIC_ITEMS).slice(0, 5);
+    const ui = t();
     runQuiz({
       ...common,
       gameKey: 'picnic',
@@ -156,30 +176,37 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       hintOnMiss: true,
       onAgain: picnic,
       buildRound: (r) => {
-        const t = items[r];
-        const m = makeChoicesFromPool(t, items, (x) => x.e);
+        const tItem = items[r];
+        const m = makeChoicesFromPool(tItem, items, (x) => x.e);
         return {
-          vis: `<div id="basket"><small>Giỏ picnic</small>${items
-            .slice(0, r)
-            .map((x) => x.e)
-            .join(' ') || '🧺'}</div>`,
-          en: askPrompt(`the ${t.en}`),
-          vi: `${cap(t.vi)} đâu nhỉ?`,
+          vis: `<div id="basket"><small>${ui.picnicBasket}</small>${
+            items
+              .slice(0, r)
+              .map((x) => x.e)
+              .join(' ') || '🧺'
+          }</div>`,
+          en: askPrompt(`the ${tItem.en}`),
+          vi: `${cap(tItem.vi)} đâu nhỉ?`,
+          say: [
+            [askPrompt(`the ${tItem.en}`), 'en-US'],
+            [`${tItem.vi} đâu nhỉ?`, 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           nm: mapOf(PICNIC_ITEMS, (x) => x.e, (x) => x.en),
+          nmVi: mapOf(PICNIC_ITEMS, (x) => x.e, (x) => x.vi),
           win: [
-            [`${t.en}!`, 'en-US'],
-            [t.vi, 'vi-VN']
+            [`${tItem.en}!`, 'en-US'],
+            [tItem.vi, 'vi-VN']
           ],
-          we: `${t.en}!  ${t.e}`,
-          wv: cap(t.vi)
+          we: `${tItem.en}!  ${tItem.e}`,
+          wv: `${cap(tItem.vi)} ${tItem.e}`
         };
       }
     });
   }
 
-  // 4. Đếm số 1–10 (đã sửa lỗi đáp án sai bằng 0)
+  // 4. Đếm số 1–10
   function count() {
     runQuiz({
       ...common,
@@ -195,7 +222,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
           vis: `<div class="count-items">${(emoji + ' ').repeat(n).trim()}</div>`,
           en: 'How many?',
           vi: 'Có mấy cái nhỉ?',
-          say: [['How many? Let’s count!', 'en-US']],
+          say: [
+            ['How many? Let’s count!', 'en-US'],
+            ['Có mấy cái nhỉ? Bé đếm nào!', 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           num: true,
@@ -210,7 +240,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     });
   }
 
-  // 5. Màu sắc (SVG tròn sắc nét)
+  // 5. Màu sắc
   function color() {
     const sample = shuffle(COLORS).slice(0, 6);
     runQuiz({
@@ -220,27 +250,32 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       hintOnMiss: true,
       onAgain: color,
       buildRound: (r) => {
-        const t = sample[r];
-        const m = makeChoicesFromPool(t, COLORS, (x) => colorSvg(x));
+        const tItem = sample[r];
+        const m = makeChoicesFromPool(tItem, COLORS, (x) => colorSvg(x));
         return {
-          en: askPrompt(`the ${t.en} one`),
-          vi: `Màu ${t.vi} đâu nhỉ?`,
+          en: askPrompt(`the ${tItem.en} one`),
+          vi: `Màu ${tItem.vi} đâu nhỉ?`,
+          say: [
+            [askPrompt(`the ${tItem.en} one`), 'en-US'],
+            [`Màu ${tItem.vi} đâu nhỉ?`, 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           svgOpt: true,
           nm: mapOf(COLORS, (x) => colorSvg(x), (x) => x.en),
+          nmVi: mapOf(COLORS, (x) => colorSvg(x), (x) => `Màu ${x.vi}`),
           win: [
-            [`${t.en}!`, 'en-US'],
-            [`màu ${t.vi}`, 'vi-VN']
+            [`${tItem.en}!`, 'en-US'],
+            [`màu ${tItem.vi}`, 'vi-VN']
           ],
-          we: `${cap(t.en)}!`,
-          wv: `Màu ${t.vi}`
+          we: `${cap(tItem.en)}!`,
+          wv: `Màu ${tItem.vi}`
         };
       }
     });
   }
 
-  // 6. Hình dạng (SVG hình học sắc nét)
+  // 6. Hình dạng
   function shape() {
     const sample = shuffle(SHAPES).slice(0, 6);
     runQuiz({
@@ -250,29 +285,36 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       hintOnMiss: true,
       onAgain: shape,
       buildRound: (r) => {
-        const t = sample[r];
-        const m = makeChoicesFromPool(t, SHAPES, (x) => x.svg);
+        const tItem = sample[r];
+        const m = makeChoicesFromPool(tItem, SHAPES, (x) => x.svg);
         return {
-          en: askPrompt(`the ${t.en}`),
-          vi: `${cap(t.vi)} đâu nhỉ?`,
+          en: askPrompt(`the ${tItem.en}`),
+          vi: `${cap(tItem.vi)} đâu nhỉ?`,
+          say: [
+            [askPrompt(`the ${tItem.en}`), 'en-US'],
+            [`${tItem.vi} đâu nhỉ?`, 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           svgOpt: true,
           nm: mapOf(SHAPES, (x) => x.svg, (x) => x.en),
+          nmVi: mapOf(SHAPES, (x) => x.svg, (x) => x.vi),
           win: [
-            [`${t.en}!`, 'en-US'],
-            [t.vi, 'vi-VN']
+            [`${tItem.en}!`, 'en-US'],
+            [tItem.vi, 'vi-VN']
           ],
-          we: `${cap(t.en)}!`,
-          wv: cap(t.vi)
+          we: `${cap(tItem.en)}!`,
+          wv: cap(tItem.vi)
         };
       }
     });
   }
 
-  // 7 & 11. Lật thẻ trí nhớ (Mới! 4 cặp cho 3–4 tuổi, 6 cặp cho 5–6 tuổi)
+  // 7 & 11. Lật thẻ trí nhớ
   function memoryGame(pairCount, gameKey) {
     stopSpeech();
+    const ui = t();
+    const lang = getLang();
     const chosen = shuffle(MEMORY_POOL).slice(0, pairCount);
     const deck = shuffle(
       chosen.flatMap((item, idx) => [
@@ -286,20 +328,22 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     let moves = 0;
     let lockBoard = false;
 
+    const head = formatSay('Match the pairs!', ui.memoryHint(0, pairCount));
+
     viewEl.innerHTML = `
       <section class="game-stage">
         <div class="stage-head">
           ${renderBear('happy', 'sm')}
           <div class="say">
-            <div class="en" id="mem-en">Match the pairs!</div>
-            <div class="vi" id="mem-vi">Lật 2 thẻ giống nhau nhé! (0/${pairCount})</div>
+            <div class="en" id="mem-en">${head.primary}</div>
+            <div class="vi" id="mem-vi" ${head.secondary ? '' : 'hidden'}>${head.secondary}</div>
           </div>
         </div>
-        <div class="mem-grid cols-${pairCount === 4 ? 4 : 4}" id="mem-grid">
+        <div class="mem-grid" id="mem-grid">
           ${deck
             .map(
               (card, idx) => `
-              <button class="mem-card" data-idx="${idx}" aria-label="Thẻ úp ${idx + 1}">
+              <button class="mem-card" data-idx="${idx}" aria-label="${idx + 1}">
                 <span class="mem-front">❓</span>
                 <span class="mem-back">${card.e}</span>
               </button>
@@ -310,7 +354,12 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       </section>
     `;
 
-    speakSeq([['Match the pairs!', 'en-US']]);
+    speakSeq(
+      filterSpeech([
+        ['Match the pairs!', 'en-US'],
+        ['Lật 2 thẻ giống nhau nhé!', 'vi-VN']
+      ])
+    );
 
     const cards = Array.from(viewEl.querySelectorAll('.mem-card'));
     const enEl = viewEl.querySelector('#mem-en');
@@ -340,27 +389,32 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
             sfx('good');
             const unlocked = store.addStar(1);
             if (unlocked.length && onToast) {
-              onToast(`🎁 Mở khóa Sticker: ${unlocked[0].emoji} ${unlocked[0].vi}`);
+              const s = unlocked[0];
+              onToast(ui.toastSticker(s.emoji, lang === 'en' ? s.en : s.vi));
             }
-            enEl.textContent = `${cap(first.card.en)}! ${first.card.e}`;
-            viEl.textContent = `${cap(first.card.vi)} (${matchedIds.size}/${pairCount})`;
+            const lines = formatSay(
+              `${cap(first.card.en)}! ${first.card.e} (${matchedIds.size}/${pairCount})`,
+              `${cap(first.card.vi)} ${first.card.e} (${matchedIds.size}/${pairCount})`
+            );
+            enEl.textContent = lines.primary;
+            viEl.textContent = lines.secondary;
+            viEl.hidden = !lines.secondary;
             flipped = [];
 
             speakSeq(
-              [
+              filterSpeech([
                 [`${first.card.en}!`, 'en-US'],
                 [first.card.vi, 'vi-VN']
-              ],
+              ]),
               () => {
                 lockBoard = false;
                 if (matchedIds.size === pairCount) {
-                  const optimal = pairCount;
-                  const scoreFirst = moves <= optimal + 2 ? pairCount : Math.max(1, pairCount - 1);
+                  const scoreFirst = moves <= pairCount + 2 ? pairCount : Math.max(1, pairCount - 1);
                   renderCompleteScreen({
                     viewEl,
                     gameKey,
                     emoji: '🧠',
-                    subtitle: `Bé tìm đủ ${pairCount} cặp chỉ trong ${moves} lượt lật!`,
+                    subtitle: ui.memoryWin(pairCount, moves),
                     correctFirst: scoreFirst,
                     total: pairCount,
                     onAgain: () => memoryGame(pairCount, gameKey),
@@ -385,9 +439,11 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     });
   }
 
-  // 8 & 14. Ghép chữ (đã khử trùng lặp từ & sửa lỗi cắt giọng chữ cuối)
+  // 8 & 14. Ghép chữ tiếng Anh
   function spellGame({ minLen, maxLen, count: totalWords, gameKey }) {
     stopSpeech();
+    const ui = t();
+    const lang = getLang();
     const pool = VOCAB_BASIC.filter((x) => new RegExp(`^[a-z]{${minLen},${maxLen}}$`).test(x.en));
     const words = shuffle(pool).slice(0, totalWords);
     let r = 0;
@@ -402,15 +458,17 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       const distractors = shuffle('AEIOUSTMNPRBCDLKH'.split('').filter((ch) => !ans.includes(ch))).slice(0, 2);
       const letters = shuffle([...ans.split(''), ...distractors]);
 
+      const head = formatSay('Spell the word!', `Ghép chữ tiếng Anh: ${w.vi}`);
+
       viewEl.innerHTML = `
         <section class="game-stage">
           ${renderProgressDots(words.length, r)}
           <div class="stage-head">
             ${renderBear('happy', 'sm')}
-            <button class="say say-btn" id="sp-replay" aria-label="Nghe lại">
+            <button class="say say-btn" id="sp-replay" aria-label="Replay">
               <span class="say-replay" aria-hidden="true">🔊</span>
-              <div class="en" id="en">Spell the word!</div>
-              <div class="vi" id="vi">Ghép chữ thành từ: ${w.vi}</div>
+              <div class="en" id="en">${head.primary}</div>
+              <div class="vi" id="vi" ${head.secondary ? '' : 'hidden'}>${head.secondary}</div>
             </button>
           </div>
           <div class="vis">
@@ -428,10 +486,15 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
 
       viewEl.querySelector('#sp-replay').addEventListener('click', () => {
         hapticTap();
-        speakSeq([
-          [w.en, 'en-US'],
-          [w.vi, 'vi-VN']
-        ]);
+        speakSeq(
+          filterSpeech(
+            [
+              [w.en, 'en-US'],
+              [w.vi, 'vi-VN']
+            ],
+            { keepEnglishWord: true }
+          )
+        );
       });
 
       const choicesEl = viewEl.querySelector('#choices');
@@ -457,15 +520,23 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
               sfx('good');
               const unlocked = store.addStar(1);
               if (unlocked.length && onToast) {
-                onToast(`🎁 Mở khóa Sticker: ${unlocked[0].emoji} ${unlocked[0].vi}`);
+                const s = unlocked[0];
+                onToast(ui.toastSticker(s.emoji, lang === 'en' ? s.en : s.vi));
               }
-              viewEl.querySelector('#en').textContent = `${cap(w.en)}!`;
-              viewEl.querySelector('#vi').textContent = cap(w.vi);
+              const doneLines = formatSay(`${cap(w.en)}!`, `${cap(w.en)} · ${cap(w.vi)}`);
+              viewEl.querySelector('#en').textContent = doneLines.primary;
+              const viEl = viewEl.querySelector('#vi');
+              viEl.textContent = doneLines.secondary;
+              viEl.hidden = !doneLines.secondary;
+
               speakSeq(
-                [
-                  [`${w.en}!`, 'en-US'],
-                  [w.vi, 'vi-VN']
-                ],
+                filterSpeech(
+                  [
+                    [`${w.en}!`, 'en-US'],
+                    [w.vi, 'vi-VN']
+                  ],
+                  { keepEnglishWord: true }
+                ),
                 () => {
                   r++;
                   if (r < words.length) {
@@ -475,7 +546,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
                       viewEl,
                       gameKey,
                       emoji: '🔠',
-                      subtitle: `Bé đã ghép đúng ${words.length} từ tiếng Anh!`,
+                      subtitle: ui.spellWin(words.length),
                       correctFirst: firstTryCount,
                       total: words.length,
                       onAgain: () => spellGame({ minLen, maxLen, count: totalWords, gameKey }),
@@ -486,7 +557,6 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
                 }
               );
             } else {
-              // Chỉ đọc chữ cái đơn khi chưa phải chữ cuối (tránh bị cancel ngay lập tức)
               speakSingle(ch, 'en-US');
             }
           } else {
@@ -494,71 +564,97 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
             hapticError();
             sfx('bad');
             animateBear(viewEl, 'tilt');
-            viewEl.querySelector('#en').textContent = 'Try again!';
-            viewEl.querySelector('#vi').textContent = 'Thử chữ khác nhé!';
+            const errLines = formatSay('Try again!', ui.tryAgainSpell);
+            viewEl.querySelector('#en').textContent = errLines.primary;
+            const viEl = viewEl.querySelector('#vi');
+            viEl.textContent = errLines.secondary;
+            viEl.hidden = !errLines.secondary;
             speakSingle(ch, 'en-US');
           }
         });
         choicesEl.appendChild(b);
       });
 
-      speakSeq([
-        ['Spell the word!', 'en-US'],
-        [w.vi, 'vi-VN']
-      ]);
+      speakSeq(
+        lang === 'en'
+          ? [
+              ['Spell the word!', 'en-US'],
+              [w.en, 'en-US']
+            ]
+          : lang === 'vi'
+            ? [
+                ['Ghép chữ thành từ nhé!', 'vi-VN'],
+                [w.vi, 'vi-VN']
+              ]
+            : [
+                ['Spell the word!', 'en-US'],
+                [w.vi, 'vi-VN']
+              ]
+      );
     }
 
     nextWord();
   }
 
-  // 9. Đây là gì? (Từ vựng cơ bản đã khử trùng lặp)
+  // 9. Đây là gì?
   function wordpic() {
+    const lang = getLang();
     const sample = shuffle(VOCAB_BASIC).slice(0, 6);
     runQuiz({
       ...common,
       gameKey: 'wordpic',
       rounds: 6,
       hintOnMiss: true,
+      keepEnglishWord: lang !== 'vi',
       onAgain: wordpic,
       buildRound: (r) => {
-        const t = sample[r];
-        const m = makeChoicesFromPool(t, VOCAB_BASIC, (x) => x.en);
+        const tItem = sample[r];
+        const m = makeChoicesFromPool(tItem, VOCAB_BASIC, (x) => (lang === 'vi' ? cap(x.vi) : x.en));
         return {
-          vis: `<div class="wordpic-emo">${t.e}</div>`,
+          vis: `<div class="wordpic-emo">${tItem.e}</div>`,
           en: 'What is this?',
           vi: 'Đây là gì nhỉ?',
-          say: [['What is this?', 'en-US']],
+          say: [
+            ['What is this?', 'en-US'],
+            ['Đây là gì nhỉ?', 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           txt: true,
           win: [
-            [`${t.en}!`, 'en-US'],
-            [t.vi, 'vi-VN']
+            [`${tItem.en}!`, 'en-US'],
+            [tItem.vi, 'vi-VN']
           ],
-          we: `${cap(t.en)}!`,
-          wv: cap(t.vi)
+          we: `${cap(tItem.en)}!`,
+          wv: cap(tItem.vi)
         };
       }
     });
   }
 
-  function mathRound(preHtml, txt, spokenVi, ans) {
+  function mathRound(preHtml, txt, spokenVi, spokenEn, ans) {
     const m = makeNumChoices(ans, { min: 0 });
     return {
       vis: `${preHtml ? `<div class="math-vis">${preHtml}</div>` : ''}<div class="bigt">${txt} = ?</div>`,
       en: 'Calculate!',
       vi: 'Bằng mấy nhỉ?',
-      say: [[`${spokenVi} bằng mấy?`, 'vi-VN']],
+      say: [
+        [`What is ${spokenEn}?`, 'en-US'],
+        [`${spokenVi} bằng mấy?`, 'vi-VN']
+      ],
       opts: m.opts,
       answerIndex: m.answerIndex,
       num: true,
-      win: [[String(ans), 'vi-VN']],
-      we: 'Great!',
+      win: [
+        [String(ans), 'en-US'],
+        [String(ans), 'vi-VN']
+      ],
+      we: `${txt} = ${ans}`,
       wv: `${txt} = ${ans}`
     };
   }
 
-  // 10. Cộng trừ trong 10 (Nâng cấp phép trừ trực quan: gạch mờ số lượng bị trừ!)
+  // 10. Cộng trừ trong 10
   function add10() {
     runQuiz({
       ...common,
@@ -571,13 +667,19 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
         if (rnd(2)) {
           const a = 1 + rnd(5);
           const b = 1 + rnd(5);
-          return mathRound(`${e.repeat(a)} <span class="op">+</span> ${e.repeat(b)}`, `${a} + ${b}`, `${a} cộng ${b}`, a + b);
+          return mathRound(
+            `${e.repeat(a)} <span class="op">+</span> ${e.repeat(b)}`,
+            `${a} + ${b}`,
+            `${a} cộng ${b}`,
+            `${a} plus ${b}`,
+            a + b
+          );
         }
         const a = 2 + rnd(8);
         const b = 1 + rnd(a - 1);
         const keepHtml = e.repeat(a - b);
         const crossHtml = Array.from({ length: b }, () => `<span class="crossed">${e}</span>`).join('');
-        return mathRound(`${keepHtml}${crossHtml}`, `${a} − ${b}`, `${a} trừ ${b}`, a - b);
+        return mathRound(`${keepHtml}${crossHtml}`, `${a} − ${b}`, `${a} trừ ${b}`, `${a} minus ${b}`, a - b);
       }
     });
   }
@@ -592,20 +694,20 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       showScore: true,
       onAgain: math2,
       buildRound: () => {
-        const t = rnd(3);
-        if (t === 0) {
+        const type = rnd(3);
+        if (type === 0) {
           const a = 10 + rnd(41);
           const b = 10 + rnd(90 - a);
-          return mathRound('', `${a} + ${b}`, `${a} cộng ${b}`, a + b);
+          return mathRound('', `${a} + ${b}`, `${a} cộng ${b}`, `${a} plus ${b}`, a + b);
         }
-        if (t === 1) {
+        if (type === 1) {
           const a = 30 + rnd(70);
           const b = 10 + rnd(a - 19);
-          return mathRound('', `${a} − ${b}`, `${a} trừ ${b}`, a - b);
+          return mathRound('', `${a} − ${b}`, `${a} trừ ${b}`, `${a} minus ${b}`, a - b);
         }
         const a = 2 + rnd(9);
         const b = 2 + rnd(9);
-        return mathRound('', `${a} × ${b}`, `${a} nhân ${b}`, a * b);
+        return mathRound('', `${a} × ${b}`, `${a} nhân ${b}`, `${a} times ${b}`, a * b);
       }
     });
   }
@@ -620,17 +722,17 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       showScore: true,
       onAgain: math3,
       buildRound: () => {
-        const t = rnd(3);
-        if (t === 0) {
+        const type = rnd(3);
+        if (type === 0) {
           const a = 6 + rnd(7);
           const b = 6 + rnd(7);
-          return mathRound('', `${a} × ${b}`, `${a} nhân ${b}`, a * b);
+          return mathRound('', `${a} × ${b}`, `${a} nhân ${b}`, `${a} times ${b}`, a * b);
         }
-        if (t === 1) {
+        if (type === 1) {
           const b = 2 + rnd(11);
           const c = 2 + rnd(11);
           const a = b * c;
-          return mathRound('', `${a} ÷ ${b}`, `${a} chia ${b}`, c);
+          return mathRound('', `${a} ÷ ${b}`, `${a} chia ${b}`, `${a} divided by ${b}`, c);
         }
         const a = 1 + rnd(9);
         const b = 1 + rnd(9);
@@ -639,6 +741,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
           '',
           `(${a} + ${b}) × ${c}`,
           `mở ngoặc ${a} cộng ${b}, đóng ngoặc, nhân ${c}`,
+          `${a} plus ${b}, times ${c}`,
           (a + b) * c
         );
       }
@@ -655,17 +758,17 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       showScore: true,
       onAgain: () => patternGame(hard, gameKey),
       buildRound: () => {
-        const t = hard ? rnd(4) : 0;
+        const type = hard ? rnd(4) : 0;
         let s;
-        if (t === 0) {
+        if (type === 0) {
           const a = hard ? 5 + rnd(20) : 1 + rnd(10);
           const d = hard ? 4 + rnd(9) : 2 + rnd(4);
           s = [0, 1, 2, 3, 4].map((i) => a + d * i);
-        } else if (t === 1) {
+        } else if (type === 1) {
           const a = 1 + rnd(3);
           const d = 2 + rnd(2);
           s = [0, 1, 2, 3, 4].map((i) => a * Math.pow(d, i));
-        } else if (t === 2) {
+        } else if (type === 2) {
           const a = 2 + rnd(5);
           s = [0, 1, 2, 3, 4].map((i) => (a + i) * (a + i));
         } else {
@@ -677,20 +780,27 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
           vis: `<div class="bigt pattern-seq">${s.slice(0, 4).join(', ')}, ?</div>`,
           en: 'What comes next?',
           vi: 'Số tiếp theo là số nào?',
-          say: [['Số tiếp theo là số nào?', 'vi-VN']],
+          say: [
+            ['What comes next?', 'en-US'],
+            ['Số tiếp theo là số nào?', 'vi-VN']
+          ],
           opts: m.opts,
           answerIndex: m.answerIndex,
           num: true,
-          win: [[String(s[4]), 'vi-VN']],
-          we: 'Great!',
+          win: [
+            [String(s[4]), 'en-US'],
+            [String(s[4]), 'vi-VN']
+          ],
+          we: `Next is ${s[4]}!`,
           wv: `Số tiếp theo là ${s[4]}`
         };
       }
     });
   }
 
-  // 15 & 18. Nghĩa của từ (cơ bản & nâng cao)
-  function meaningGame(pool, gameKey) {
+  // 15 & 18. Nghĩa của từ (Chế độ English thuần dùng hình ảnh/định nghĩa tiếng Anh; Việt & Song ngữ hỏi nghĩa tiếng Việt)
+  function meaningGame(pool, gameKey, isHard = false) {
+    const lang = getLang();
     const sample = shuffle(pool).slice(0, 8);
     runQuiz({
       ...common,
@@ -698,24 +808,55 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       rounds: 8,
       hintOnMiss: false,
       showScore: true,
-      onAgain: () => meaningGame(pool, gameKey),
+      keepEnglishWord: true,
+      onAgain: () => meaningGame(pool, gameKey, isHard),
       buildRound: (r) => {
-        const t = sample[r];
-        const m = makeChoicesFromPool(t, pool, (x) => x.vi);
+        const tItem = sample[r];
+        if (lang === 'en') {
+          if (isHard) {
+            const m = makeChoicesFromPool(tItem, pool, (x) => x.clueEn);
+            return {
+              vis: `<div class="bigt">${tItem.en}</div>`,
+              en: 'What does this word mean?',
+              vi: 'Từ này nghĩa là gì?',
+              say: [[tItem.en, 'en-US']],
+              opts: m.opts,
+              answerIndex: m.answerIndex,
+              txt: true,
+              win: [[`${tItem.en}!`, 'en-US']],
+              we: `${cap(tItem.en)}!`,
+              wv: tItem.vi
+            };
+          }
+          const m = makeChoicesFromPool(tItem, pool, (x) => x.e);
+          return {
+            vis: `<div class="bigt">${tItem.en}</div>`,
+            en: 'Match the picture!',
+            vi: 'Chọn hình đúng nhé!',
+            say: [[tItem.en, 'en-US']],
+            opts: m.opts,
+            answerIndex: m.answerIndex,
+            win: [[`${tItem.en}!`, 'en-US']],
+            we: `${cap(tItem.en)} ${tItem.e}`,
+            wv: tItem.vi
+          };
+        }
+
+        const m = makeChoicesFromPool(tItem, pool, (x) => x.vi);
         return {
-          vis: `<div class="bigt">${t.en}</div>`,
+          vis: `<div class="bigt">${tItem.en}</div>`,
           en: 'What does it mean?',
           vi: 'Từ này nghĩa là gì?',
-          say: [[t.en, 'en-US']],
+          say: [[tItem.en, 'en-US']],
           opts: m.opts,
           answerIndex: m.answerIndex,
           txt: true,
           win: [
-            [`${t.en}!`, 'en-US'],
-            [t.vi, 'vi-VN']
+            [`${tItem.en}!`, 'en-US'],
+            [tItem.vi, 'vi-VN']
           ],
-          we: cap(t.en),
-          wv: cap(t.vi)
+          we: cap(tItem.en),
+          wv: cap(tItem.vi)
         };
       }
     });
@@ -736,9 +877,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     math2,
     pat1: () => patternGame(false, 'pat1'),
     spell2: () => spellGame({ minLen: 5, maxLen: 6, count: 4, gameKey: 'spell2' }),
-    mean1: () => meaningGame(VOCAB_BASIC, 'mean1'),
+    mean1: () => meaningGame(VOCAB_BASIC, 'mean1', false),
     math3,
     pat2: () => patternGame(true, 'pat2'),
-    mean2: () => meaningGame(VOCAB_HARD, 'mean2')
+    mean2: () => meaningGame(VOCAB_HARD, 'mean2', true)
   };
 }

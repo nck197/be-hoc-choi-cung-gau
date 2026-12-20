@@ -1,4 +1,4 @@
-// Điểm khởi chạy chính - Bé học chơi cùng Gấu v2.0 (iPhone & iPad / App Store Ready)
+// Điểm khởi chạy chính - Bé học chơi cùng Gấu v2.0 (Hỗ trợ chọn Tiếng Việt / English / Song ngữ)
 
 import './styles.css';
 import { Capacitor } from '@capacitor/core';
@@ -7,6 +7,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
 import { AGES, AVATARS, GAME_META } from './data/content.js';
+import { getLang, t, formatSay, filterSpeech, LANG_OPTIONS } from './data/i18n.js';
 import { store } from './services/storage.js';
 import { sfx, speakSeq, stopSpeech, unlockAudioOnGesture } from './services/audio.js';
 import { hapticTap } from './services/haptics.js';
@@ -21,11 +22,11 @@ const overlayEl = $('ov');
 const toastEl = $('toast');
 
 let currentAge = null;
+let currentGameKey = null;
 let currentScreen = 'ages'; // 'ages' | 'games' | 'play' | 'stickers'
 let appForeground = true;
 let toastTimer = null;
 
-// --- Pháo giấy ăn mừng siêu nhẹ (tôn trọng prefers-reduced-motion) ---
 function fireConfetti() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = $('confetti');
@@ -64,11 +65,8 @@ function fireConfetti() {
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
     });
-    if (frames < 95) {
-      requestAnimationFrame(tick);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    if (frames < 95) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   requestAnimationFrame(tick);
 }
@@ -80,41 +78,73 @@ function showToast(message) {
   toastEl.hidden = false;
   toastTimer = setTimeout(() => {
     toastEl.hidden = true;
-  }, 3200);
+  }, 3000);
 }
 
-// --- Đồng bộ giao diện Sáng / Tối + Status Bar iOS ---
 function applyTheme() {
   const mode = store.settings.theme || 'auto';
-  if (mode === 'auto') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', mode);
-  }
+  if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', mode);
+
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const isDark = mode === 'dark' || (mode === 'auto' && prefersDark);
-
   if (Capacitor.isNativePlatform()) {
     StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light }).catch(() => {});
   }
 }
 
-// --- Cập nhật thanh trên cùng ---
 function syncTopBar() {
   const p = store.activeProfile;
   const av = AVATARS.find((a) => a.id === p.avatar) || AVATARS[0];
+  const lang = getLang();
+  const ui = t();
+  const langOpt = LANG_OPTIONS.find((o) => o.id === lang) || LANG_OPTIONS[2];
+
+  document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
   $('profile-avatar').textContent = av.emoji;
   $('profile-name').textContent = p.name;
   $('stars').textContent = `⭐ ${p.stars || 0}`;
   $('sticker-dot').hidden = !p.hasUnseenSticker;
 
+  const langBtn = $('lang-btn');
+  if (langBtn) {
+    langBtn.textContent = `${langOpt.flag} ${langOpt.short}`;
+    langBtn.setAttribute('aria-label', ui.chooseLang);
+  }
+
+  $('home').setAttribute('aria-label', ui.homeAria);
+  $('profile-pill').setAttribute('aria-label', ui.profileAria);
+  $('stickers-btn').setAttribute('aria-label', ui.stickersAria);
+  $('gear').setAttribute('aria-label', ui.parentAria);
+
   const isMuted = !store.settings.tts && !store.settings.sfx;
   $('mute-btn').textContent = isMuted ? '🔇' : '🔊';
-  $('mute-btn').setAttribute('aria-label', isMuted ? 'Đang tắt âm thanh, chạm để bật' : 'Đang bật âm thanh, chạm để tắt');
 }
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function refreshCurrentScreen() {
+  syncTopBar();
+  if (currentScreen === 'ages') showAgeMenu();
+  else if (currentScreen === 'games') showGameMenu(currentAge ?? 0);
+  else if (currentScreen === 'stickers') openStickers();
+  else if (currentScreen === 'play' && currentGameKey && games[currentGameKey]) {
+    games[currentGameKey]();
+  }
+}
+
+function setLanguage(nextLang) {
+  store.updateSettings({ language: nextLang });
+  const msg =
+    nextLang === 'vi'
+      ? '🇻🇳 Đã chuyển sang Tiếng Việt'
+      : nextLang === 'en'
+        ? '🇺🇸 Switched to English'
+        : '🌐 Chế độ Song ngữ (Việt + Anh)';
+  showToast(msg);
+  refreshCurrentScreen();
 }
 
 // --- Màn hình Chọn nhóm tuổi ---
@@ -122,46 +152,70 @@ function showAgeMenu() {
   stopSpeech();
   currentScreen = 'ages';
   currentAge = null;
+  currentGameKey = null;
   const p = store.activeProfile;
+  const lang = getLang();
+  const ui = t();
+  const greet = formatSay(`Hello, ${p.name}!`, `Xin chào, ${p.name}!`);
+  const subText = lang === 'both' ? ui.agePromptSub : lang === 'en' ? ui.agePromptSub : ui.agePromptSub;
 
   viewEl.innerHTML = `
     <section class="menu-screen">
+      <div class="lang-bar" role="group" aria-label="${ui.chooseLang}">
+        ${LANG_OPTIONS.map(
+          (opt) =>
+            `<button type="button" class="lang-chip ${lang === opt.id ? 'active' : ''}" data-set-lang="${opt.id}">${opt.flag} ${opt.label}</button>`
+        ).join('')}
+      </div>
+
       <div class="hero-row">
-        <button class="bear-tap" id="bear-greet" aria-label="Chạm vào chú Gấu để chào">
+        <button class="bear-tap" id="bear-greet" aria-label="Bear">
           ${renderBear('happy', 'md')}
         </button>
         <div class="say">
-          <div class="en">Hello, ${escapeHtml(p.name)}!</div>
-          <div class="vi">Xin chào! Bé chọn nhóm tuổi để bắt đầu nhé</div>
+          <div class="en">${escapeHtml(greet.primary)}</div>
+          <div class="vi">${escapeHtml(subText)}</div>
         </div>
       </div>
 
       <div class="age-grid">
-        ${AGES.map(
-          (a) => `
-          <button class="tile age-tile" data-age="${a.id}" style="--accent:${a.color}">
-            <span class="tile-emo">${a.emoji}</span>
-            <span class="tile-text">
-              <strong>${a.title}</strong>
-              <small>${a.subtitle}</small>
-            </span>
-          </button>
-        `
-        ).join('')}
+        ${AGES.map((a) => {
+          const title = lang === 'en' ? a.titleEn : a.title;
+          const subtitle = lang === 'en' ? a.subtitleEn : a.subtitle;
+          return `
+            <button class="tile age-tile" data-age="${a.id}" style="--accent:${a.color}">
+              <span class="tile-emo">${a.emoji}</span>
+              <span class="tile-text">
+                <strong>${title}</strong>
+                <small>${subtitle}</small>
+              </span>
+            </button>
+          `;
+        }).join('')}
       </div>
 
-      <div class="hint-p">Ba mẹ chạm biểu tượng ⚙️ góc trên để quản lý hồ sơ, hẹn giờ chơi &amp; cài đặt</div>
+      <div class="hint-p">${ui.parentHint}</div>
     </section>
   `;
+
+  viewEl.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      hapticTap();
+      sfx('pop');
+      setLanguage(btn.dataset.setLang);
+    });
+  });
 
   viewEl.querySelector('#bear-greet').addEventListener('click', () => {
     hapticTap();
     sfx('pop');
     animateBear(viewEl, 'dance');
-    speakSeq([
-      ['Hello! Let’s play together!', 'en-US'],
-      ['Xin chào bé yêu!', 'vi-VN']
-    ]);
+    speakSeq(
+      filterSpeech([
+        ['Hello! Let’s play together!', 'en-US'],
+        ['Xin chào bé yêu! Cùng học chơi nào!', 'vi-VN']
+      ])
+    );
   });
 
   viewEl.querySelectorAll('[data-age]').forEach((btn) => {
@@ -180,18 +234,21 @@ function showGameMenu(ageId) {
   stopSpeech();
   currentScreen = 'games';
   currentAge = ageId;
+  currentGameKey = null;
   const age = AGES[ageId] || AGES[0];
   const stats = store.activeProfile.gameStats || {};
+  const lang = getLang();
+  const ui = t();
 
   viewEl.innerHTML = `
     <section class="menu-screen">
       <div class="hero-row">
-        <button class="bear-tap" id="bear-encourage" aria-label="Chạm vào chú Gấu">
+        <button class="bear-tap" id="bear-encourage" aria-label="Bear">
           ${renderBear('happy', 'sm')}
         </button>
         <div class="say">
-          <div class="en">${age.emoji} ${age.title}</div>
-          <div class="vi">Chọn trò chơi bé thích nào!</div>
+          <div class="en">${age.emoji} ${lang === 'en' ? age.titleEn : age.title}</div>
+          <div class="vi">${ui.pickGameSub}</div>
         </div>
       </div>
 
@@ -207,10 +264,10 @@ function showGameMenu(ageId) {
               <button class="tile game-tile" data-game="${key}" style="--accent:${age.color}">
                 <span class="tile-emo">${meta.emoji}</span>
                 <span class="tile-text">
-                  <strong>${meta.title}</strong>
+                  <strong>${lang === 'en' ? meta.titleEn : meta.title}</strong>
                   <small class="game-meta-row">
-                    <span>${meta.skill}</span>
-                    <span class="mini-stars" aria-label="Đạt ${best} trên 3 sao">${starsBadge}</span>
+                    <span>${lang === 'en' ? meta.skillEn : meta.skill}</span>
+                    <span class="mini-stars" aria-label="${best}/3">${starsBadge}</span>
                   </small>
                 </span>
               </button>
@@ -220,8 +277,8 @@ function showGameMenu(ageId) {
       </div>
 
       <div class="menu-footer-actions">
-        <button class="big alt" id="change-age-btn">🔄 Đổi nhóm tuổi</button>
-        <button class="big alt" id="open-stickers-btn">🏅 Sổ Sticker</button>
+        <button class="big alt" id="change-age-btn">${ui.changeAge}</button>
+        <button class="big alt" id="open-stickers-btn">${ui.stickerBookBtn}</button>
       </div>
     </section>
   `;
@@ -230,7 +287,12 @@ function showGameMenu(ageId) {
     hapticTap();
     sfx('pop');
     animateBear(viewEl, 'dance');
-    speakSeq([['Pick a fun game!', 'en-US']]);
+    speakSeq(
+      filterSpeech([
+        ['Pick a fun game!', 'en-US'],
+        ['Chọn trò chơi bé thích nào!', 'vi-VN']
+      ])
+    );
   });
 
   viewEl.querySelectorAll('[data-game]').forEach((btn) => {
@@ -238,8 +300,8 @@ function showGameMenu(ageId) {
       hapticTap();
       sfx('pop');
       currentScreen = 'play';
-      const key = btn.dataset.game;
-      if (games[key]) games[key]();
+      currentGameKey = btn.dataset.game;
+      if (games[currentGameKey]) games[currentGameKey]();
     });
   });
 
@@ -276,15 +338,18 @@ const games = createGames({
 const parentCtrl = createParentController({
   overlayEl,
   onThemeChange: applyTheme,
-  onProfileSwitched: () => {
-    syncTopBar();
-    if (currentScreen === 'ages') showAgeMenu();
-    else if (currentScreen === 'games') showGameMenu(currentAge ?? 0);
-    else if (currentScreen === 'stickers') openStickers();
+  onLanguageChange: (nextLang) => {
+    const msg =
+      nextLang === 'vi'
+        ? '🇻🇳 Đã chuyển sang Tiếng Việt'
+        : nextLang === 'en'
+          ? '🇺🇸 Switched to English'
+          : '🌐 Chế độ Song ngữ (Việt + Anh)';
+    showToast(msg);
+    refreshCurrentScreen();
   },
-  onUnlocked: () => {
-    syncTopBar();
-  }
+  onProfileSwitched: refreshCurrentScreen,
+  onUnlocked: syncTopBar
 });
 
 // --- Sự kiện thanh điều hướng trên cùng ---
@@ -292,11 +357,8 @@ $('home').addEventListener('click', () => {
   if (store.settings.timerLocked || parentCtrl.isOpen()) return;
   hapticTap();
   sfx('pop');
-  if (currentScreen === 'play' || currentScreen === 'stickers') {
-    goBackToMenu();
-  } else {
-    showAgeMenu();
-  }
+  if (currentScreen === 'play' || currentScreen === 'stickers') goBackToMenu();
+  else showAgeMenu();
 });
 
 $('profile-pill').addEventListener('click', () => {
@@ -313,18 +375,26 @@ $('stickers-btn').addEventListener('click', () => {
   openStickers();
 });
 
+$('lang-btn').addEventListener('click', () => {
+  if (store.settings.timerLocked || parentCtrl.isOpen()) return;
+  hapticTap();
+  sfx('pop');
+  parentCtrl.openLanguagePicker();
+});
+
 $('mute-btn').addEventListener('click', () => {
   if (parentCtrl.isOpen()) return;
   hapticTap();
+  const ui = t();
   const currentlyMuted = !store.settings.tts && !store.settings.sfx;
   if (currentlyMuted) {
     store.updateSettings({ tts: true, sfx: true });
     sfx('pop');
-    showToast('🔊 Đã bật lại âm thanh & giọng đọc');
+    showToast(ui.muteOn);
   } else {
     stopSpeech();
     store.updateSettings({ tts: false, sfx: false });
-    showToast('🔇 Đã tạm tắt âm thanh');
+    showToast(ui.muteOff);
   }
 });
 
@@ -335,7 +405,7 @@ $('gear').addEventListener('click', () => {
   parentCtrl.openFromGear();
 });
 
-// --- Bộ đếm thời gian chơi thông minh (chỉ tính khi app đang mở active!) ---
+// --- Bộ đếm thời gian chơi thông minh ---
 document.addEventListener('visibilitychange', () => {
   appForeground = document.visibilityState === 'visible';
   if (!appForeground) stopSpeech();
@@ -351,9 +421,7 @@ if (Capacitor.isNativePlatform()) {
 setInterval(() => {
   if (!appForeground || parentCtrl.isOpen() || store.settings.timerLocked) return;
   const justLocked = store.addActivePlayTime(1000);
-  if (justLocked) {
-    parentCtrl.showTimeUpLock();
-  }
+  if (justLocked) parentCtrl.showTimeUpLock();
 }, 1000);
 
 // --- Khởi chạy ứng dụng ---

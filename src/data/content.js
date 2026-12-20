@@ -71,32 +71,32 @@ export const VOCAB_BASIC = (() => {
   return out;
 })();
 
-// Từ vựng nâng cao cho bé 9–11 tuổi (chuẩn US English khớp giọng đọc en-US)
+// Từ vựng nâng cao cho bé 9–11 tuổi (có cả nghĩa tiếng Việt và gợi ý định nghĩa tiếng Anh ngắn)
 export const VOCAB_HARD = [
-  { en: 'library', vi: 'thư viện' },
-  { en: 'elephant', vi: 'con voi' },
-  { en: 'beautiful', vi: 'xinh đẹp' },
-  { en: 'mountain', vi: 'ngọn núi' },
-  { en: 'kitchen', vi: 'nhà bếp' },
-  { en: 'hospital', vi: 'bệnh viện' },
-  { en: 'weather', vi: 'thời tiết' },
-  { en: 'breakfast', vi: 'bữa sáng' },
-  { en: 'holiday', vi: 'kỳ nghỉ' },
-  { en: 'neighbor', vi: 'hàng xóm' },
-  { en: 'dangerous', vi: 'nguy hiểm' },
-  { en: 'important', vi: 'quan trọng' },
-  { en: 'adventure', vi: 'cuộc phiêu lưu' },
-  { en: 'knowledge', vi: 'kiến thức' },
-  { en: 'vegetable', vi: 'rau củ' },
-  { en: 'strange', vi: 'kỳ lạ' },
-  { en: 'science', vi: 'khoa học' },
-  { en: 'planet', vi: 'hành tinh' },
-  { en: 'bridge', vi: 'cây cầu' },
-  { en: 'journey', vi: 'hành trình' },
-  { en: 'recycle', vi: 'tái chế' },
-  { en: 'friendly', vi: 'thân thiện' },
-  { en: 'curious', vi: 'tò mò' },
-  { en: 'universe', vi: 'vũ trụ' }
+  { en: 'library', vi: 'thư viện', clueEn: 'A quiet place full of books' },
+  { en: 'elephant', vi: 'con voi', clueEn: 'Huge gray animal with a trunk' },
+  { en: 'beautiful', vi: 'xinh đẹp', clueEn: 'Very lovely to look at' },
+  { en: 'mountain', vi: 'ngọn núi', clueEn: 'Very tall rocky land' },
+  { en: 'kitchen', vi: 'nhà bếp', clueEn: 'Room where we cook food' },
+  { en: 'hospital', vi: 'bệnh viện', clueEn: 'Place where doctors help you' },
+  { en: 'weather', vi: 'thời tiết', clueEn: 'Sunny, rainy, or windy outside' },
+  { en: 'breakfast', vi: 'bữa sáng', clueEn: 'First meal of the morning' },
+  { en: 'holiday', vi: 'kỳ nghỉ', clueEn: 'Special days off for fun' },
+  { en: 'neighbor', vi: 'hàng xóm', clueEn: 'Person living next door' },
+  { en: 'dangerous', vi: 'nguy hiểm', clueEn: 'Not safe; could hurt you' },
+  { en: 'important', vi: 'quan trọng', clueEn: 'Matters a lot' },
+  { en: 'adventure', vi: 'cuộc phiêu lưu', clueEn: 'An exciting journey' },
+  { en: 'knowledge', vi: 'kiến thức', clueEn: 'What you learn and know' },
+  { en: 'vegetable', vi: 'rau củ', clueEn: 'Healthy plant food like carrots' },
+  { en: 'strange', vi: 'kỳ lạ', clueEn: 'Unusual or surprising' },
+  { en: 'science', vi: 'khoa học', clueEn: 'Study of how nature works' },
+  { en: 'planet', vi: 'hành tinh', clueEn: 'Large world orbiting a star' },
+  { en: 'bridge', vi: 'cây cầu', clueEn: 'Path built across a river' },
+  { en: 'journey', vi: 'hành trình', clueEn: 'A long trip to a new place' },
+  { en: 'recycle', vi: 'tái chế', clueEn: 'Turn old items into new ones' },
+  { en: 'friendly', vi: 'thân thiện', clueEn: 'Kind and nice to others' },
+  { en: 'curious', vi: 'tò mò', clueEn: 'Eager to learn new things' },
+  { en: 'universe', vi: 'vũ trụ', clueEn: 'All of space, stars & planets' }
 ];
 
 // Màu sắc vẽ bằng SVG sắc nét, đồng nhất trên mọi thiết bị iOS
@@ -185,7 +185,9 @@ export const AGES = [
     id: 0,
     emoji: '🧸',
     title: '2–3 tuổi',
+    titleEn: 'Ages 2–3',
     subtitle: 'Chữ cái & từ đầu tiên',
+    subtitleEn: 'ABCs & first words',
     color: '#ff9f43',
     games: ['learn', 'find', 'picnic']
   },
@@ -193,7 +195,9 @@ export const AGES = [
     id: 1,
     emoji: '🎈',
     title: '3–4 tuổi',
+    titleEn: 'Ages 3–4',
     subtitle: 'Số đếm, màu sắc, hình dạng, trí nhớ',
+    subtitleEn: 'Counting, colors, shapes & memory',
     color: '#ee5253',
     games: ['count', 'color', 'shape', 'memory1']
   },
@@ -201,7 +205,9 @@ export const AGES = [
     id: 2,
     emoji: '🎒',
     title: '5–6 tuổi',
+    titleEn: 'Ages 5–6',
     subtitle: 'Ghép chữ, từ vựng, cộng trừ, trí nhớ',
+    subtitleEn: 'Spelling, words, +/- to 10 & memory',
     color: '#10ac84',
     games: ['spell', 'wordpic', 'add10', 'memory2']
   },
@@ -209,7 +215,9 @@ export const AGES = [
     id: 3,
     emoji: '🚀',
     title: '7–8 tuổi',
+    titleEn: 'Ages 7–8',
     subtitle: 'Toán vui, dãy số, ghép từ, nghĩa từ',
+    subtitleEn: 'Fun math, patterns, spelling & vocab',
     color: '#2e86de',
     games: ['math2', 'pat1', 'spell2', 'mean1']
   },
@@ -217,29 +225,31 @@ export const AGES = [
     id: 4,
     emoji: '🔭',
     title: '9–11 tuổi',
+    titleEn: 'Ages 9–11',
     subtitle: 'Toán nhanh, quy luật khó, từ nâng cao',
+    subtitleEn: 'Fast math, hard patterns & vocabulary',
     color: '#8854d0',
     games: ['math3', 'pat2', 'mean2']
   }
 ];
 
 export const GAME_META = {
-  learn: { emoji: '🔤', title: 'Học chữ cái', skill: 'Chữ cái' },
-  find: { emoji: '🔍', title: 'Tìm chữ cái', skill: 'Chữ cái' },
-  picnic: { emoji: '🧺', title: 'Gấu đi picnic', skill: 'Từ đầu tiên' },
-  count: { emoji: '🔢', title: 'Đếm số', skill: 'Số học' },
-  color: { emoji: '🎨', title: 'Màu sắc', skill: 'Nhận biết' },
-  shape: { emoji: '🔷', title: 'Hình dạng', skill: 'Nhận biết' },
-  memory1: { emoji: '🃏', title: 'Lật thẻ trí nhớ', skill: 'Trí nhớ' },
-  spell: { emoji: '🔠', title: 'Ghép chữ cơ bản', skill: 'Đánh vần' },
-  wordpic: { emoji: '🖼️', title: 'Đây là gì?', skill: 'Từ vựng' },
-  add10: { emoji: '➕', title: 'Cộng trừ trong 10', skill: 'Toán học' },
-  memory2: { emoji: '🧠', title: 'Siêu trí nhớ', skill: 'Trí nhớ' },
-  math2: { emoji: '🧮', title: 'Toán vui', skill: 'Toán học' },
-  pat1: { emoji: '🔮', title: 'Dãy số bí ẩn', skill: 'Tư duy' },
-  spell2: { emoji: '✍️', title: 'Ghép từ nâng cao', skill: 'Đánh vần' },
-  mean1: { emoji: '📖', title: 'Nghĩa của từ', skill: 'Từ vựng' },
-  math3: { emoji: '⚡', title: 'Toán nhanh', skill: 'Toán học' },
-  pat2: { emoji: '🧩', title: 'Quy luật khó', skill: 'Tư duy' },
-  mean2: { emoji: '📚', title: 'Từ vựng nâng cao', skill: 'Từ vựng' }
+  learn: { emoji: '🔤', title: 'Học chữ cái', titleEn: 'Learn ABCs', skill: 'Chữ cái', skillEn: 'Alphabet' },
+  find: { emoji: '🔍', title: 'Tìm chữ cái', titleEn: 'Find the Letter', skill: 'Chữ cái', skillEn: 'Alphabet' },
+  picnic: { emoji: '🧺', title: 'Gấu đi picnic', titleEn: 'Bear’s Picnic', skill: 'Từ đầu tiên', skillEn: 'First Words' },
+  count: { emoji: '🔢', title: 'Đếm số', titleEn: 'Counting 1–10', skill: 'Số học', skillEn: 'Numbers' },
+  color: { emoji: '🎨', title: 'Màu sắc', titleEn: 'Colors', skill: 'Nhận biết', skillEn: 'Recognition' },
+  shape: { emoji: '🔷', title: 'Hình dạng', titleEn: 'Shapes', skill: 'Nhận biết', skillEn: 'Recognition' },
+  memory1: { emoji: '🃏', title: 'Lật thẻ trí nhớ', titleEn: 'Memory Match', skill: 'Trí nhớ', skillEn: 'Memory' },
+  spell: { emoji: '🔠', title: 'Ghép chữ cơ bản', titleEn: 'Easy Spelling', skill: 'Đánh vần', skillEn: 'Spelling' },
+  wordpic: { emoji: '🖼️', title: 'Đây là gì?', titleEn: 'What Is This?', skill: 'Từ vựng', skillEn: 'Vocabulary' },
+  add10: { emoji: '➕', title: 'Cộng trừ trong 10', titleEn: 'Add & Subtract 10', skill: 'Toán học', skillEn: 'Math' },
+  memory2: { emoji: '🧠', title: 'Siêu trí nhớ', titleEn: 'Super Memory', skill: 'Trí nhớ', skillEn: 'Memory' },
+  math2: { emoji: '🧮', title: 'Toán vui', titleEn: 'Fun Math', skill: 'Toán học', skillEn: 'Math' },
+  pat1: { emoji: '🔮', title: 'Dãy số bí ẩn', titleEn: 'Number Patterns', skill: 'Tư duy', skillEn: 'Logic' },
+  spell2: { emoji: '✍️', title: 'Ghép từ nâng cao', titleEn: 'Word Spelling+', skill: 'Đánh vần', skillEn: 'Spelling' },
+  mean1: { emoji: '📖', title: 'Nghĩa của từ', titleEn: 'Word Match', skill: 'Từ vựng', skillEn: 'Vocabulary' },
+  math3: { emoji: '⚡', title: 'Toán nhanh', titleEn: 'Speed Math', skill: 'Toán học', skillEn: 'Math' },
+  pat2: { emoji: '🧩', title: 'Quy luật khó', titleEn: 'Logic Sequences', skill: 'Tư duy', skillEn: 'Logic' },
+  mean2: { emoji: '📚', title: 'Từ vựng nâng cao', titleEn: 'Advanced Vocab', skill: 'Từ vựng', skillEn: 'Vocabulary' }
 };

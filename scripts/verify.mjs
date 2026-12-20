@@ -85,6 +85,15 @@ check('Bộ hẹn giờ chỉ khóa khi đủ thời gian chơi thực tế', !l
 const res = store.recordGameResult('count', { correctFirst: 6, total: 6 });
 check('Ghi nhận kết quả game đạt tối đa 3 sao và mở khóa sticker mới', res.earnedStars === 3 && res.newlyUnlocked.length >= 1);
 
+const { filterSpeech, formatSay, t } = await import('../src/data/i18n.js');
+check('Tất cả 24 từ nâng cao đều có gợi ý định nghĩa tiếng Anh (clueEn)', VOCAB_HARD.every((w) => Boolean(w.clueEn)));
+check('Tất cả 5 nhóm tuổi & 18 trò chơi & 20 Sticker đều có nhãn tiếng Anh', AGES.every((a) => Boolean(a.titleEn)) && Object.values(GAME_META).every((g) => Boolean(g.titleEn)) && STICKERS.every((s) => Boolean(s.ruleEn)));
+store.updateSettings({ language: 'en' });
+check('Chế độ English chỉ đọc giọng en-US và hiển thị UI tiếng Anh', filterSpeech([['Hello', 'en-US'], ['Xin chào', 'vi-VN']]).every(([, l]) => l === 'en-US') && t().chooseLang === 'Choose Language' && formatSay('Hello', 'Xin chào').secondary === '');
+store.updateSettings({ language: 'vi' });
+check('Chế độ Tiếng Việt chỉ đọc giọng vi-VN và hiển thị UI tiếng Việt', filterSpeech([['Hello', 'en-US'], ['Xin chào', 'vi-VN']]).every(([, l]) => l === 'vi-VN') && t().chooseLang === 'Chọn ngôn ngữ' && formatSay('Hello', 'Xin chào').primary === 'Xin chào');
+store.updateSettings({ language: 'both' });
+
 console.log('\n2. Kiểm tra bản build Web & đồng bộ iOS');
 const distHtml = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
 const iosHtml = fs.readFileSync(path.join(root, 'ios/App/App/public/index.html'), 'utf8');

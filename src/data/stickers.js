@@ -7,6 +7,7 @@ export const STICKERS = [
     en: 'Teddy Bear',
     vi: 'Gấu bông chào bé',
     rule: 'Quà tặng làm quen',
+    ruleEn: 'Welcome gift',
     check: () => true
   },
   {
@@ -15,6 +16,7 @@ export const STICKERS = [
     en: 'Rising Star',
     vi: 'Ngôi sao đầu tiên',
     rule: 'Hoàn thành 1 trò chơi bất kỳ',
+    ruleEn: 'Finish your 1st game',
     check: (p) => p.gamesPlayed >= 1
   },
   {
@@ -23,6 +25,7 @@ export const STICKERS = [
     en: 'Sweet Apple',
     vi: 'Táo đỏ chăm ngoan',
     rule: 'Đạt 10 ngôi sao',
+    ruleEn: 'Earn 10 stars',
     check: (p) => p.stars >= 10
   },
   {
@@ -31,6 +34,7 @@ export const STICKERS = [
     en: 'Butterfly',
     vi: 'Bướm xinh bay cao',
     rule: 'Đạt 25 ngôi sao',
+    ruleEn: 'Earn 25 stars',
     check: (p) => p.stars >= 25
   },
   {
@@ -39,6 +43,7 @@ export const STICKERS = [
     en: 'Rainbow',
     vi: 'Cầu vồng rực rỡ',
     rule: 'Đạt 50 ngôi sao',
+    ruleEn: 'Earn 50 stars',
     check: (p) => p.stars >= 50
   },
   {
@@ -47,6 +52,7 @@ export const STICKERS = [
     en: 'Space Rocket',
     vi: 'Tên lửa siêu sao',
     rule: 'Đạt 100 ngôi sao',
+    ruleEn: 'Earn 100 stars',
     check: (p) => p.stars >= 100
   },
   {
@@ -55,6 +61,7 @@ export const STICKERS = [
     en: 'Golden Crown',
     vi: 'Vương miện học giỏi',
     rule: 'Đạt 200 ngôi sao',
+    ruleEn: 'Earn 200 stars',
     check: (p) => p.stars >= 200
   },
   {
@@ -63,6 +70,7 @@ export const STICKERS = [
     en: 'Perfect Score',
     vi: 'Điểm tuyệt đối',
     rule: 'Đạt 3 sao hoàn hảo trong 1 ván',
+    ruleEn: 'Get 3 stars in a game',
     check: (p) => Object.values(p.gameStats || {}).some((g) => g.bestStars >= 3)
   },
   {
@@ -71,6 +79,7 @@ export const STICKERS = [
     en: 'Champion Trophy',
     vi: 'Cúp vô địch',
     rule: 'Đạt 3 sao ở 5 trò chơi khác nhau',
+    ruleEn: 'Get 3 stars in 5 games',
     check: (p) => Object.values(p.gameStats || {}).filter((g) => g.bestStars >= 3).length >= 5
   },
   {
@@ -79,6 +88,7 @@ export const STICKERS = [
     en: 'Explorer',
     vi: 'Nhà thám hiểm nhí',
     rule: 'Thử 3 trò chơi khác nhau',
+    ruleEn: 'Try 3 different games',
     check: (p) => Object.keys(p.gameStats || {}).length >= 3
   },
   {
@@ -87,6 +97,7 @@ export const STICKERS = [
     en: 'Adventurer',
     vi: 'Chinh phục bản đồ',
     rule: 'Thử 8 trò chơi khác nhau',
+    ruleEn: 'Try 8 different games',
     check: (p) => Object.keys(p.gameStats || {}).length >= 8
   },
   {
@@ -95,6 +106,7 @@ export const STICKERS = [
     en: 'Alphabet Friend',
     vi: 'Bạn của chữ cái',
     rule: 'Hoàn thành Học chữ hoặc Tìm chữ cái',
+    ruleEn: 'Play Learn or Find ABCs',
     check: (p) => Boolean(p.gameStats?.learn?.plays || p.gameStats?.find?.plays)
   },
   {
@@ -103,6 +115,7 @@ export const STICKERS = [
     en: 'Picnic Basket',
     vi: 'Chuyên gia picnic',
     rule: 'Hoàn thành Gấu đi picnic',
+    ruleEn: 'Finish Bear’s Picnic',
     check: (p) => Boolean(p.gameStats?.picnic?.plays)
   },
   {
@@ -111,6 +124,7 @@ export const STICKERS = [
     en: 'Little Artist',
     vi: 'Họa sĩ nhí',
     rule: 'Hoàn thành Màu sắc hoặc Hình dạng',
+    ruleEn: 'Play Colors or Shapes',
     check: (p) => Boolean(p.gameStats?.color?.plays || p.gameStats?.shape?.plays)
   },
   {
@@ -119,6 +133,7 @@ export const STICKERS = [
     en: 'Wise Owl',
     vi: 'Cú mèo siêu trí nhớ',
     rule: 'Hoàn thành Lật thẻ trí nhớ',
+    ruleEn: 'Finish Memory Match',
     check: (p) => Boolean(p.gameStats?.memory1?.plays || p.gameStats?.memory2?.plays)
   },
   {
@@ -127,6 +142,7 @@ export const STICKERS = [
     en: 'Spelling Bee',
     vi: 'Ong chăm đánh vần',
     rule: 'Hoàn thành Ghép chữ',
+    ruleEn: 'Finish a Spelling game',
     check: (p) => Boolean(p.gameStats?.spell?.plays || p.gameStats?.spell2?.plays)
   },
   {
@@ -135,6 +151,7 @@ export const STICKERS = [
     en: 'Math Wizard',
     vi: 'Phù thủy toán học',
     rule: 'Hoàn thành 1 trò Toán học',
+    ruleEn: 'Finish any Math game',
     check: (p) => Boolean(p.gameStats?.add10?.plays || p.gameStats?.math2?.plays || p.gameStats?.math3?.plays)
   },
   {
@@ -143,6 +160,7 @@ export const STICKERS = [
     en: 'Word Master',
     vi: 'Kho từ vựng',
     rule: 'Hoàn thành trò Từ vựng',
+    ruleEn: 'Finish a Vocabulary game',
     check: (p) => Boolean(p.gameStats?.wordpic?.plays || p.gameStats?.mean1?.plays || p.gameStats?.mean2?.plays)
   },
   {
@@ -151,6 +169,7 @@ export const STICKERS = [
     en: '3-Day Streak',
     vi: 'Chăm học 3 ngày liền',
     rule: 'Học 3 ngày liên tiếp',
+    ruleEn: 'Play 3 days in a row',
     check: (p) => (p.streakDays || 1) >= 3
   },
   {
@@ -159,6 +178,7 @@ export const STICKERS = [
     en: 'Magic Unicorn',
     vi: 'Kỳ lân diệu kỳ',
     rule: 'Hoàn thành tổng cộng 15 ván chơi',
+    ruleEn: 'Complete 15 total games',
     check: (p) => (p.gamesPlayed || 0) >= 15
   }
 ];

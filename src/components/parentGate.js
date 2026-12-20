@@ -1,10 +1,9 @@
 // Cổng phụ huynh chuẩn Apple App Store Kids Category (Guideline 1.3)
-// - Xác thực người lớn bằng phép tính ngẫu nhiên
-// - Không reset timer hay thoát game bé đang chơi khi mở/đóng
-// - Quản lý hồ sơ bé, thống kê học tập, hẹn giờ thông minh, cài đặt và Chính sách quyền riêng tư ngay trong app
+// Hỗ trợ đầy đủ Tiếng Việt / English / Song ngữ
 
 import { AVATARS, GAME_META } from '../data/content.js';
 import { PRIVACY_HTML } from '../data/privacyContent.js';
+import { getLang, t, LANG_OPTIONS } from '../data/i18n.js';
 import { store } from '../services/storage.js';
 import { sfx, stopSpeech } from '../services/audio.js';
 import { hapticTap, hapticError, hapticSuccess } from '../services/haptics.js';
@@ -17,29 +16,36 @@ function escapeHtml(s) {
 function makeGateQuestion() {
   const mode = Math.floor(Math.random() * 3);
   if (mode === 0) {
-    const a = 6 + Math.floor(Math.random() * 4); // 6..9
-    const b = 4 + Math.floor(Math.random() * 5); // 4..8
+    const a = 6 + Math.floor(Math.random() * 4);
+    const b = 4 + Math.floor(Math.random() * 5);
     return { text: `${a} × ${b} = ?`, answer: a * b };
   }
   if (mode === 1) {
-    const a = 15 + Math.floor(Math.random() * 14); // 15..28
-    const b = 12 + Math.floor(Math.random() * 13); // 12..24
+    const a = 15 + Math.floor(Math.random() * 14);
+    const b = 12 + Math.floor(Math.random() * 13);
     return { text: `${a} + ${b} = ?`, answer: a + b };
   }
-  const a = 32 + Math.floor(Math.random() * 18); // 32..49
-  const b = 13 + Math.floor(Math.random() * 12); // 13..24
+  const a = 32 + Math.floor(Math.random() * 18);
+  const b = 13 + Math.floor(Math.random() * 12);
   return { text: `${a} − ${b} = ?`, answer: a - b };
 }
 
 function formatRemaining(ms) {
-  if (ms === null) return 'Không giới hạn';
+  const ui = t();
+  if (ms === null) return ui.unlimited;
   const totalSec = Math.ceil(ms / 1000);
   const min = Math.floor(totalSec / 60);
   const sec = totalSec % 60;
-  return `${min} phút ${String(sec).padStart(2, '0')} giây`;
+  return ui.fmtRemain(min, sec);
 }
 
-export function createParentController({ overlayEl, onThemeChange, onProfileSwitched, onUnlocked }) {
+export function createParentController({
+  overlayEl,
+  onThemeChange,
+  onLanguageChange,
+  onProfileSwitched,
+  onUnlocked
+}) {
   let activeTab = 'profiles';
   let timerRefreshId = null;
 
@@ -64,16 +70,17 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
     stopSpeech();
     clearTimerRefresh();
     const q = makeGateQuestion();
+    const ui = t();
     let typed = '';
 
     overlayEl.hidden = false;
     overlayEl.innerHTML = `
       <div class="modal-box gate-box">
         <div class="modal-head">
-          <h2>🔒 Cổng phụ huynh</h2>
+          <h2>${ui.gateTitle}</h2>
           ${store.settings.timerLocked ? '' : '<button class="close-x" id="gate-close" aria-label="Đóng">✕</button>'}
         </div>
-        <p class="muted">Vui lòng trả lời phép tính dành cho người lớn để tiếp tục:</p>
+        <p class="muted">${ui.gateDesc}</p>
         <div class="gate-question">${q.text}</div>
         <div class="gate-display" id="gate-val" aria-live="polite">_</div>
         <div class="gate-msg" id="gate-err" aria-live="assertive"></div>
@@ -105,7 +112,7 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
         sfx('bad');
         typed = '';
         valEl.textContent = '_';
-        errEl.textContent = 'Chưa đúng, ba mẹ thử lại nhé!';
+        errEl.textContent = ui.gateWrong;
       }
     };
 
@@ -127,6 +134,55 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
     });
   }
 
+  function openLanguagePicker() {
+    stopSpeech();
+    clearTimerRefresh();
+    const curLang = getLang();
+    const ui = t();
+
+    overlayEl.hidden = false;
+    overlayEl.innerHTML = `
+      <div class="modal-box">
+        <div class="modal-head">
+          <h2>🌐 ${ui.chooseLang}</h2>
+          <button class="close-x" id="lang-close" aria-label="Đóng">✕</button>
+        </div>
+        <div class="lang-modal-list">
+          ${LANG_OPTIONS.map((opt) => {
+            const desc =
+              opt.id === 'vi'
+                ? 'Giao diện & giọng đọc Tiếng Việt'
+                : opt.id === 'en'
+                  ? 'Full English UI & voice'
+                  : 'Hiển thị & đọc cả Tiếng Anh + Tiếng Việt';
+            return `
+              <button class="lang-modal-opt ${curLang === opt.id ? 'active' : ''}" data-pick-lang="${opt.id}">
+                <span>${opt.flag} ${opt.label}<small style="display:block;font-size:12.5px;font-weight:600;opacity:.75">${desc}</small></span>
+                <span>${curLang === opt.id ? '✓' : ''}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    overlayEl.querySelector('#lang-close').addEventListener('click', () => {
+      sfx('pop');
+      closeModal();
+    });
+
+    overlayEl.querySelectorAll('[data-pick-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.dataset.pickLang;
+        hapticTap();
+        sfx('pop');
+        store.updateSettings({ language: nextLang });
+        closeModal();
+        if (onLanguageChange) onLanguageChange(nextLang);
+      });
+    });
+  }
+
   function openDashboard() {
     clearTimerRefresh();
     overlayEl.hidden = false;
@@ -135,6 +191,8 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
 
   function renderDashboard() {
     clearTimerRefresh();
+    const ui = t();
+    const lang = getLang();
     const profile = store.activeProfile;
     const settings = store.settings;
     const accuracy =
@@ -143,10 +201,10 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
         : 0;
     const playedMins = Math.max(1, Math.round((profile.playSeconds || 0) / 60));
 
-    // Tìm kỹ năng nổi bật
     const skillMap = {};
     Object.entries(profile.gameStats || {}).forEach(([k, stat]) => {
-      const skill = GAME_META[k]?.skill || 'Tổng hợp';
+      const meta = GAME_META[k];
+      const skill = meta ? (lang === 'en' ? meta.skillEn : meta.skill) : 'General';
       if (!skillMap[skill]) skillMap[skill] = { c: 0, t: 0, plays: 0 };
       skillMap[skill].c += stat.totalCorrect || 0;
       skillMap[skill].t += stat.totalQuestions || 0;
@@ -172,13 +230,13 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
                       <span class="av">${av.emoji}</span>
                       <span class="p-info">
                         <strong>${escapeHtml(p.name)}</strong>
-                        <small>⭐ ${p.stars || 0} · ${p.gamesPlayed || 0} ván</small>
+                        <small>⭐ ${p.stars || 0} · ${p.gamesPlayed || 0} ${ui.gamesShort}</small>
                       </span>
-                      ${isAct ? '<span class="pill-tag">Đang chọn</span>' : ''}
+                      ${isAct ? `<span class="pill-tag">${ui.activeTag}</span>` : ''}
                     </button>
                     ${
                       store.profiles.length > 1
-                        ? `<button class="mini-del" data-del="${p.id}" aria-label="Xóa hồ sơ">🗑️</button>`
+                        ? `<button class="mini-del" data-del="${p.id}" aria-label="Delete">🗑️</button>`
                         : ''
                     }
                   </div>
@@ -192,8 +250,8 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
               ? `
             <div class="add-profile-box">
               <div class="field-row">
-                <input id="new-name" type="text" maxlength="16" placeholder="Tên bé mới (vd: Bé Bông)..." />
-                <button class="btn-sm primary" id="add-profile-btn">+ Thêm bé</button>
+                <input id="new-name" type="text" maxlength="16" placeholder="${ui.namePlaceholder}" />
+                <button class="btn-sm primary" id="add-profile-btn">${ui.addKid}</button>
               </div>
               <div class="avatar-picker" id="av-picker">
                 ${AVATARS.map(
@@ -203,15 +261,15 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
               </div>
             </div>
           `
-              : '<p class="muted small">Đã đạt tối đa 4 hồ sơ bé.</p>'
+              : `<p class="muted small">${ui.maxProfiles}</p>`
           }
 
           <div class="stats-panel">
-            <h3>📊 Tiến độ của ${escapeHtml(profile.name)}</h3>
+            <h3>${ui.progressOf(escapeHtml(profile.name))}</h3>
             <div class="stats-mini-grid">
-              <div><strong>${profile.gamesPlayed || 0}</strong><span>Ván hoàn thành</span></div>
-              <div><strong>${accuracy}%</strong><span>Đúng lần đầu</span></div>
-              <div><strong>${playedMins}p</strong><span>Thời gian học</span></div>
+              <div><strong>${profile.gamesPlayed || 0}</strong><span>${ui.statDone}</span></div>
+              <div><strong>${accuracy}%</strong><span>${ui.statAcc}</span></div>
+              <div><strong>${playedMins}m</strong><span>${ui.statTime}</span></div>
             </div>
             ${
               skillRows.length
@@ -219,13 +277,13 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
                     ${skillRows
                       .map(([skill, d]) => {
                         const pct = d.t > 0 ? Math.round((d.c / d.t) * 100) : 100;
-                        return `<div class="skill-row"><span>${skill} (${d.plays} ván)</span><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`;
+                        return `<div class="skill-row"><span>${skill} (${d.plays})</span><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`;
                       })
                       .join('')}
                   </div>`
-                : '<p class="muted small">Bé chơi xong ván đầu tiên sẽ hiện thống kê kỹ năng tại đây.</p>'
+                : `<p class="muted small">${ui.noStatsYet}</p>`
             }
-            <button class="btn-sm danger-outline" id="reset-progress-btn">Đặt lại sao & tiến trình của bé này</button>
+            <button class="btn-sm danger-outline" id="reset-progress-btn">${ui.resetBtn}</button>
           </div>
         </div>
       `;
@@ -233,69 +291,75 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
       const rem = store.getRemainingTimerMs();
       bodyHtml = `
         <div class="dash-section">
-          <p class="muted">Bộ đếm chỉ tính <strong>thời gian bé đang mở ứng dụng</strong> (tự tạm dừng khi tắt màn hình). Thay đổi hẹn giờ không làm mất ván bé đang chơi.</p>
+          <p class="muted">${ui.timerDesc}</p>
           <div class="timer-status-card">
-            <span>Thời gian chơi còn lại</span>
+            <span>${ui.timerRemainLabel}</span>
             <strong id="timer-remaining">${formatRemaining(rem)}</strong>
           </div>
           <div class="timer-grid">
             ${[5, 10, 15, 30, 0]
               .map((m) => {
                 const active = settings.timerLimitMinutes === m && !settings.timerLocked;
-                return `<button class="timer-opt ${active ? 'active' : ''}" data-m="${m}">${m === 0 ? 'Không giới hạn' : m + ' phút'}</button>`;
+                return `<button class="timer-opt ${active ? 'active' : ''}" data-m="${m}">${m === 0 ? ui.unlimited : ui.minutes(m)}</button>`;
               })
               .join('')}
           </div>
-          ${
-            settings.timerLocked
-              ? '<button class="big" id="unlock-now">Mở khóa tiếp tục chơi (+10 phút)</button>'
-              : ''
-          }
+          ${settings.timerLocked ? `<button class="big" id="unlock-now">${ui.unlockNow}</button>` : ''}
         </div>
       `;
     } else {
       bodyHtml = `
         <div class="dash-section">
+          <div class="seg-group">
+            <span>🌐 ${ui.setLanguage}</span>
+            <div class="seg-btns">
+              ${LANG_OPTIONS.map(
+                (opt) =>
+                  `<button class="seg-btn ${lang === opt.id ? 'active' : ''}" data-lang="${opt.id}">${opt.flag} ${opt.label}</button>`
+              ).join('')}
+            </div>
+          </div>
+
           <div class="toggle-list">
             <label class="toggle-row">
-              <span>🗣️ Giọng đọc (Tiếng Anh & Việt)</span>
+              <span>${ui.setTts}</span>
               <input type="checkbox" id="set-tts" ${settings.tts ? 'checked' : ''} />
             </label>
             <label class="toggle-row">
-              <span>🎵 Âm thanh hiệu ứng</span>
+              <span>${ui.setSfx}</span>
               <input type="checkbox" id="set-sfx" ${settings.sfx ? 'checked' : ''} />
             </label>
             <label class="toggle-row">
-              <span>📳 Rung phản hồi (iPhone)</span>
+              <span>${ui.setHaptics}</span>
               <input type="checkbox" id="set-haptics" ${settings.haptics ? 'checked' : ''} />
             </label>
           </div>
 
           <div class="seg-group">
-            <span>Tốc độ giọng đọc</span>
+            <span>${ui.setRate}</span>
             <div class="seg-btns">
-              <button class="seg-btn ${settings.speechRate <= 0.8 ? 'active' : ''}" data-rate="0.76">Chậm</button>
-              <button class="seg-btn ${settings.speechRate > 0.8 ? 'active' : ''}" data-rate="0.9">Vừa</button>
+              <button class="seg-btn ${settings.speechRate <= 0.8 ? 'active' : ''}" data-rate="0.76">${ui.rateSlow}</button>
+              <button class="seg-btn ${settings.speechRate > 0.8 ? 'active' : ''}" data-rate="0.9">${ui.rateNormal}</button>
             </div>
           </div>
 
           <div class="seg-group">
-            <span>Giao diện Sáng / Tối</span>
+            <span>${ui.setTheme}</span>
             <div class="seg-btns">
-              <button class="seg-btn ${settings.theme === 'auto' ? 'active' : ''}" data-theme="auto">Tự động</button>
-              <button class="seg-btn ${settings.theme === 'light' ? 'active' : ''}" data-theme="light">Sáng</button>
-              <button class="seg-btn ${settings.theme === 'dark' ? 'active' : ''}" data-theme="dark">Tối</button>
+              <button class="seg-btn ${settings.theme === 'auto' ? 'active' : ''}" data-theme="auto">${ui.themeAuto}</button>
+              <button class="seg-btn ${settings.theme === 'light' ? 'active' : ''}" data-theme="light">${ui.themeLight}</button>
+              <button class="seg-btn ${settings.theme === 'dark' ? 'active' : ''}" data-theme="dark">${ui.themeDark}</button>
             </div>
           </div>
 
-          <button class="btn-sm primary" id="share-app-btn" style="width:100%;padding:11px 14px">📤 Chia sẻ link cho phụ huynh khác</button>
+          <button class="btn-sm primary" id="share-app-btn" style="width:100%;padding:11px 14px">${ui.shareBtn}</button>
           <p class="muted small center" id="share-app-msg" style="min-height:16px"></p>
 
           <details class="privacy-accordion">
-            <summary>🛡️ Chính sách quyền riêng tư (Việt / English)</summary>
+            <summary>${ui.privacySummary}</summary>
             ${PRIVACY_HTML}
           </details>
-          <p class="muted small center">Phiên bản 2.0.0 · 100% Ngoại tuyến · Không quảng cáo</p>
+          <p class="muted small center">${ui.footerMeta}</p>
         </div>
       `;
     }
@@ -303,13 +367,13 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
     overlayEl.innerHTML = `
       <div class="modal-box dash-box">
         <div class="modal-head">
-          <h2>👨‍👩‍👧 Góc phụ huynh</h2>
+          <h2>${ui.dashTitle}</h2>
           <button class="close-x" id="dash-close" aria-label="Đóng">✕</button>
         </div>
         <div class="dash-tabs" role="tablist">
-          <button class="tab-btn ${activeTab === 'profiles' ? 'active' : ''}" data-tab="profiles">👶 Hồ sơ</button>
-          <button class="tab-btn ${activeTab === 'timer' ? 'active' : ''}" data-tab="timer">⏱️ Hẹn giờ</button>
-          <button class="tab-btn ${activeTab === 'settings' ? 'active' : ''}" data-tab="settings">⚙️ Cài đặt</button>
+          <button class="tab-btn ${activeTab === 'profiles' ? 'active' : ''}" data-tab="profiles">${ui.tabProfiles}</button>
+          <button class="tab-btn ${activeTab === 'timer' ? 'active' : ''}" data-tab="timer">${ui.tabTimer}</button>
+          <button class="tab-btn ${activeTab === 'settings' ? 'active' : ''}" data-tab="settings">${ui.tabSettings}</button>
         </div>
         <div class="dash-body">${bodyHtml}</div>
       </div>
@@ -328,7 +392,6 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
       });
     });
 
-    // Bind sự kiện cho từng tab
     if (activeTab === 'profiles') {
       let chosenAvatar = 'rabbit';
       overlayEl.querySelectorAll('.av-opt').forEach((btn) => {
@@ -358,7 +421,7 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
             renderDashboard();
           } else {
             btn.dataset.confirm = '1';
-            btn.textContent = 'Xóa?';
+            btn.textContent = ui.delConfirm;
           }
         });
       });
@@ -367,7 +430,7 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
       if (addBtn) {
         addBtn.addEventListener('click', () => {
           const input = overlayEl.querySelector('#new-name');
-          const name = (input?.value || '').trim() || `Bé ${store.profiles.length + 1}`;
+          const name = (input?.value || '').trim() || `Kid ${store.profiles.length + 1}`;
           store.addProfile(name, chosenAvatar);
           hapticSuccess();
           sfx('pop');
@@ -387,7 +450,7 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
             renderDashboard();
           } else {
             resetBtn.dataset.confirm = '1';
-            resetBtn.textContent = 'Nhấn lần nữa để xác nhận xóa tiến trình';
+            resetBtn.textContent = ui.resetConfirm;
           }
         });
       }
@@ -419,6 +482,17 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
         if (el) el.textContent = formatRemaining(store.getRemainingTimerMs());
       }, 1000);
     } else {
+      overlayEl.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextLang = btn.dataset.lang;
+          hapticTap();
+          sfx('pop');
+          store.updateSettings({ language: nextLang });
+          if (onLanguageChange) onLanguageChange(nextLang);
+          renderDashboard();
+        });
+      });
+
       overlayEl.querySelector('#set-tts').addEventListener('change', (e) => {
         store.updateSettings({ tts: e.target.checked });
       });
@@ -463,7 +537,7 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
             navigator.clipboard
               .writeText(url)
               .then(() => {
-                if (shareAppMsg) shareAppMsg.textContent = '✅ Đã sao chép link để dán vào Zalo / Messenger!';
+                if (shareAppMsg) shareAppMsg.textContent = ui.shareCopied;
               })
               .catch(() => {});
           }
@@ -475,13 +549,14 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
   function showTimeUpLock() {
     stopSpeech();
     clearTimerRefresh();
+    const ui = t();
     overlayEl.hidden = false;
     overlayEl.innerHTML = `
       <div class="modal-box lock-box">
         ${renderBear('sleep', 'md')}
-        <h2>🌙 Hết giờ chơi rồi!</h2>
-        <p>Bé nghỉ mắt và uống nước nhé. Hẹn gặp lại bé sau!</p>
-        <button class="big alt" id="lock-parent-btn">🔒 Phụ huynh mở khóa</button>
+        <h2>${ui.timeUpTitle}</h2>
+        <p>${ui.timeUpDesc}</p>
+        <button class="big alt" id="lock-parent-btn">${ui.timeUpUnlock}</button>
       </div>
     `;
     overlayEl.querySelector('#lock-parent-btn').addEventListener('click', () => {
@@ -494,6 +569,7 @@ export function createParentController({ overlayEl, onThemeChange, onProfileSwit
     openFromGear() {
       openGate(() => openDashboard());
     },
+    openLanguagePicker,
     showTimeUpLock,
     isOpen() {
       return !overlayEl.hidden;

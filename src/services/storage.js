@@ -56,6 +56,7 @@ function defaultState() {
     activeProfileId: 'p1',
     profiles: [p1],
     settings: {
+      language: 'both', // 'vi' | 'en' | 'both'
       sfx: true,
       tts: true,
       speechRate: 0.9,
