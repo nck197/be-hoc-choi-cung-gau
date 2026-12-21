@@ -1,5 +1,7 @@
-# Sinh gói giọng đọc chất lượng cao MP3 (vi-VN-HoaiMyNeural & en-US-AnaNeural)
-# Tự động tái sử dụng file đã sinh, có timeout từng request để không bị kẹt socket
+# Sinh gói giọng đọc chất lượng cao MP3 chậm rãi, rõ từng chữ cho trẻ nhỏ
+# - Tiếng Việt: vi-VN-HoaiMyNeural (rate -16%)
+# - Tiếng Anh: en-US-AnaNeural (rate -14%)
+# Dùng tốc độ gọi ôn hòa (concurrency=3 + delay) để đạt 100% không bị rate-limit
 import asyncio
 import hashlib
 import json
@@ -12,9 +14,10 @@ PHRASES_FILE = ROOT / "scripts" / "phrases.json"
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST_FILE = ROOT / "src" / "data" / "audioManifest.js"
 
+# Giọng chậm rãi, truyền cảm, rõ từng chữ phù hợp cho trẻ em chưa biết chữ
 VOICES = {
-    "vi": ("vi-VN-HoaiMyNeural", "-6%"),
-    "en": ("en-US-AnaNeural", "-5%"),
+    "vi": ("vi-VN-HoaiMyNeural", "-16%"),
+    "en": ("en-US-AnaNeural", "-14%"),
 }
 
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
@@ -25,56 +28,59 @@ def clip_filename(lang: str, key: str) -> str:
     return f"{lang}_{h}.mp3"
 
 
-async def synth_one(sem: asyncio.Semaphore, item: dict, counter: dict) -> tuple[str, str, bool]:
+async def synth_one(sem: asyncio.Semaphore, item: dict, counter: dict, force: bool) -> tuple[str, str, bool]:
     lang = item["lang"]
     text = item["text"]
     key = item["key"]
     fname = clip_filename(lang, key)
     out_path = AUDIO_DIR / fname
 
-    if out_path.exists() and out_path.stat().st_size > 200:
+    if not force and out_path.exists() and out_path.stat().st_size > 1200:
         counter["done"] += 1
         return key, fname, True
 
     voice, rate = VOICES[lang]
     async with sem:
-        for attempt in range(4):
+        for attempt in range(5):
             try:
-                await asyncio.sleep(0.2)
+                await asyncio.sleep(0.28)
                 comm = edge_tts.Communicate(text, voice, rate=rate)
-                await asyncio.wait_for(comm.save(str(out_path)), timeout=20)
-                if out_path.exists() and out_path.stat().st_size > 200:
+                await asyncio.wait_for(comm.save(str(out_path)), timeout=25)
+                if out_path.exists() and out_path.stat().st_size > 1200:
                     counter["done"] += 1
-                    if counter["done"] % 15 == 0:
+                    if counter["done"] % 25 == 0 or counter["done"] == counter["total"]:
                         print(f"Progress: {counter['done']}/{counter['total']}", flush=True)
                     return key, fname, True
-            except Exception as e:
-                if out_path.exists() and out_path.stat().st_size <= 200:
+                else:
                     out_path.unlink(missing_ok=True)
-                if attempt == 3:
+            except Exception as e:
+                out_path.unlink(missing_ok=True)
+                if attempt == 4:
                     print(f"[WARN] Failed {key}: {e}", flush=True)
-                await asyncio.sleep(1.2 * (attempt + 1))
+                await asyncio.sleep(2.0 * (attempt + 1))
     return key, fname, False
 
 
 async def main():
     phrases = json.loads(PHRASES_FILE.read_text(encoding="utf-8"))
-    # Dọn các file MP3 dư thừa không nằm trong danh sách mới
+    force = "--force" in sys.argv
+    manifest_only = "--manifest-only" in sys.argv
+
     valid_names = {clip_filename(p["lang"], p["key"]) for p in phrases}
     for f in AUDIO_DIR.glob("*.mp3"):
-        if f.name not in valid_names:
+        if f.name not in valid_names or f.stat().st_size <= 1200 or force:
             f.unlink(missing_ok=True)
 
-    if "--manifest-only" in sys.argv:
+    if manifest_only:
         results = []
         for p in phrases:
             fname = clip_filename(p["lang"], p["key"])
             fp = AUDIO_DIR / fname
-            results.append((p["key"], fname, fp.exists() and fp.stat().st_size > 200))
+            results.append((p["key"], fname, fp.exists() and fp.stat().st_size > 1200))
     else:
         sem = asyncio.Semaphore(3)
         counter = {"done": 0, "total": len(phrases)}
-        results = await asyncio.gather(*(synth_one(sem, p, counter) for p in phrases))
+        results = await asyncio.gather(*(synth_one(sem, p, counter, force) for p in phrases))
 
     manifest = {}
     ok_count = 0
@@ -93,11 +99,11 @@ async def main():
                 missing_en += 1
 
     js_content = (
-        "// Tự động sinh bởi scripts/generate-audio.py (HoaiMyNeural VI + AnaNeural EN)\n"
+        "// Tự động sinh bởi scripts/generate-audio.py (HoaiMyNeural -16% VI + AnaNeural -14% EN)\n"
         f"export const AUDIO_MANIFEST = {json.dumps(manifest, ensure_ascii=False, indent=2)};\n"
     )
     MANIFEST_FILE.write_text(js_content, encoding="utf-8")
-    print(f"Manifest synced: {ok_count}/{len(phrases)} clips ({total_bytes / 1024 / 1024:.2f} MB), missing VI={missing_vi}, EN={missing_en}.", flush=True)
+    print(f"Done: {ok_count}/{len(phrases)} clips ({total_bytes / 1024 / 1024:.2f} MB), missing VI={missing_vi}, EN={missing_en}.", flush=True)
 
 
 if __name__ == "__main__":

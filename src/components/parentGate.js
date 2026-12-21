@@ -338,8 +338,9 @@ export function createParentController({
           <div class="seg-group">
             <span>${ui.setRate}</span>
             <div class="seg-btns">
-              <button class="seg-btn ${settings.speechRate <= 0.8 ? 'active' : ''}" data-rate="0.76">${ui.rateSlow}</button>
-              <button class="seg-btn ${settings.speechRate > 0.8 ? 'active' : ''}" data-rate="0.9">${ui.rateNormal}</button>
+              <button class="seg-btn ${(settings.speechSpeedMode || 'auto') === 'auto' ? 'active' : ''}" data-speed="auto">${ui.rateAuto}</button>
+              <button class="seg-btn ${settings.speechSpeedMode === 'very_slow' ? 'active' : ''}" data-speed="very_slow">${ui.rateSlow}</button>
+              <button class="seg-btn ${settings.speechSpeedMode === 'normal' ? 'active' : ''}" data-speed="normal">${ui.rateNormal}</button>
             </div>
           </div>
 
@@ -504,9 +505,9 @@ export function createParentController({
         store.updateSettings({ haptics: e.target.checked });
         if (e.target.checked) hapticTap();
       });
-      overlayEl.querySelectorAll('[data-rate]').forEach((btn) => {
+      overlayEl.querySelectorAll('[data-speed]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          store.updateSettings({ speechRate: parseFloat(btn.dataset.rate) });
+          store.updateSettings({ speechSpeedMode: btn.dataset.speed });
           renderDashboard();
         });
       });

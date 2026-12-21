@@ -205,7 +205,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
           opts,
           answerIndex: opts.indexOf(item.word),
           txt: true,
-          win: [[`${cap(item.full)}, ${item.toneName}!`, 'vi-VN']],
+          win: [[`${cap(item.full)}... ${item.toneName}!`, 'vi-VN']],
           we: `${item.word} (${item.toneName})`,
           wv: `${cap(item.word)} · ${item.toneName}`
         };
@@ -306,10 +306,11 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, LETTERS, (x) => x.c);
         return {
-          en: askPrompt(`the letter ${tItem.c}`),
+          en: `Where is the letter ${tItem.c}?`,
           vi: `Chữ ${tItem.c} đâu nhỉ?`,
           say: [
-            [askPrompt(`the letter ${tItem.c}`), 'en-US'],
+            ['Where is the letter', 'en-US'],
+            [`${tItem.c}!`, 'en-US'],
             [`Chữ ${tItem.c} đâu nhỉ?`, 'vi-VN']
           ],
           opts: m.opts,
@@ -347,10 +348,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
               .map((x) => x.e)
               .join(' ') || '🧺'
           }</div>`,
-          en: askPrompt(`the ${tItem.en}`),
+          en: `Where is the ${tItem.en}?`,
           vi: `${cap(tItem.vi)} đâu nhỉ?`,
           say: [
-            [askPrompt(`the ${tItem.en}`), 'en-US'],
+            [`Where is the ${tItem.en}?`, 'en-US'],
             [`${tItem.vi} đâu nhỉ?`, 'vi-VN']
           ],
           opts: m.opts,
@@ -415,10 +416,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, COLORS, (x) => colorSvg(x));
         return {
-          en: askPrompt(`the ${tItem.en} one`),
+          en: `Where is the ${tItem.en} one?`,
           vi: `Màu ${tItem.vi} đâu nhỉ?`,
           say: [
-            [askPrompt(`the ${tItem.en} one`), 'en-US'],
+            [`Where is the ${tItem.en} one?`, 'en-US'],
             [`Màu ${tItem.vi} đâu nhỉ?`, 'vi-VN']
           ],
           opts: m.opts,
@@ -450,10 +451,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, SHAPES, (x) => x.svg);
         return {
-          en: askPrompt(`the ${tItem.en}`),
+          en: `Where is the ${tItem.en}?`,
           vi: `${cap(tItem.vi)} đâu nhỉ?`,
           say: [
-            [askPrompt(`the ${tItem.en}`), 'en-US'],
+            [`Where is the ${tItem.en}?`, 'en-US'],
             [`${tItem.vi} đâu nhỉ?`, 'vi-VN']
           ],
           opts: m.opts,

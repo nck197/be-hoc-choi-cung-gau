@@ -3,7 +3,7 @@
 import { CHEERS } from '../data/content.js';
 import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, speakSeq, stopSpeech } from '../services/audio.js';
+import { sfx, speakSeq, stopSpeech, getSpeedProfile } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
 import { renderBear, animateBear } from '../components/bear.js';
 
@@ -268,21 +268,24 @@ export function runQuiz({
           );
 
       speakSeq(winSpeech, () => {
-        roundIdx++;
-        if (roundIdx < rounds) {
-          renderNext();
-        } else {
-          renderCompleteScreen({
-            viewEl,
-            gameKey,
-            subtitle: showScore ? ui.completeSubOk(firstTryOk, rounds) : ui.completeSubDone,
-            correctFirst: firstTryOk,
-            total: rounds,
-            onAgain,
-            onMenu,
-            onCelebrate
-          });
-        }
+        const { nextDelayMs } = getSpeedProfile();
+        setTimeout(() => {
+          roundIdx++;
+          if (roundIdx < rounds) {
+            renderNext();
+          } else {
+            renderCompleteScreen({
+              viewEl,
+              gameKey,
+              subtitle: showScore ? ui.completeSubOk(firstTryOk, rounds) : ui.completeSubDone,
+              correctFirst: firstTryOk,
+              total: rounds,
+              onAgain,
+              onMenu,
+              onCelebrate
+            });
+          }
+        }, nextDelayMs);
       });
     } else {
       missed = true;

@@ -9,7 +9,7 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { AGES, AVATARS, GAME_META } from './data/content.js';
 import { getLang, t, formatSay, filterSpeech, LANG_OPTIONS } from './data/i18n.js';
 import { store } from './services/storage.js';
-import { sfx, speakSeq, stopSpeech, unlockAudioOnGesture } from './services/audio.js';
+import { sfx, speakSeq, stopSpeech, unlockAudioOnGesture, setActiveAge } from './services/audio.js';
 import { hapticTap } from './services/haptics.js';
 import { renderBear, animateBear } from './components/bear.js';
 import { renderStickerBook } from './components/stickerBook.js';
@@ -150,6 +150,7 @@ function setLanguage(nextLang) {
 // --- Màn hình Chọn nhóm tuổi ---
 function showAgeMenu() {
   stopSpeech();
+  setActiveAge(null);
   currentScreen = 'ages';
   currentAge = null;
   currentGameKey = null;
@@ -232,6 +233,7 @@ function showAgeMenu() {
 // --- Màn hình Chọn trò chơi theo độ tuổi ---
 function showGameMenu(ageId) {
   stopSpeech();
+  setActiveAge(ageId);
   currentScreen = 'games';
   currentAge = ageId;
   currentGameKey = null;

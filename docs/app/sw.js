@@ -1,13 +1,13 @@
 // Service Worker offline-first cho Bé học chơi cùng Gấu (Web/PWA trên iPhone & iPad)
-const CACHE = "behocchoi-pwa-v2-mxvyiaju";
+const CACHE = "behocchoi-pwa-v2-mxwk1y1t";
 const ASSETS = [
   "./",
-  "./assets/index-C0_53H3-.js",
   "./assets/index-D0reYeMe.css",
-  "./assets/web-B4vICcxV.js",
-  "./assets/web-Ck_Cews-.js",
-  "./assets/web-CvnwldrH.js",
-  "./assets/web-DWDf7vqg.js",
+  "./assets/index-KdUBk0qF.js",
+  "./assets/web-ByCMtJV5.js",
+  "./assets/web-CKKzfNJm.js",
+  "./assets/web-Dras11sv.js",
+  "./assets/web-DY1KgC7R.js",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

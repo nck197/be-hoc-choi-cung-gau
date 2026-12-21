@@ -59,7 +59,8 @@ function defaultState() {
       language: 'both', // 'vi' | 'en' | 'both'
       sfx: true,
       tts: true,
-      speechRate: 0.9,
+      speechSpeedMode: 'auto', // 'auto' (theo tuổi) | 'very_slow' | 'normal'
+      speechRate: 0.82,
       haptics: true,
       theme: 'auto', // 'auto' | 'light' | 'dark'
       timerLimitMinutes: 0, // 0 = không giới hạn

@@ -73,13 +73,18 @@ check(
 check('Có 16 bài ghép vần & 14 bài luyện 6 thanh điệu Tiếng Việt', VI_SYLLABLES.length === 16 && VI_TONES.length === 14);
 const audioKeys = Object.keys(AUDIO_MANIFEST);
 check(
-  'Gói giọng đọc chất lượng cao MP3 có >= 220 clip hợp lệ (HoaiMy VI + Ana EN)',
-  audioKeys.length >= 220 &&
+  'Gói giọng đọc MP3 có >= 420 clip hợp lệ (> 1.2KB, không có file 0-byte)',
+  audioKeys.length >= 420 &&
     audioKeys.every((k) => {
       const fp = path.join(root, 'public', AUDIO_MANIFEST[k].replace(/^\.\//, ''));
-      return fs.existsSync(fp) && fs.statSync(fp).size > 200;
+      return fs.existsSync(fp) && fs.statSync(fp).size > 1200;
     }),
   `count=${audioKeys.length}`
+);
+check(
+  '100% 29 chữ cái Việt & 16 bài ghép vần đều có file MP3 thu sẵn',
+  VI_LETTERS.every((x) => Boolean(AUDIO_MANIFEST[`vi|${x.read.toLowerCase().replace(/[!.,]+$/g, '')}`])) &&
+    VI_SYLLABLES.every((x) => Boolean(AUDIO_MANIFEST[`vi|${x.spell.toLowerCase().replace(/[!.,]+$/g, '')}`]))
 );
 
 const testProfile = { stars: 15, gamesPlayed: 3, streakDays: 3, gameStats: { find: { plays: 1, bestStars: 3 }, count: { plays: 1, bestStars: 2 }, spell: { plays: 1, bestStars: 3 } }, unlockedStickers: ['welcome_bear'] };

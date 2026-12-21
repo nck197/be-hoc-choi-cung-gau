@@ -1,10 +1,10 @@
-// Trích xuất ~230 câu thoại trọng tâm nhất để sinh gói giọng đọc MP3 chất lượng cao (nhanh, gọn ~1.5 MB)
-// Bao phủ 100%: 29 chữ cái Tiếng Việt, 16 bài ghép vần, 14 bài dấu thanh, 26 chữ cái Anh ngữ âm & toàn bộ lời khen/hướng dẫn
+// Trích xuất trọn vẹn câu thoại cho lứa tuổi chưa biết chữ (2–6 tuổi) và các trò chơi cốt lõi
+// Đảm bảo 100% câu hỏi, đáp án, lời khen và từ vựng của bé nhỏ đều có giọng thu sẵn MP3 chậm rãi, đồng nhất
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { LETTERS, COLORS, SHAPES, CHEERS } from '../src/data/content.js';
+import { LETTERS, PICNIC_ITEMS, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,14 +28,14 @@ function cap(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
 }
 
-// 1. 100% 29 chữ cái Tiếng Việt (đọc mẫu + gọi tên + câu hỏi tìm chữ)
+// 1. 100% 29 chữ cái Tiếng Việt
 for (const x of VI_LETTERS) {
   add('vi', x.read);
   add('vi', x.call);
   add('vi', `${x.call} đâu nhỉ?`);
 }
 
-// 2. 100% 16 bài tập ghép vần & đánh vần chuẩn tiểu học
+// 2. 100% 16 bài tập ghép vần & đánh vần
 for (const x of VI_SYLLABLES) {
   add('vi', `Ghép vần từ ${x.full} nhé!`);
   add('vi', x.spell);
@@ -44,28 +44,57 @@ for (const x of VI_SYLLABLES) {
 // 3. 100% 14 bài luyện 6 thanh điệu Tiếng Việt
 for (const x of VI_TONES) {
   add('vi', `Từ nào viết đúng: ${x.full}?`);
-  add('vi', `${cap(x.full)}, ${x.toneName}!`);
+  add('vi', `${cap(x.full)}... ${x.toneName}!`);
 }
 
-// 4. 100% 26 chữ cái tiếng Anh & vần ngữ âm (AnaNeural)
+// 4. 100% 26 chữ cái tiếng Anh (A-Z) + nghĩa tiếng Việt tương ứng
+add('en', 'Where is the letter');
 for (const x of LETTERS) {
   add('en', `${x.c}!`);
   add('en', x.fx);
+  add('en', `${x.en}!`);
+  add('vi', `Chữ ${x.c}`);
+  add('vi', `Chữ ${x.c} đâu nhỉ?`);
+  add('vi', x.vi);
 }
 
-// 5. Màu sắc & Hình dạng cơ bản
+// 5. 100% Gấu đi picnic (8 món)
+for (const x of PICNIC_ITEMS) {
+  add('en', `Where is the ${x.en}?`);
+  add('en', `${x.en}!`);
+  add('vi', `${x.vi} đâu nhỉ?`);
+  add('vi', x.vi);
+}
+
+// 6. 100% Màu sắc (8 màu)
 for (const c of COLORS) {
+  add('en', `Where is the ${c.en} one?`);
   add('en', `${c.en}!`);
-  add('vi', `màu ${c.vi}`);
   add('vi', `Màu ${c.vi} đâu nhỉ?`);
-}
-for (const s of SHAPES) {
-  add('en', `${s.en}!`);
-  add('vi', s.vi);
-  add('vi', `${s.vi} đâu nhỉ?`);
+  add('vi', `màu ${c.vi}`);
 }
 
-// 6. Toàn bộ lời khen & lời hướng dẫn cốt lõi
+// 7. 100% Hình dạng (6 hình)
+for (const s of SHAPES) {
+  add('en', `Where is the ${s.en}?`);
+  add('en', `${s.en}!`);
+  add('vi', `${s.vi} đâu nhỉ?`);
+  add('vi', s.vi);
+}
+
+// 8. 100% Đếm số 1–10
+for (let n = 1; n <= 10; n++) {
+  add('en', `${n}!`);
+  add('vi', `có ${n}`);
+}
+
+// 9. 100% Thẻ trí nhớ (12 thẻ)
+for (const m of MEMORY_POOL) {
+  add('en', `${m.en}!`);
+  add('vi', m.vi);
+}
+
+// 10. Toàn bộ lời khen & lời hướng dẫn cốt lõi
 for (const [en, vi] of CHEERS) {
   add('en', en);
   add('vi', vi);
@@ -97,4 +126,4 @@ for (const [en, vi] of CHEERS) {
 
 const list = Array.from(phrases.values());
 fs.writeFileSync(path.join(__dirname, 'phrases.json'), JSON.stringify(list, null, 2), 'utf8');
-console.log(`Exported ${list.length} flagship phrases (${list.filter((x) => x.lang === 'vi').length} VI, ${list.filter((x) => x.lang === 'en').length} EN).`);
+console.log(`Exported ${list.length} complete kid-friendly phrases (${list.filter((x) => x.lang === 'vi').length} VI, ${list.filter((x) => x.lang === 'en').length} EN).`);
