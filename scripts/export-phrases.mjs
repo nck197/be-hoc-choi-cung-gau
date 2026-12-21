@@ -72,14 +72,13 @@ for (const x of VI_TONES) {
   add('vi', `${cap(x.full)}, ${x.toneName}.`);
 }
 
-// 4. 100% 26 chữ cái tiếng Anh (A-Z) + nghĩa tiếng Việt tương ứng
+// 4. 100% 26 chữ cái tiếng Anh (A-Z) + nghĩa tiếng Việt tương ứng (chữ cái ABC luôn đọc chuẩn giọng Anh)
 add('en', 'Where is the letter');
+add('vi', 'Tìm chữ cái tiếng Anh này nhé!');
 for (const x of LETTERS) {
   add('en', `${x.c}!`);
   add('en', x.fx);
   add('en', `${x.en}!`);
-  add('vi', `Chữ ${x.c}`);
-  add('vi', `Chữ ${x.c} đâu nhỉ?`);
   add('vi', x.vi);
 }
 

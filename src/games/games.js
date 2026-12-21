@@ -258,7 +258,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
       viewEl.querySelector('#card').innerHTML = `
         <div class="L">${x.c} ${x.low}</div>
         <div class="E"><span class="b">${x.e}</span></div>
-        <div class="en">${x.call}</div>
+        <div class="en">${x.label}</div>
         <div class="vi">${cap(x.word)}</div>
       `;
       Array.from(grid.children).forEach((b, j) => {
@@ -295,8 +295,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const item = sample[r];
         const opts = shuffle([item.c, ...item.conf.slice(0, 2)]);
         return {
-          en: `Find letter ${item.c}!`,
-          vi: `${item.call} đâu nhỉ?`,
+          en: `Listen & find the Vietnamese letter!`,
+          vi: `Bé nghe và chạm vào chữ đúng nhé!`,
           say: [[`${item.call} đâu nhỉ?`, 'vi-VN']],
           opts,
           answerIndex: opts.indexOf(item.c),
@@ -304,7 +304,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           nmVi: mapOf(VI_LETTERS, (x) => x.c, (x) => x.call),
           win: [[item.read, 'vi-VN']],
           we: `${item.c}  ${item.e}`,
-          wv: `${item.call} · ${cap(item.word)} ${item.e}`
+          wv: `${item.label} · ${cap(item.word)} ${item.e}`
         };
       }
     });
@@ -428,6 +428,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
       });
       hapticTap();
       sfx('pop');
+      // Chữ cái ABC (Tiếng Anh): luôn đọc chuẩn âm chữ cái tiếng Anh (A, B, C... W, Z), không đọc kiểu "Chữ Bê / Xê / Vê-đúp"
       const speech =
         lang === 'en'
           ? [
@@ -436,7 +437,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
             ]
           : lang === 'vi'
             ? [
-                [`Chữ ${x.c}`, 'vi-VN'],
+                [`${x.c}!`, 'en-US'],
                 [x.vi, 'vi-VN']
               ]
             : [
@@ -455,30 +456,37 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     selectLetter(0);
   }
 
-  // 2. Tìm chữ cái
+  // 2. Tìm chữ cái ABC (Tiếng Anh)
   function find() {
     const sample = shuffle(LETTERS).slice(0, 5);
+    const lang = getLang();
     runQuiz({
       ...common,
       gameKey: 'find',
       rounds: 5,
       hintOnMiss: true,
+      keepEnglishWord: true,
       onAgain: find,
       buildRound: (r) => {
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, LETTERS, (x) => x.c);
         return {
           en: `Where is the letter ${tItem.c}?`,
-          vi: `Chữ ${tItem.c} đâu nhỉ?`,
-          say: [
-            ['Where is the letter', 'en-US'],
-            [`${tItem.c}!`, 'en-US'],
-            [`Chữ ${tItem.c} đâu nhỉ?`, 'vi-VN']
-          ],
+          vi: `Tìm chữ cái tiếng Anh "${tItem.c}" nhé!`,
+          say:
+            lang === 'vi'
+              ? [
+                  ['Tìm chữ cái tiếng Anh này nhé!', 'vi-VN'],
+                  [`${tItem.c}!`, 'en-US']
+                ]
+              : [
+                  ['Where is the letter', 'en-US'],
+                  [`${tItem.c}!`, 'en-US']
+                ],
           opts: m.opts,
           answerIndex: m.answerIndex,
-          nm: mapOf(LETTERS, (x) => x.c, (x) => x.c),
-          nmVi: mapOf(LETTERS, (x) => x.c, (x) => `Chữ ${x.c}`),
+          nm: mapOf(LETTERS, (x) => x.c, (x) => `${x.c}!`),
+          nmVi: mapOf(LETTERS, (x) => x.c, (x) => ''),
           win: [
             [tItem.fx, 'en-US'],
             [tItem.vi, 'vi-VN']
