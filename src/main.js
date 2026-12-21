@@ -6,7 +6,9 @@ import { App } from '@capacitor/app';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
-import { AGES, AVATARS, GAME_META } from './data/content.js';
+import { AGES, AVATARS } from './data/content.js';
+import { AGE_TOPICS } from './data/topics.js';
+import { TOPIC_ICON_SVGS } from './components/topicArt.js';
 import { getLang, t, formatSay, filterSpeech, LANG_OPTIONS } from './data/i18n.js';
 import { store } from './services/storage.js';
 import { sfx, speakSeq, stopSpeech, unlockAudioOnGesture, setActiveAge } from './services/audio.js';
@@ -23,10 +25,15 @@ const overlayEl = $('ov');
 const toastEl = $('toast');
 
 let currentAge = null;
+let currentTopic = null;
 let currentGameKey = null;
 let currentScreen = 'ages'; // 'ages' | 'games' | 'play' | 'stickers'
 let appForeground = true;
 let toastTimer = null;
+
+// Vùng chứa trò chơi bên trong màn hình Chủ đề (giữ nguyên thanh chuyển chế độ Đọc theo / Chơi ngay phía trên)
+const gameStageEl = document.createElement('div');
+gameStageEl.className = 'topic-stage';
 
 function fireConfetti() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -131,8 +138,8 @@ function refreshCurrentScreen() {
   if (currentScreen === 'ages') showAgeMenu();
   else if (currentScreen === 'games') showGameMenu(currentAge ?? 0);
   else if (currentScreen === 'stickers') openStickers();
-  else if (currentScreen === 'play' && currentGameKey && games[currentGameKey]) {
-    games[currentGameKey]();
+  else if (currentScreen === 'play' && currentTopic && currentGameKey) {
+    openTopicActivity(currentTopic, currentGameKey);
   }
 }
 
@@ -232,49 +239,61 @@ function showAgeMenu() {
   });
 }
 
-// --- Màn hình Chọn trò chơi theo độ tuổi ---
+// --- Màn hình Chọn Chủ Đề theo độ tuổi (lưới thẻ chủ đề màu sắc trực quan, dễ chạm cho trẻ nhỏ) ---
 function showGameMenu(ageId) {
   stopSpeech();
   setActiveAge(ageId);
   setWorldByAge(ageId);
   currentScreen = 'games';
   currentAge = ageId;
+  currentTopic = null;
   currentGameKey = null;
   const age = AGES[ageId] || AGES[0];
+  const topics = AGE_TOPICS[ageId] || AGE_TOPICS[0];
   const stats = store.activeProfile.gameStats || {};
   const lang = getLang();
   const ui = t();
+  const bannerLabel = lang === 'en' ? `TOPICS · ${age.titleEn.toUpperCase()}` : `CHỦ ĐỀ · ${age.title.toUpperCase()}`;
 
   viewEl.innerHTML = `
-    <section class="menu-screen">
-      <div class="hero-row">
-        <button class="bear-tap" id="bear-encourage" aria-label="Bear">
+    <section class="menu-screen topic-hub-screen">
+      <div class="topic-hub-head">
+        <button type="button" class="topic-circle-back" id="hub-back-age" aria-label="${ui.changeAge}">⬅</button>
+        <div class="topic-banner-pill" id="bear-encourage" role="button" tabindex="0">
+          <span class="banner-star">★</span>
+          <span>${bannerLabel}</span>
+          <span class="banner-star">★</span>
+        </div>
+        <button type="button" class="bear-tap topic-mini-bear" id="bear-hub-tap" aria-label="Bear">
           ${renderBear('happy', 'sm')}
         </button>
-        <div class="say">
-          <div class="en">${age.emoji} ${lang === 'en' ? age.titleEn : age.title}</div>
-          <div class="vi">${ui.pickGameSub}</div>
-        </div>
       </div>
 
-      <div class="game-grid">
-        ${age.games
-          .map((key) => {
-            const meta = GAME_META[key];
-            const best = stats[key]?.bestStars || 0;
-            const starsBadge = [1, 2, 3]
-              .map((n) => `<span class="mini-st ${n <= best ? 'on' : ''}">★</span>`)
-              .join('');
+      <div class="topic-card-grid">
+        ${topics
+          .map((tp) => {
+            const best = Math.max(0, ...tp.activities.map((act) => stats[act.key]?.bestStars || 0));
+            const starsBadge =
+              best > 0
+                ? `<div class="topic-card-stars" aria-label="${best}/3">${[1, 2, 3]
+                    .map((n) => `<span class="mini-st ${n <= best ? 'on' : ''}">★</span>`)
+                    .join('')}</div>`
+                : '';
+            const countHint =
+              tp.activities.length > 1
+                ? `<span class="topic-mode-badge">${lang === 'en' ? `${tp.activities.length} modes` : `${tp.activities.length} chế độ`}</span>`
+                : '';
             return `
-              <button class="tile game-tile" data-game="${key}" style="--accent:${age.color}">
-                <span class="tile-emo">${meta.emoji}</span>
-                <span class="tile-text">
-                  <strong>${lang === 'en' ? meta.titleEn : meta.title}</strong>
-                  <small class="game-meta-row">
-                    <span>${lang === 'en' ? meta.skillEn : meta.skill}</span>
-                    <span class="mini-stars" aria-label="${best}/3">${starsBadge}</span>
-                  </small>
-                </span>
+              <button
+                type="button"
+                class="topic-card"
+                data-topic="${tp.id}"
+                style="--t-bg:${tp.bg};--t-border:${tp.border};--t-pill:${tp.pill}"
+              >
+                ${starsBadge}
+                ${countHint}
+                <span class="topic-circle">${TOPIC_ICON_SVGS[tp.icon] || ''}</span>
+                <span class="topic-pill-label">${lang === 'en' ? tp.titleEn : tp.titleVi}</span>
               </button>
             `;
           })
@@ -288,7 +307,7 @@ function showGameMenu(ageId) {
     </section>
   `;
 
-  viewEl.querySelector('#bear-encourage').addEventListener('click', () => {
+  const cheerBear = () => {
     hapticTap();
     sfx('pop');
     animateBear(viewEl, 'dance');
@@ -298,15 +317,24 @@ function showGameMenu(ageId) {
         ['Chọn trò chơi bé thích nào!', 'vi-VN']
       ])
     );
+  };
+  viewEl.querySelector('#bear-encourage').addEventListener('click', cheerBear);
+  viewEl.querySelector('#bear-hub-tap').addEventListener('click', cheerBear);
+
+  viewEl.querySelector('#hub-back-age').addEventListener('click', () => {
+    hapticTap();
+    sfx('pop');
+    showAgeMenu();
   });
 
-  viewEl.querySelectorAll('[data-game]').forEach((btn) => {
+  viewEl.querySelectorAll('[data-topic]').forEach((btn) => {
     btn.addEventListener('click', () => {
       hapticTap();
       sfx('pop');
-      currentScreen = 'play';
-      currentGameKey = btn.dataset.game;
-      if (games[currentGameKey]) games[currentGameKey]();
+      const tp = topics.find((x) => x.id === btn.dataset.topic);
+      if (tp && tp.activities.length) {
+        openTopicActivity(tp, tp.activities[0].key);
+      }
     });
   });
 
@@ -323,6 +351,68 @@ function showGameMenu(ageId) {
   });
 }
 
+// --- Màn hình Hoạt động bên trong 1 Chủ đề (có thanh chuyển nhanh Đọc theo <-> Chơi ngay) ---
+function openTopicActivity(topic, actKey) {
+  stopSpeech();
+  currentScreen = 'play';
+  currentTopic = topic;
+  currentGameKey = actKey;
+  const lang = getLang();
+
+  viewEl.innerHTML = '';
+  const workspace = document.createElement('section');
+  workspace.className = 'topic-workspace';
+
+  const bar = document.createElement('div');
+  bar.className = 'topic-bar';
+  bar.style.setProperty('--t-pill', topic.pill);
+  bar.innerHTML = `
+    <button type="button" class="topic-circle-back sm" id="topic-back-btn" aria-label="Quay lại chủ đề">⬅</button>
+    <div class="topic-bar-title">${lang === 'en' ? topic.titleEn : topic.titleVi}</div>
+    ${
+      topic.activities.length > 1
+        ? `<div class="topic-tabs" role="tablist">
+            ${topic.activities
+              .map(
+                (a) => `
+              <button
+                type="button"
+                class="topic-tab ${a.key === actKey ? 'active' : ''}"
+                data-act="${a.key}"
+              >${lang === 'en' ? a.labelEn : a.labelVi}</button>
+            `
+              )
+              .join('')}
+          </div>`
+        : ''
+    }
+  `;
+
+  workspace.appendChild(bar);
+  gameStageEl.innerHTML = '';
+  workspace.appendChild(gameStageEl);
+  viewEl.appendChild(workspace);
+
+  bar.querySelector('#topic-back-btn').addEventListener('click', () => {
+    hapticTap();
+    sfx('pop');
+    goBackToMenu();
+  });
+
+  bar.querySelectorAll('[data-act]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      if (tabBtn.dataset.act === currentGameKey) return;
+      hapticTap();
+      sfx('pop');
+      openTopicActivity(topic, tabBtn.dataset.act);
+    });
+  });
+
+  if (games[actKey]) {
+    games[actKey]();
+  }
+}
+
 function goBackToMenu() {
   if (currentAge === null) showAgeMenu();
   else showGameMenu(currentAge);
@@ -334,10 +424,11 @@ function openStickers() {
 }
 
 const games = createGames({
-  viewEl,
+  viewEl: gameStageEl,
   onMenu: goBackToMenu,
   onCelebrate: fireConfetti,
-  onToast: showToast
+  onToast: showToast,
+  getAgeId: () => currentAge ?? 0
 });
 
 const parentCtrl = createParentController({

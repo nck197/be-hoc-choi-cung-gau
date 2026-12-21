@@ -18,6 +18,7 @@ import { store } from '../services/storage.js';
 import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
 import { renderBear, animateBear } from '../components/bear.js';
+import { createTopicDeckGames } from './topicGames.js';
 import {
   rnd,
   pk,
@@ -51,8 +52,9 @@ function colorSvg(c) {
   return `<svg class="shape-svg" viewBox="0 0 100 100" aria-label="${c.vi}"><circle cx="50" cy="50" r="38" fill="${c.hex}" stroke="${c.stroke}" stroke-width="5"/><ellipse cx="38" cy="36" rx="10" ry="6" fill="#fff" opacity="0.35" transform="rotate(-25 38 36)"/></svg>`;
 }
 
-export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
+export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) {
   const common = { viewEl, onMenu, onCelebrate, onToast };
+  const topicDeckGames = createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId });
 
   // === NHÓM 1–2 TUỔI: NHẬN BIẾT CON VẬT & TIẾNG KÊU (hình khổng lồ, cực dễ chạm, không áp lực) ===
 
@@ -1219,6 +1221,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     mean1: () => meaningGame(VOCAB_BASIC, 'mean1', false),
     math3,
     pat2: () => patternGame(true, 'pat2'),
-    mean2: () => meaningGame(VOCAB_HARD, 'mean2', true)
+    mean2: () => meaningGame(VOCAB_HARD, 'mean2', true),
+    ...topicDeckGames
   };
 }

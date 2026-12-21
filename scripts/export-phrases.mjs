@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { LETTERS, PICNIC_ITEMS, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
 import { ANIMALS } from '../src/data/animals.js';
+import { TOPIC_DECKS } from '../src/data/topics.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const phrases = new Map();
@@ -37,6 +38,19 @@ for (const a of ANIMALS) {
   add('en', a.exploreEn, true);
   add('en', a.findEn, true);
   add('en', a.whoEn, true);
+}
+
+// 0b. 100% các chủ đề Đọc theo & Tìm hình mới (Hoa quả, Phương tiện, Loài hoa, Đồ dùng, Chữ số, Màu sắc, Hình học)
+const QUIZ_DECK_KEYS = new Set(['fruits', 'vehicles', 'flowers', 'items']);
+for (const [deckKey, deck] of Object.entries(TOPIC_DECKS)) {
+  for (const item of deck) {
+    add('vi', item.vi);
+    add('en', `${item.en}!`);
+    if (QUIZ_DECK_KEYS.has(deckKey)) {
+      add('vi', `${item.labelVi} ở đâu nhỉ?`);
+      add('en', `Where is the ${item.en}?`);
+    }
+  }
 }
 
 // 1. 100% 29 chữ cái Tiếng Việt

@@ -331,6 +331,972 @@
   },
   {
     "lang": "vi",
+    "text": "quả táo",
+    "key": "vi|quả táo",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "apple!",
+    "key": "en|apple",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả táo ở đâu nhỉ?",
+    "key": "vi|quả táo ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the apple?",
+    "key": "en|where is the apple?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả chuối",
+    "key": "vi|quả chuối",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "banana!",
+    "key": "en|banana",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả chuối ở đâu nhỉ?",
+    "key": "vi|quả chuối ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the banana?",
+    "key": "en|where is the banana?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả cam",
+    "key": "vi|quả cam",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "orange!",
+    "key": "en|orange",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả cam ở đâu nhỉ?",
+    "key": "vi|quả cam ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the orange?",
+    "key": "en|where is the orange?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "chùm nho",
+    "key": "vi|chùm nho",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "grapes!",
+    "key": "en|grapes",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Chùm nho ở đâu nhỉ?",
+    "key": "vi|chùm nho ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the grapes?",
+    "key": "en|where is the grapes?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả dâu tây",
+    "key": "vi|quả dâu tây",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "strawberry!",
+    "key": "en|strawberry",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả dâu tây ở đâu nhỉ?",
+    "key": "vi|quả dâu tây ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the strawberry?",
+    "key": "en|where is the strawberry?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả dưa hấu",
+    "key": "vi|quả dưa hấu",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "watermelon!",
+    "key": "en|watermelon",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả dưa hấu ở đâu nhỉ?",
+    "key": "vi|quả dưa hấu ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the watermelon?",
+    "key": "en|where is the watermelon?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả dứa",
+    "key": "vi|quả dứa",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "pineapple!",
+    "key": "en|pineapple",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả dứa ở đâu nhỉ?",
+    "key": "vi|quả dứa ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the pineapple?",
+    "key": "en|where is the pineapple?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả xoài",
+    "key": "vi|quả xoài",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "mango!",
+    "key": "en|mango",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả xoài ở đâu nhỉ?",
+    "key": "vi|quả xoài ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the mango?",
+    "key": "en|where is the mango?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "xe ô tô",
+    "key": "vi|xe ô tô",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "car!",
+    "key": "en|car",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Xe ô tô ở đâu nhỉ?",
+    "key": "vi|xe ô tô ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the car?",
+    "key": "en|where is the car?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "xe buýt",
+    "key": "vi|xe buýt",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "bus!",
+    "key": "en|bus",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Xe buýt ở đâu nhỉ?",
+    "key": "vi|xe buýt ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the bus?",
+    "key": "en|where is the bus?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "tàu hỏa",
+    "key": "vi|tàu hỏa",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "train!",
+    "key": "en|train",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Tàu hỏa ở đâu nhỉ?",
+    "key": "vi|tàu hỏa ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the train?",
+    "key": "en|where is the train?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "máy bay",
+    "key": "vi|máy bay",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "airplane!",
+    "key": "en|airplane",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Máy bay ở đâu nhỉ?",
+    "key": "vi|máy bay ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the airplane?",
+    "key": "en|where is the airplane?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "tàu thủy",
+    "key": "vi|tàu thủy",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "boat!",
+    "key": "en|boat",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Tàu thủy ở đâu nhỉ?",
+    "key": "vi|tàu thủy ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the boat?",
+    "key": "en|where is the boat?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "xe đạp",
+    "key": "vi|xe đạp",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "bicycle!",
+    "key": "en|bicycle",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Xe đạp ở đâu nhỉ?",
+    "key": "vi|xe đạp ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the bicycle?",
+    "key": "en|where is the bicycle?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hoa hồng",
+    "key": "vi|hoa hồng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "rose!",
+    "key": "en|rose",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoa hồng ở đâu nhỉ?",
+    "key": "vi|hoa hồng ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the rose?",
+    "key": "en|where is the rose?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hoa hướng dương",
+    "key": "vi|hoa hướng dương",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "sunflower!",
+    "key": "en|sunflower",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoa hướng dương ở đâu nhỉ?",
+    "key": "vi|hoa hướng dương ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the sunflower?",
+    "key": "en|where is the sunflower?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hoa sen",
+    "key": "vi|hoa sen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "lotus!",
+    "key": "en|lotus",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoa sen ở đâu nhỉ?",
+    "key": "vi|hoa sen ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the lotus?",
+    "key": "en|where is the lotus?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hoa mai",
+    "key": "vi|hoa mai",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "apricot blossom!",
+    "key": "en|apricot blossom",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoa mai ở đâu nhỉ?",
+    "key": "vi|hoa mai ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the apricot blossom?",
+    "key": "en|where is the apricot blossom?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hoa cúc",
+    "key": "vi|hoa cúc",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "daisy!",
+    "key": "en|daisy",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoa cúc ở đâu nhỉ?",
+    "key": "vi|hoa cúc ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the daisy?",
+    "key": "en|where is the daisy?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hoa tulip",
+    "key": "vi|hoa tulip",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "tulip!",
+    "key": "en|tulip",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoa tulip ở đâu nhỉ?",
+    "key": "vi|hoa tulip ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the tulip?",
+    "key": "en|where is the tulip?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cái ba lô",
+    "key": "vi|cái ba lô",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "backpack!",
+    "key": "en|backpack",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cái ba lô ở đâu nhỉ?",
+    "key": "vi|cái ba lô ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the backpack?",
+    "key": "en|where is the backpack?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cái cốc",
+    "key": "vi|cái cốc",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "cup!",
+    "key": "en|cup",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cái cốc ở đâu nhỉ?",
+    "key": "vi|cái cốc ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the cup?",
+    "key": "en|where is the cup?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cái mũ",
+    "key": "vi|cái mũ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "hat!",
+    "key": "en|hat",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cái mũ ở đâu nhỉ?",
+    "key": "vi|cái mũ ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the hat?",
+    "key": "en|where is the hat?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quả bóng",
+    "key": "vi|quả bóng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "ball!",
+    "key": "en|ball",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quả bóng ở đâu nhỉ?",
+    "key": "vi|quả bóng ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the ball?",
+    "key": "en|where is the ball?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quyển sách",
+    "key": "vi|quyển sách",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "book!",
+    "key": "en|book",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quyển sách ở đâu nhỉ?",
+    "key": "vi|quyển sách ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the book?",
+    "key": "en|where is the book?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "đôi giày",
+    "key": "vi|đôi giày",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "shoes!",
+    "key": "en|shoes",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đôi giày ở đâu nhỉ?",
+    "key": "vi|đôi giày ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the shoes?",
+    "key": "en|where is the shoes?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cái ô",
+    "key": "vi|cái ô",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "umbrella!",
+    "key": "en|umbrella",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cái ô ở đâu nhỉ?",
+    "key": "vi|cái ô ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the umbrella?",
+    "key": "en|where is the umbrella?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "đồng hồ",
+    "key": "vi|đồng hồ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "clock!",
+    "key": "en|clock",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đồng hồ ở đâu nhỉ?",
+    "key": "vi|đồng hồ ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the clock?",
+    "key": "en|where is the clock?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số không",
+    "key": "vi|số không",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "zero!",
+    "key": "en|zero",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số một",
+    "key": "vi|số một",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "one!",
+    "key": "en|one",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số hai",
+    "key": "vi|số hai",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "two!",
+    "key": "en|two",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số ba",
+    "key": "vi|số ba",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "three!",
+    "key": "en|three",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số bốn",
+    "key": "vi|số bốn",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "four!",
+    "key": "en|four",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số năm",
+    "key": "vi|số năm",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "five!",
+    "key": "en|five",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số sáu",
+    "key": "vi|số sáu",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "six!",
+    "key": "en|six",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số bảy",
+    "key": "vi|số bảy",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "seven!",
+    "key": "en|seven",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số tám",
+    "key": "vi|số tám",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "eight!",
+    "key": "en|eight",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số chín",
+    "key": "vi|số chín",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "nine!",
+    "key": "en|nine",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "số mười",
+    "key": "vi|số mười",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "ten!",
+    "key": "en|ten",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu đỏ",
+    "key": "vi|màu đỏ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "red!",
+    "key": "en|red",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu xanh dương",
+    "key": "vi|màu xanh dương",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "blue!",
+    "key": "en|blue",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu vàng",
+    "key": "vi|màu vàng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "yellow!",
+    "key": "en|yellow",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu xanh lá",
+    "key": "vi|màu xanh lá",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "green!",
+    "key": "en|green",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu tím",
+    "key": "vi|màu tím",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "purple!",
+    "key": "en|purple",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu cam",
+    "key": "vi|màu cam",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu hồng",
+    "key": "vi|màu hồng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "pink!",
+    "key": "en|pink",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "màu nâu",
+    "key": "vi|màu nâu",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "brown!",
+    "key": "en|brown",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hình tròn",
+    "key": "vi|hình tròn",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "circle!",
+    "key": "en|circle",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hình vuông",
+    "key": "vi|hình vuông",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "square!",
+    "key": "en|square",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hình tam giác",
+    "key": "vi|hình tam giác",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "triangle!",
+    "key": "en|triangle",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "ngôi sao",
+    "key": "vi|ngôi sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "star!",
+    "key": "en|star",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "trái tim",
+    "key": "vi|trái tim",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "heart!",
+    "key": "en|heart",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hình thoi",
+    "key": "vi|hình thoi",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "diamond!",
+    "key": "en|diamond",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
     "text": "Chữ A, cái áo.",
     "key": "vi|chữ a, cái áo",
     "expressive": false
@@ -1231,18 +2197,6 @@
   },
   {
     "lang": "en",
-    "text": "apple!",
-    "key": "en|apple",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "quả táo",
-    "key": "vi|quả táo",
-    "expressive": false
-  },
-  {
-    "lang": "en",
     "text": "B!",
     "key": "en|b",
     "expressive": false
@@ -1251,12 +2205,6 @@
     "lang": "en",
     "text": "Buh buh ball! Bounce bounce!",
     "key": "en|buh buh ball! bounce bounce",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "ball!",
-    "key": "en|ball",
     "expressive": false
   },
   {
@@ -1269,12 +2217,6 @@
     "lang": "vi",
     "text": "Chữ B đâu nhỉ?",
     "key": "vi|chữ b đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "quả bóng",
-    "key": "vi|quả bóng",
     "expressive": false
   },
   {
@@ -1422,12 +2364,6 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "grapes!",
-    "key": "en|grapes",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Chữ G",
     "key": "vi|chữ g",
@@ -1437,12 +2373,6 @@
     "lang": "vi",
     "text": "Chữ G đâu nhỉ?",
     "key": "vi|chữ g đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "chùm nho",
-    "key": "vi|chùm nho",
     "expressive": false
   },
   {
@@ -1458,12 +2388,6 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "hat!",
-    "key": "en|hat",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Chữ H",
     "key": "vi|chữ h",
@@ -1473,12 +2397,6 @@
     "lang": "vi",
     "text": "Chữ H đâu nhỉ?",
     "key": "vi|chữ h đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "cái mũ",
-    "key": "vi|cái mũ",
     "expressive": false
   },
   {
@@ -1711,18 +2629,6 @@
   },
   {
     "lang": "en",
-    "text": "orange!",
-    "key": "en|orange",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "quả cam",
-    "key": "vi|quả cam",
-    "expressive": false
-  },
-  {
-    "lang": "en",
     "text": "P!",
     "key": "en|p",
     "expressive": false
@@ -1915,18 +2821,6 @@
   },
   {
     "lang": "en",
-    "text": "umbrella!",
-    "key": "en|umbrella",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "cái ô",
-    "key": "vi|cái ô",
-    "expressive": false
-  },
-  {
-    "lang": "en",
     "text": "V!",
     "key": "en|v",
     "expressive": false
@@ -2106,39 +3000,15 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "Where is the apple?",
-    "key": "en|where is the apple?",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "quả táo đâu nhỉ?",
     "key": "vi|quả táo đâu nhỉ?",
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "Where is the ball?",
-    "key": "en|where is the ball?",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "quả bóng đâu nhỉ?",
     "key": "vi|quả bóng đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "Where is the cup?",
-    "key": "en|where is the cup?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "cup!",
-    "key": "en|cup",
     "expressive": false
   },
   {
@@ -2149,32 +3019,8 @@
   },
   {
     "lang": "vi",
-    "text": "cái cốc",
-    "key": "vi|cái cốc",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "Where is the banana?",
-    "key": "en|where is the banana?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "banana!",
-    "key": "en|banana",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
     "text": "quả chuối đâu nhỉ?",
     "key": "vi|quả chuối đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "quả chuối",
-    "key": "vi|quả chuối",
     "expressive": false
   },
   {
@@ -2250,27 +3096,9 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "Where is the strawberry?",
-    "key": "en|where is the strawberry?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "strawberry!",
-    "key": "en|strawberry",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "quả dâu tây đâu nhỉ?",
     "key": "vi|quả dâu tây đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "quả dâu tây",
-    "key": "vi|quả dâu tây",
     "expressive": false
   },
   {
@@ -2280,21 +3108,9 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "red!",
-    "key": "en|red",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Màu đỏ đâu nhỉ?",
     "key": "vi|màu đỏ đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "màu đỏ",
-    "key": "vi|màu đỏ",
     "expressive": false
   },
   {
@@ -2304,21 +3120,9 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "blue!",
-    "key": "en|blue",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Màu xanh dương đâu nhỉ?",
     "key": "vi|màu xanh dương đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "màu xanh dương",
-    "key": "vi|màu xanh dương",
     "expressive": false
   },
   {
@@ -2328,21 +3132,9 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "yellow!",
-    "key": "en|yellow",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Màu vàng đâu nhỉ?",
     "key": "vi|màu vàng đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "màu vàng",
-    "key": "vi|màu vàng",
     "expressive": false
   },
   {
@@ -2352,21 +3144,9 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "green!",
-    "key": "en|green",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Màu xanh lá đâu nhỉ?",
     "key": "vi|màu xanh lá đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "màu xanh lá",
-    "key": "vi|màu xanh lá",
     "expressive": false
   },
   {
@@ -2376,21 +3156,9 @@
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "purple!",
-    "key": "en|purple",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "Màu tím đâu nhỉ?",
     "key": "vi|màu tím đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "màu tím",
-    "key": "vi|màu tím",
     "expressive": false
   },
   {
@@ -2406,21 +3174,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "màu cam",
-    "key": "vi|màu cam",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the pink one?",
     "key": "en|where is the pink one?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "pink!",
-    "key": "en|pink",
     "expressive": false
   },
   {
@@ -2430,21 +3186,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "màu hồng",
-    "key": "vi|màu hồng",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the brown one?",
     "key": "en|where is the brown one?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "brown!",
-    "key": "en|brown",
     "expressive": false
   },
   {
@@ -2454,21 +3198,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "màu nâu",
-    "key": "vi|màu nâu",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the circle?",
     "key": "en|where is the circle?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "circle!",
-    "key": "en|circle",
     "expressive": false
   },
   {
@@ -2478,21 +3210,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "hình tròn",
-    "key": "vi|hình tròn",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the square?",
     "key": "en|where is the square?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "square!",
-    "key": "en|square",
     "expressive": false
   },
   {
@@ -2502,21 +3222,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "hình vuông",
-    "key": "vi|hình vuông",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the triangle?",
     "key": "en|where is the triangle?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "triangle!",
-    "key": "en|triangle",
     "expressive": false
   },
   {
@@ -2526,21 +3234,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "hình tam giác",
-    "key": "vi|hình tam giác",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the star?",
     "key": "en|where is the star?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "star!",
-    "key": "en|star",
     "expressive": false
   },
   {
@@ -2550,21 +3246,9 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "ngôi sao",
-    "key": "vi|ngôi sao",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the heart?",
     "key": "en|where is the heart?",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "heart!",
-    "key": "en|heart",
     "expressive": false
   },
   {
@@ -2574,33 +3258,15 @@
     "expressive": false
   },
   {
-    "lang": "vi",
-    "text": "trái tim",
-    "key": "vi|trái tim",
-    "expressive": false
-  },
-  {
     "lang": "en",
     "text": "Where is the diamond?",
     "key": "en|where is the diamond?",
     "expressive": false
   },
   {
-    "lang": "en",
-    "text": "diamond!",
-    "key": "en|diamond",
-    "expressive": false
-  },
-  {
     "lang": "vi",
     "text": "hình thoi đâu nhỉ?",
     "key": "vi|hình thoi đâu nhỉ?",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "hình thoi",
-    "key": "vi|hình thoi",
     "expressive": false
   },
   {
@@ -2745,12 +3411,6 @@
     "lang": "vi",
     "text": "con vịt",
     "key": "vi|con vịt",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "car!",
-    "key": "en|car",
     "expressive": false
   },
   {

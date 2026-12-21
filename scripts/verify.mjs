@@ -17,6 +17,8 @@ import {
 import { STICKERS, evaluateNewStickers } from '../src/data/stickers.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
 import { ANIMALS } from '../src/data/animals.js';
+import { AGE_TOPICS, TOPIC_DECKS } from '../src/data/topics.js';
+import { TOPIC_ICON_SVGS } from '../src/components/topicArt.js';
 import { AUDIO_MANIFEST } from '../src/data/audioManifest.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -80,6 +82,16 @@ check(
         Boolean(AUDIO_MANIFEST[`vi|${a.whoVi.toLowerCase().replace(/[!.,]+$/g, '')}`])
       );
     })
+);
+check(
+  'Tất cả 6 nhóm tuổi đều có hệ thống Chủ đề (Topics) kèm biểu tượng SVG và thẻ Đọc theo đầy đủ âm thanh',
+  AGES.every((a) => Array.isArray(AGE_TOPICS[a.id]) && AGE_TOPICS[a.id].length >= 3) &&
+    Object.values(AGE_TOPICS)
+      .flat()
+      .every((tp) => Boolean(TOPIC_ICON_SVGS[tp.icon]) && tp.activities.length >= 1) &&
+    Object.values(TOPIC_DECKS)
+      .flat()
+      .every((it) => Boolean(AUDIO_MANIFEST[`vi|${it.vi.toLowerCase().replace(/[!.,]+$/g, '')}`]))
 );
 check(
   'Có đủ 29 chữ cái Tiếng Việt (gồm 7 chữ đặc trưng Ă, Â, Đ, Ê, Ô, Ơ, Ư)',

@@ -186,8 +186,8 @@ export const AGES = [
     emoji: '🍼',
     title: '1–2 tuổi',
     titleEn: 'Ages 1–2',
-    subtitle: 'Nhận biết 12 con vật & tiếng kêu vui nhộn',
-    subtitleEn: '12 friendly animals & funny sounds',
+    subtitle: '6 chủ đề: Động vật, Hoa quả, Xe cộ, Màu sắc, Loài hoa, Đồ dùng',
+    subtitleEn: '6 topics: Animals, Fruits, Vehicles, Colors, Flowers & Items',
     color: '#ff6b81',
     games: ['animalExplore', 'animalFind', 'animalSound']
   },
@@ -196,8 +196,8 @@ export const AGES = [
     emoji: '🧸',
     title: '2–3 tuổi',
     titleEn: 'Ages 2–3',
-    subtitle: '29 chữ cái Việt, ABC & từ đầu tiên',
-    subtitleEn: 'Vietnamese ABC, English ABC & first words',
+    subtitle: '6 chủ đề: Bảng chữ cái, Chữ số, Động vật, Hoa quả, ABC, Đồ dùng',
+    subtitleEn: '6 topics: Vietnamese ABC, Numbers, Animals, Fruits, ABC & Items',
     color: '#ff9f43',
     games: ['learnVi', 'learn', 'find', 'picnic']
   },
@@ -206,8 +206,8 @@ export const AGES = [
     emoji: '🎈',
     title: '3–4 tuổi',
     titleEn: 'Ages 3–4',
-    subtitle: 'Tìm chữ Việt, đếm số, màu sắc, hình dạng, trí nhớ',
-    subtitleEn: 'Vietnamese letters, counting, colors, shapes & memory',
+    subtitle: '6 chủ đề: Hình học, Màu sắc, Đếm số, Chữ Việt, Loài hoa, Trí nhớ',
+    subtitleEn: '6 topics: Shapes, Colors, Counting, Vietnamese, Flowers & Memory',
     color: '#ee5253',
     games: ['findVi', 'count', 'color', 'shape', 'memory1']
   },
