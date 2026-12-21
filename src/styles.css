@@ -647,6 +647,90 @@ button:focus-visible {
   padding: 18px;
 }
 
+.pick.giant {
+  flex: 1 1 44%;
+  max-width: 240px;
+  font-size: clamp(78px, 22vw, 118px);
+  border-radius: 34px;
+}
+
+/* Màn hình Khám phá 12 con vật cho bé 1–2 tuổi */
+.animal-explore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.animal-stage-card {
+  border: 0;
+  padding: 14px 18px;
+  color: #3a2a1e;
+}
+
+.animal-stage-card .vi {
+  color: #5c4635;
+}
+
+.an-stage-emo {
+  font-size: clamp(76px, 20vw, 108px);
+  line-height: 1.05;
+}
+
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+@media (min-width: 720px) {
+  .animal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.animal-tile {
+  border: 3px solid transparent;
+  border-radius: 22px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 5px 0 var(--shadow);
+  color: #3a2a1e;
+  transition: transform 0.12s ease;
+}
+
+.animal-tile.active {
+  border-color: var(--cloth);
+  transform: scale(1.03);
+}
+
+.animal-tile:active {
+  transform: translateY(3px);
+}
+
+.an-emo {
+  font-size: clamp(44px, 11vw, 60px);
+  line-height: 1.05;
+}
+
+.an-lbl {
+  font-weight: 800;
+  font-size: clamp(14px, 3.6vw, 17px);
+}
+
+.sound-bubble {
+  font-size: clamp(28px, 7.5vw, 42px);
+  font-weight: 800;
+  color: var(--cloth);
+}
+
 .shape-svg {
   width: 78%;
   height: 78%;

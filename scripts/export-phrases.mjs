@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { LETTERS, PICNIC_ITEMS, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
+import { ANIMALS } from '../src/data/animals.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const phrases = new Map();
@@ -26,6 +27,16 @@ function add(lang, text) {
 
 function cap(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+}
+
+// 0. 100% 12 con vật & tiếng kêu dành cho bé 1–2 tuổi (VI + EN)
+for (const a of ANIMALS) {
+  add('vi', a.exploreVi);
+  add('vi', a.findVi);
+  add('vi', a.whoVi);
+  add('en', a.exploreEn);
+  add('en', a.findEn);
+  add('en', a.whoEn);
 }
 
 // 1. 100% 29 chữ cái Tiếng Việt

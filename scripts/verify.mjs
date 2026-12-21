@@ -16,6 +16,7 @@ import {
 } from '../src/data/content.js';
 import { STICKERS, evaluateNewStickers } from '../src/data/stickers.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
+import { ANIMALS } from '../src/data/animals.js';
 import { AUDIO_MANIFEST } from '../src/data/audioManifest.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -57,14 +58,23 @@ check(
     !VOCAB_HARD.some((x) => x.en === 'neighbour')
 );
 check('Có 8 màu sắc & 6 hình dạng SVG & 12 thẻ trí nhớ', COLORS.length === 8 && SHAPES.length === 6 && MEMORY_POOL.length === 12);
-check('5 nhóm tuổi phù hợp Apple Kids Category (<= 11 tuổi)', AGES.length === 5 && !AGES.some((a) => a.title.includes('12')));
+check('6 nhóm tuổi phù hợp Apple Kids Category (1–11 tuổi)', AGES.length === 6 && !AGES.some((a) => a.title.includes('12')));
 
 const allAgeGames = AGES.flatMap((a) => a.games);
 check(
-  'Mọi trò chơi trong AGES đều có metadata trong GAME_META (22 trò chơi)',
-  allAgeGames.every((k) => Boolean(GAME_META[k])) && allAgeGames.length === 22
+  'Mọi trò chơi trong AGES đều có metadata trong GAME_META (25 trò chơi)',
+  allAgeGames.every((k) => Boolean(GAME_META[k])) && allAgeGames.length === 25
 );
-check('Có đủ 22 Sticker duy nhất', STICKERS.length === 22 && new Set(STICKERS.map((s) => s.id)).size === 22);
+check('Có đủ 24 Sticker duy nhất', STICKERS.length === 24 && new Set(STICKERS.map((s) => s.id)).size === 24);
+check(
+  'Có đủ 12 con vật cho bé 1–2 tuổi với đủ file MP3 tiếng kêu VI & EN',
+  ANIMALS.length === 12 &&
+    ANIMALS.every(
+      (a) =>
+        Boolean(AUDIO_MANIFEST[`vi|${a.exploreVi.toLowerCase().replace(/[!.,]+$/g, '')}`]) &&
+        Boolean(AUDIO_MANIFEST[`en|${a.exploreEn.toLowerCase().replace(/[!.,]+$/g, '')}`])
+    )
+);
 check(
   'Có đủ 29 chữ cái Tiếng Việt (gồm 7 chữ đặc trưng Ă, Â, Đ, Ê, Ô, Ơ, Ư)',
   VI_LETTERS.length === 29 &&
@@ -73,8 +83,8 @@ check(
 check('Có 16 bài ghép vần & 14 bài luyện 6 thanh điệu Tiếng Việt', VI_SYLLABLES.length === 16 && VI_TONES.length === 14);
 const audioKeys = Object.keys(AUDIO_MANIFEST);
 check(
-  'Gói giọng đọc MP3 có >= 420 clip hợp lệ (> 1.2KB, không có file 0-byte)',
-  audioKeys.length >= 420 &&
+  'Gói giọng đọc MP3 có >= 500 clip hợp lệ (> 1.2KB, không có file 0-byte)',
+  audioKeys.length >= 500 &&
     audioKeys.every((k) => {
       const fp = path.join(root, 'public', AUDIO_MANIFEST[k].replace(/^\.\//, ''));
       return fs.existsSync(fp) && fs.statSync(fp).size > 1200;

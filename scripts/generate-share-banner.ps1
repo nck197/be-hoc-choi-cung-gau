@@ -83,7 +83,7 @@ $fontBtn = New-Object System.Drawing.Font('Segoe UI', 20, [System.Drawing.FontSt
 
 $g.DrawString('MIỄN PHÍ 100% · CHƠI NGAY KHÔNG CẦN TẢI', $fontBadge, $inkBrush, 505, 147)
 $g.DrawString('Bé học chơi cùng Gấu', $fontTitle, $inkBrush, 482, 202)
-$g.DrawString("29 chữ cái Việt · Ghép vần · Dấu thanh · Tiếng Anh`n22 trò chơi có giọng đọc chuẩn · Miễn phí cho bé 2–11 tuổi", $fontSub, $mutedBrush, 486, 286)
+$g.DrawString("Con vật (1–2t) · 29 chữ cái Việt · Ghép vần · Tiếng Anh`n25 trò chơi có giọng đọc chậm theo tuổi · Miễn phí 1–11 tuổi", $fontSub, $mutedBrush, 486, 286)
 
 # Nút đỏ minh họa
 $btnPath = New-Object System.Drawing.Drawing2D.GraphicsPath

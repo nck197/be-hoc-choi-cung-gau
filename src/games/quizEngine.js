@@ -228,6 +228,7 @@ export function runQuiz({
         'pick' +
         (currentRound.txt ? ' txt' : '') +
         (currentRound.num ? ' num' : '') +
+        (currentRound.giant ? ' giant' : '') +
         (currentRound.svgOpt ? ' svg-opt' : '');
       btn.innerHTML = opt;
       btn.addEventListener('click', () => handleTap(i, btn, setSay, lang, ui));

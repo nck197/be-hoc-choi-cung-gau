@@ -10,13 +10,14 @@ import { store } from './storage.js';
 
 const isNative = Capacitor.isNativePlatform();
 
-// Cấu hình tốc độ & khoảng nghỉ thực tế theo khả năng nghe của từng nhóm tuổi
+// Cấu hình tốc độ & khoảng nghỉ thực tế theo khả năng nghe của từng nhóm tuổi (1–11 tuổi)
 const AGE_SPEED_PROFILES = {
-  0: { mp3Rate: 0.78, ttsRate: 0.68, pauseMs: 480, nextDelayMs: 650, labelVi: 'Rất chậm (2–3 tuổi)', labelEn: 'Very slow (Ages 2–3)' },
-  1: { mp3Rate: 0.83, ttsRate: 0.74, pauseMs: 400, nextDelayMs: 520, labelVi: 'Chậm rõ (3–4 tuổi)', labelEn: 'Slow & clear (Ages 3–4)' },
-  2: { mp3Rate: 0.88, ttsRate: 0.80, pauseMs: 340, nextDelayMs: 420, labelVi: 'Chậm vừa (5–6 tuổi)', labelEn: 'Gentle (Ages 5–6)' },
-  3: { mp3Rate: 0.94, ttsRate: 0.88, pauseMs: 240, nextDelayMs: 300, labelVi: 'Vừa phải (7–8 tuổi)', labelEn: 'Moderate (Ages 7–8)' },
-  4: { mp3Rate: 1.00, ttsRate: 0.95, pauseMs: 180, nextDelayMs: 220, labelVi: 'Tự nhiên (9–11 tuổi)', labelEn: 'Natural (Ages 9–11)' }
+  0: { mp3Rate: 0.74, ttsRate: 0.64, pauseMs: 540, nextDelayMs: 750, labelVi: 'Siêu chậm êm (1–2 tuổi)', labelEn: 'Extra slow (Ages 1–2)' },
+  1: { mp3Rate: 0.78, ttsRate: 0.68, pauseMs: 480, nextDelayMs: 650, labelVi: 'Rất chậm (2–3 tuổi)', labelEn: 'Very slow (Ages 2–3)' },
+  2: { mp3Rate: 0.83, ttsRate: 0.74, pauseMs: 400, nextDelayMs: 520, labelVi: 'Chậm rõ (3–4 tuổi)', labelEn: 'Slow & clear (Ages 3–4)' },
+  3: { mp3Rate: 0.88, ttsRate: 0.80, pauseMs: 340, nextDelayMs: 420, labelVi: 'Chậm vừa (5–6 tuổi)', labelEn: 'Gentle (Ages 5–6)' },
+  4: { mp3Rate: 0.94, ttsRate: 0.88, pauseMs: 240, nextDelayMs: 300, labelVi: 'Vừa phải (7–8 tuổi)', labelEn: 'Moderate (Ages 7–8)' },
+  5: { mp3Rate: 1.00, ttsRate: 0.95, pauseMs: 180, nextDelayMs: 220, labelVi: 'Tự nhiên (9–11 tuổi)', labelEn: 'Natural (Ages 9–11)' }
 };
 
 let currentAgeId = null;

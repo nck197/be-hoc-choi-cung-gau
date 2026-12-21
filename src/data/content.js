@@ -179,10 +179,20 @@ export const AVATARS = [
   { id: 'panda', emoji: '🐼', label: 'Gấu trúc' }
 ];
 
-// 5 nhóm tuổi tuân thủ danh mục Kids Category của Apple App Store (≤ 11 tuổi)
+// 6 nhóm tuổi tuân thủ danh mục Kids Category của Apple App Store (1–11 tuổi)
 export const AGES = [
   {
     id: 0,
+    emoji: '🍼',
+    title: '1–2 tuổi',
+    titleEn: 'Ages 1–2',
+    subtitle: 'Nhận biết 12 con vật & tiếng kêu vui nhộn',
+    subtitleEn: '12 friendly animals & funny sounds',
+    color: '#ff6b81',
+    games: ['animalExplore', 'animalFind', 'animalSound']
+  },
+  {
+    id: 1,
     emoji: '🧸',
     title: '2–3 tuổi',
     titleEn: 'Ages 2–3',
@@ -192,7 +202,7 @@ export const AGES = [
     games: ['learnVi', 'learn', 'find', 'picnic']
   },
   {
-    id: 1,
+    id: 2,
     emoji: '🎈',
     title: '3–4 tuổi',
     titleEn: 'Ages 3–4',
@@ -202,7 +212,7 @@ export const AGES = [
     games: ['findVi', 'count', 'color', 'shape', 'memory1']
   },
   {
-    id: 2,
+    id: 3,
     emoji: '🎒',
     title: '5–6 tuổi',
     titleEn: 'Ages 5–6',
@@ -212,7 +222,7 @@ export const AGES = [
     games: ['ghepVan', 'dauThanh', 'spell', 'wordpic', 'add10', 'memory2']
   },
   {
-    id: 3,
+    id: 4,
     emoji: '🚀',
     title: '7–8 tuổi',
     titleEn: 'Ages 7–8',
@@ -222,7 +232,7 @@ export const AGES = [
     games: ['math2', 'pat1', 'spell2', 'mean1']
   },
   {
-    id: 4,
+    id: 5,
     emoji: '🔭',
     title: '9–11 tuổi',
     titleEn: 'Ages 9–11',
@@ -234,6 +244,9 @@ export const AGES = [
 ];
 
 export const GAME_META = {
+  animalExplore: { emoji: '🐾', title: 'Làm quen 12 con vật', titleEn: 'Meet 12 Animals', skill: 'Con vật', skillEn: 'Animals' },
+  animalFind: { emoji: '🐶', title: 'Tìm con vật', titleEn: 'Find the Animal', skill: 'Con vật', skillEn: 'Animals' },
+  animalSound: { emoji: '🔊', title: 'Con nào kêu thế nhỉ?', titleEn: 'Who Says That?', skill: 'Âm thanh', skillEn: 'Animal Sounds' },
   learnVi: { emoji: '🇻🇳', title: '29 Chữ cái Tiếng Việt', titleEn: '29 Vietnamese Letters', skill: 'Tiếng Việt', skillEn: 'Vietnamese' },
   findVi: { emoji: '🔎', title: 'Tìm chữ Ă, Â, Đ, Ê...', titleEn: 'Find Vietnamese Letters', skill: 'Tiếng Việt', skillEn: 'Vietnamese' },
   ghepVan: { emoji: '🧩', title: 'Tập ghép vần & Đánh vần', titleEn: 'Vietnamese Syllables', skill: 'Tiền tiểu học', skillEn: 'Phonics' },

@@ -173,6 +173,24 @@ export const STICKERS = [
     check: (p) => (p.streakDays || 1) >= 3
   },
   {
+    id: 'animal_friend',
+    emoji: '🐾',
+    en: 'Animal Friend',
+    vi: 'Bạn nhỏ của thú cưng',
+    rule: 'Chơi Làm quen hoặc Tìm con vật (1–2 tuổi)',
+    ruleEn: 'Meet or Find Animals (Ages 1–2)',
+    check: (p) => Boolean(p.gameStats?.animalExplore?.plays || p.gameStats?.animalFind?.plays)
+  },
+  {
+    id: 'animal_ear',
+    emoji: '🦁',
+    en: 'Sound Detective',
+    vi: 'Tai thính nghe tiếng kêu',
+    rule: 'Hoàn thành Con nào kêu thế nhỉ?',
+    ruleEn: 'Finish Who Says That?',
+    check: (p) => Boolean(p.gameStats?.animalSound?.plays)
+  },
+  {
     id: 'vi_abc',
     emoji: '🪷',
     en: 'Lotus Learner',

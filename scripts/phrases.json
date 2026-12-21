@@ -1,6 +1,366 @@
 [
   {
     "lang": "vi",
+    "text": "Con chó... Gâu gâu gâu!",
+    "key": "vi|con chó... gâu gâu gâu"
+  },
+  {
+    "lang": "vi",
+    "text": "Con chó đâu nhỉ?... Gâu gâu!",
+    "key": "vi|con chó đâu nhỉ?... gâu gâu"
+  },
+  {
+    "lang": "vi",
+    "text": "Gâu gâu gâu!... Con nào kêu gâu gâu nhỉ?",
+    "key": "vi|gâu gâu gâu!... con nào kêu gâu gâu nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Dog... Woof woof!",
+    "key": "en|dog... woof woof"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the dog?... Woof woof!",
+    "key": "en|where is the dog?... woof woof"
+  },
+  {
+    "lang": "en",
+    "text": "Woof woof!... Who says woof woof?",
+    "key": "en|woof woof!... who says woof woof?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con mèo... Meo meo!",
+    "key": "vi|con mèo... meo meo"
+  },
+  {
+    "lang": "vi",
+    "text": "Con mèo đâu nhỉ?... Meo meo!",
+    "key": "vi|con mèo đâu nhỉ?... meo meo"
+  },
+  {
+    "lang": "vi",
+    "text": "Meo meo!... Con nào kêu meo meo nhỉ?",
+    "key": "vi|meo meo!... con nào kêu meo meo nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Cat... Meow meow!",
+    "key": "en|cat... meow meow"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the cat?... Meow meow!",
+    "key": "en|where is the cat?... meow meow"
+  },
+  {
+    "lang": "en",
+    "text": "Meow meow!... Who says meow?",
+    "key": "en|meow meow!... who says meow?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con vịt... Cạp cạp cạp!",
+    "key": "vi|con vịt... cạp cạp cạp"
+  },
+  {
+    "lang": "vi",
+    "text": "Con vịt đâu nhỉ?... Cạp cạp!",
+    "key": "vi|con vịt đâu nhỉ?... cạp cạp"
+  },
+  {
+    "lang": "vi",
+    "text": "Cạp cạp cạp!... Con nào kêu cạp cạp nhỉ?",
+    "key": "vi|cạp cạp cạp!... con nào kêu cạp cạp nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Duck... Quack quack!",
+    "key": "en|duck... quack quack"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the duck?... Quack quack!",
+    "key": "en|where is the duck?... quack quack"
+  },
+  {
+    "lang": "en",
+    "text": "Quack quack!... Who says quack quack?",
+    "key": "en|quack quack!... who says quack quack?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con gà... Ò ó o!",
+    "key": "vi|con gà... ò ó o"
+  },
+  {
+    "lang": "vi",
+    "text": "Con gà đâu nhỉ?... Ò ó o!",
+    "key": "vi|con gà đâu nhỉ?... ò ó o"
+  },
+  {
+    "lang": "vi",
+    "text": "Ò ó o!... Con nào gáy ò ó o nhỉ?",
+    "key": "vi|ò ó o!... con nào gáy ò ó o nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Chicken... Cluck cluck!",
+    "key": "en|chicken... cluck cluck"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the chicken?... Cluck cluck!",
+    "key": "en|where is the chicken?... cluck cluck"
+  },
+  {
+    "lang": "en",
+    "text": "Cluck cluck!... Who says cluck cluck?",
+    "key": "en|cluck cluck!... who says cluck cluck?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con bò... Ùm bò!",
+    "key": "vi|con bò... ùm bò"
+  },
+  {
+    "lang": "vi",
+    "text": "Con bò đâu nhỉ?... Ùm bò!",
+    "key": "vi|con bò đâu nhỉ?... ùm bò"
+  },
+  {
+    "lang": "vi",
+    "text": "Ùm bò!... Con nào kêu ùm bò nhỉ?",
+    "key": "vi|ùm bò!... con nào kêu ùm bò nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Cow... Moo moo!",
+    "key": "en|cow... moo moo"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the cow?... Moo moo!",
+    "key": "en|where is the cow?... moo moo"
+  },
+  {
+    "lang": "en",
+    "text": "Moo moo!... Who says moo moo?",
+    "key": "en|moo moo!... who says moo moo?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con heo... Ụt ịt ụt ịt!",
+    "key": "vi|con heo... ụt ịt ụt ịt"
+  },
+  {
+    "lang": "vi",
+    "text": "Con heo đâu nhỉ?... Ụt ịt!",
+    "key": "vi|con heo đâu nhỉ?... ụt ịt"
+  },
+  {
+    "lang": "vi",
+    "text": "Ụt ịt ụt ịt!... Con nào kêu ụt ịt nhỉ?",
+    "key": "vi|ụt ịt ụt ịt!... con nào kêu ụt ịt nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Pig... Oink oink!",
+    "key": "en|pig... oink oink"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the pig?... Oink oink!",
+    "key": "en|where is the pig?... oink oink"
+  },
+  {
+    "lang": "en",
+    "text": "Oink oink!... Who says oink oink?",
+    "key": "en|oink oink!... who says oink oink?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con ếch... Ộp ộp!",
+    "key": "vi|con ếch... ộp ộp"
+  },
+  {
+    "lang": "vi",
+    "text": "Con ếch đâu nhỉ?... Ộp ộp!",
+    "key": "vi|con ếch đâu nhỉ?... ộp ộp"
+  },
+  {
+    "lang": "vi",
+    "text": "Ộp ộp!... Con nào kêu ộp ộp nhỉ?",
+    "key": "vi|ộp ộp!... con nào kêu ộp ộp nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Frog... Ribbit ribbit!",
+    "key": "en|frog... ribbit ribbit"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the frog?... Ribbit ribbit!",
+    "key": "en|where is the frog?... ribbit ribbit"
+  },
+  {
+    "lang": "en",
+    "text": "Ribbit ribbit!... Who says ribbit?",
+    "key": "en|ribbit ribbit!... who says ribbit?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con cừu... Be be!",
+    "key": "vi|con cừu... be be"
+  },
+  {
+    "lang": "vi",
+    "text": "Con cừu đâu nhỉ?... Be be!",
+    "key": "vi|con cừu đâu nhỉ?... be be"
+  },
+  {
+    "lang": "vi",
+    "text": "Be be!... Con nào kêu be be nhỉ?",
+    "key": "vi|be be!... con nào kêu be be nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Sheep... Baa baa!",
+    "key": "en|sheep... baa baa"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the sheep?... Baa baa!",
+    "key": "en|where is the sheep?... baa baa"
+  },
+  {
+    "lang": "en",
+    "text": "Baa baa!... Who says baa baa?",
+    "key": "en|baa baa!... who says baa baa?"
+  },
+  {
+    "lang": "vi",
+    "text": "Sư tử... Gầm gừ!",
+    "key": "vi|sư tử... gầm gừ"
+  },
+  {
+    "lang": "vi",
+    "text": "Sư tử đâu nhỉ?... Gầm gừ!",
+    "key": "vi|sư tử đâu nhỉ?... gầm gừ"
+  },
+  {
+    "lang": "vi",
+    "text": "Gầm gừ!... Con nào gầm to thế nhỉ?",
+    "key": "vi|gầm gừ!... con nào gầm to thế nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Lion... Roar!",
+    "key": "en|lion... roar"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the lion?... Roar!",
+    "key": "en|where is the lion?... roar"
+  },
+  {
+    "lang": "en",
+    "text": "Roar!... Who goes roar?",
+    "key": "en|roar!... who goes roar?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con voi... Voi có cái vòi dài!",
+    "key": "vi|con voi... voi có cái vòi dài"
+  },
+  {
+    "lang": "vi",
+    "text": "Con voi đâu nhỉ?",
+    "key": "vi|con voi đâu nhỉ?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con nào to lớn và có cái vòi dài nhỉ?",
+    "key": "vi|con nào to lớn và có cái vòi dài nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Elephant... Big long trunk!",
+    "key": "en|elephant... big long trunk"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the elephant?",
+    "key": "en|where is the elephant?"
+  },
+  {
+    "lang": "en",
+    "text": "Which animal has a big long trunk?",
+    "key": "en|which animal has a big long trunk?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con khỉ... Khẹc khẹc!",
+    "key": "vi|con khỉ... khẹc khẹc"
+  },
+  {
+    "lang": "vi",
+    "text": "Con khỉ đâu nhỉ?... Khẹc khẹc!",
+    "key": "vi|con khỉ đâu nhỉ?... khẹc khẹc"
+  },
+  {
+    "lang": "vi",
+    "text": "Khẹc khẹc!... Con nào thích ăn chuối nhỉ?",
+    "key": "vi|khẹc khẹc!... con nào thích ăn chuối nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Monkey... Ooh ooh aah!",
+    "key": "en|monkey... ooh ooh aah"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the monkey?... Ooh ooh aah!",
+    "key": "en|where is the monkey?... ooh ooh aah"
+  },
+  {
+    "lang": "en",
+    "text": "Ooh ooh aah!... Who loves bananas?",
+    "key": "en|ooh ooh aah!... who loves bananas?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con cá... Bơi lội dưới nước!",
+    "key": "vi|con cá... bơi lội dưới nước"
+  },
+  {
+    "lang": "vi",
+    "text": "Con cá đâu nhỉ?",
+    "key": "vi|con cá đâu nhỉ?"
+  },
+  {
+    "lang": "vi",
+    "text": "Con nào bơi lội dưới nước nhỉ?",
+    "key": "vi|con nào bơi lội dưới nước nhỉ?"
+  },
+  {
+    "lang": "en",
+    "text": "Fish... Blub blub!",
+    "key": "en|fish... blub blub"
+  },
+  {
+    "lang": "en",
+    "text": "Where is the fish?",
+    "key": "en|where is the fish?"
+  },
+  {
+    "lang": "en",
+    "text": "Blub blub!... Who swims in the water?",
+    "key": "en|blub blub!... who swims in the water?"
+  },
+  {
+    "lang": "vi",
     "text": "Chữ A... cái áo!",
     "key": "vi|chữ a... cái áo"
   },
