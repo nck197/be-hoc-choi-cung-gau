@@ -55,7 +55,7 @@ for (const x of VI_SYLLABLES) {
 // 3. 100% 14 bài luyện 6 thanh điệu Tiếng Việt
 for (const x of VI_TONES) {
   add('vi', `Từ nào viết đúng: ${x.full}?`);
-  add('vi', `${cap(x.full)}... ${x.toneName}!`);
+  add('vi', `${cap(x.full)}, ${x.toneName}.`);
 }
 
 // 4. 100% 26 chữ cái tiếng Anh (A-Z) + nghĩa tiếng Việt tương ứng

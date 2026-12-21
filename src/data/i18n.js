@@ -27,18 +27,18 @@ export function formatSay(en, vi) {
   return { primary: en || vi, secondary: vi && vi !== en ? vi : '' };
 }
 
-// Lọc danh sách câu đọc [text, langTag] theo chế độ ngôn ngữ
+// Lọc danh sách câu đọc [text, langTag] theo chế độ ngôn ngữ (luôn giữ nguyên tiếng kêu thật 'sfx')
 export function filterSpeech(pairs, { keepEnglishWord = false } = {}) {
   const mode = getLang();
   if (mode === 'both') return pairs;
   if (mode === 'en') {
-    const onlyEn = pairs.filter(([, l]) => l.startsWith('en'));
-    return onlyEn.length ? onlyEn : pairs;
+    const onlyEn = pairs.filter(([, l]) => l === 'sfx' || l.startsWith('en'));
+    return onlyEn.some(([, l]) => l.startsWith('en')) ? onlyEn : pairs;
   }
   // mode === 'vi'
   if (keepEnglishWord) return pairs;
-  const onlyVi = pairs.filter(([, l]) => l.startsWith('vi'));
-  return onlyVi.length ? onlyVi : pairs;
+  const onlyVi = pairs.filter(([, l]) => l === 'sfx' || l.startsWith('vi'));
+  return onlyVi.some(([, l]) => l.startsWith('vi')) ? onlyVi : pairs;
 }
 
 export const LANG_OPTIONS = [

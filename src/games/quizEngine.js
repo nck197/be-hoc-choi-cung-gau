@@ -183,7 +183,7 @@ export function runQuiz({
         [currentRound.vi, 'vi-VN']
       ];
     const promptSpeech = forceVietnamese
-      ? rawSpeech.filter(([, l]) => l.startsWith('vi'))
+      ? rawSpeech.filter(([, l]) => l === 'sfx' || l.startsWith('vi'))
       : filterSpeech(rawSpeech, { keepEnglishWord });
 
     viewEl.innerHTML = `
@@ -220,6 +220,15 @@ export function runQuiz({
       sfx('pop');
       speakSeq(promptSpeech);
     });
+
+    const replaySfxBtn = viewEl.querySelector('#replay-sfx');
+    if (replaySfxBtn) {
+      replaySfxBtn.addEventListener('click', () => {
+        if (busy) return;
+        hapticTap();
+        speakSeq(promptSpeech);
+      });
+    }
 
     const choicesEl = viewEl.querySelector('#choices');
     currentRound.opts.forEach((opt, i) => {
@@ -258,7 +267,7 @@ export function runQuiz({
       setSay(`${cheer[0]} ${currentRound.we}`, `${cheer[1]} ${currentRound.wv}`);
 
       const winSpeech = forceVietnamese
-        ? [[cheer[1], 'vi-VN'], ...currentRound.win.filter(([, l]) => l.startsWith('vi'))]
+        ? [[cheer[1], 'vi-VN'], ...currentRound.win.filter(([, l]) => l === 'sfx' || l.startsWith('vi'))]
         : filterSpeech(
             [
               [cheer[0], 'en-US'],

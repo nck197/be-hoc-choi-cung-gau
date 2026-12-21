@@ -991,9 +991,20 @@ button:focus-visible {
 }
 
 .sound-bubble {
-  font-size: clamp(28px, 7.5vw, 42px);
+  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 12px 24px;
+  background: var(--card);
+  box-shadow: 0 6px 0 var(--shadow);
+  font-size: clamp(19px, 5vw, 26px);
   font-weight: 800;
   color: var(--cloth);
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.sound-bubble:active {
+  transform: translateY(3px);
 }
 
 .shape-svg {

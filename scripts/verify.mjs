@@ -67,13 +67,19 @@ check(
 );
 check('Có đủ 24 Sticker duy nhất', STICKERS.length === 24 && new Set(STICKERS.map((s) => s.id)).size === 24);
 check(
-  'Có đủ 12 con vật cho bé 1–2 tuổi với đủ file MP3 tiếng kêu VI & EN',
+  'Có đủ 12 con vật cho bé 1–2 tuổi với đủ file MP3 tiếng kêu thật & giọng kể tự nhiên VI/EN',
   ANIMALS.length === 12 &&
-    ANIMALS.every(
-      (a) =>
+    ANIMALS.every((a) => {
+      const sfxFile = path.join(root, 'public', 'audio', `sfx_${a.id}.mp3`);
+      return (
+        fs.existsSync(sfxFile) &&
+        fs.statSync(sfxFile).size > 4000 &&
         Boolean(AUDIO_MANIFEST[`vi|${a.exploreVi.toLowerCase().replace(/[!.,]+$/g, '')}`]) &&
-        Boolean(AUDIO_MANIFEST[`en|${a.exploreEn.toLowerCase().replace(/[!.,]+$/g, '')}`])
-    )
+        Boolean(AUDIO_MANIFEST[`en|${a.exploreEn.toLowerCase().replace(/[!.,]+$/g, '')}`]) &&
+        Boolean(AUDIO_MANIFEST[`vi|${a.findVi.toLowerCase().replace(/[!.,]+$/g, '')}`]) &&
+        Boolean(AUDIO_MANIFEST[`vi|${a.whoVi.toLowerCase().replace(/[!.,]+$/g, '')}`])
+      );
+    })
 );
 check(
   'Có đủ 29 chữ cái Tiếng Việt (gồm 7 chữ đặc trưng Ă, Â, Đ, Ê, Ô, Ơ, Ư)',
@@ -83,8 +89,8 @@ check(
 check('Có 16 bài ghép vần & 14 bài luyện 6 thanh điệu Tiếng Việt', VI_SYLLABLES.length === 16 && VI_TONES.length === 14);
 const audioKeys = Object.keys(AUDIO_MANIFEST);
 check(
-  'Gói giọng đọc MP3 có >= 500 clip hợp lệ (> 1.2KB, không có file 0-byte)',
-  audioKeys.length >= 500 &&
+  'Gói giọng đọc MP3 có >= 480 clip hợp lệ (> 1.2KB, không có file 0-byte)',
+  audioKeys.length >= 480 &&
     audioKeys.every((k) => {
       const fp = path.join(root, 'public', AUDIO_MANIFEST[k].replace(/^\.\//, ''));
       return fs.existsSync(fp) && fs.statSync(fp).size > 1200;

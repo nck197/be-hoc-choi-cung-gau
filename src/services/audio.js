@@ -10,14 +10,30 @@ import { store } from './storage.js';
 
 const isNative = Capacitor.isNativePlatform();
 
-// Cấu hình tốc độ & khoảng nghỉ thực tế theo từng nhóm tuổi (giữ mp3Rate >= 0.90 vì file gốc đã thu chậm -14%..-16%, tránh hoàn toàn tiếng rè/vấp)
+// Cấu hình tốc độ & khoảng nghỉ theo từng nhóm tuổi
+// Giữ mp3Rate = 1.0 ở chế độ chuẩn để giọng thu sẵn tự nhiên, trong trẻo 100%, không bị méo do trình duyệt kéo giãn
 const AGE_SPEED_PROFILES = {
-  0: { mp3Rate: 0.90, ttsRate: 0.68, pauseMs: 520, nextDelayMs: 760, labelVi: 'Chậm êm dịu (1–2 tuổi)', labelEn: 'Gentle & slow (Ages 1–2)' },
-  1: { mp3Rate: 0.92, ttsRate: 0.72, pauseMs: 460, nextDelayMs: 620, labelVi: 'Chậm rõ (2–3 tuổi)', labelEn: 'Slow & clear (Ages 2–3)' },
-  2: { mp3Rate: 0.95, ttsRate: 0.78, pauseMs: 380, nextDelayMs: 500, labelVi: 'Vừa chậm (3–4 tuổi)', labelEn: 'Easy pace (Ages 3–4)' },
-  3: { mp3Rate: 0.97, ttsRate: 0.84, pauseMs: 320, nextDelayMs: 400, labelVi: 'Chậm vừa (5–6 tuổi)', labelEn: 'Balanced (Ages 5–6)' },
-  4: { mp3Rate: 1.00, ttsRate: 0.90, pauseMs: 240, nextDelayMs: 300, labelVi: 'Vừa phải (7–8 tuổi)', labelEn: 'Moderate (Ages 7–8)' },
-  5: { mp3Rate: 1.04, ttsRate: 0.96, pauseMs: 180, nextDelayMs: 220, labelVi: 'Tự nhiên (9–11 tuổi)', labelEn: 'Natural (Ages 9–11)' }
+  0: { mp3Rate: 1.00, ttsRate: 0.78, pauseMs: 420, nextDelayMs: 740, labelVi: 'Chậm êm dịu (1–2 tuổi)', labelEn: 'Gentle & slow (Ages 1–2)' },
+  1: { mp3Rate: 1.00, ttsRate: 0.80, pauseMs: 380, nextDelayMs: 600, labelVi: 'Chậm rõ (2–3 tuổi)', labelEn: 'Slow & clear (Ages 2–3)' },
+  2: { mp3Rate: 1.00, ttsRate: 0.84, pauseMs: 340, nextDelayMs: 480, labelVi: 'Vừa chậm (3–4 tuổi)', labelEn: 'Easy pace (Ages 3–4)' },
+  3: { mp3Rate: 1.00, ttsRate: 0.88, pauseMs: 280, nextDelayMs: 380, labelVi: 'Chậm vừa (5–6 tuổi)', labelEn: 'Balanced (Ages 5–6)' },
+  4: { mp3Rate: 1.00, ttsRate: 0.94, pauseMs: 220, nextDelayMs: 290, labelVi: 'Vừa phải (7–8 tuổi)', labelEn: 'Moderate (Ages 7–8)' },
+  5: { mp3Rate: 1.02, ttsRate: 0.98, pauseMs: 180, nextDelayMs: 220, labelVi: 'Tự nhiên (9–11 tuổi)', labelEn: 'Natural (Ages 9–11)' }
+};
+
+export const ANIMAL_SFX_URLS = {
+  dog: './audio/sfx_dog.mp3',
+  cat: './audio/sfx_cat.mp3',
+  duck: './audio/sfx_duck.mp3',
+  chicken: './audio/sfx_chicken.mp3',
+  cow: './audio/sfx_cow.mp3',
+  pig: './audio/sfx_pig.mp3',
+  frog: './audio/sfx_frog.mp3',
+  sheep: './audio/sfx_sheep.mp3',
+  lion: './audio/sfx_lion.mp3',
+  elephant: './audio/sfx_elephant.mp3',
+  monkey: './audio/sfx_monkey.mp3',
+  fish: './audio/sfx_fish.mp3'
 };
 
 let currentAgeId = null;
@@ -35,10 +51,10 @@ export function setActiveAge(ageId) {
 export function getSpeedProfile() {
   const mode = store.settings.speechSpeedMode || 'auto';
   if (mode === 'very_slow') {
-    return { mp3Rate: 0.86, ttsRate: 0.66, pauseMs: 540, nextDelayMs: 720, labelVi: 'Rất chậm', labelEn: 'Very slow' };
+    return { mp3Rate: 0.92, ttsRate: 0.72, pauseMs: 520, nextDelayMs: 720, labelVi: 'Rất chậm', labelEn: 'Very slow' };
   }
   if (mode === 'normal') {
-    return { mp3Rate: 0.98, ttsRate: 0.90, pauseMs: 220, nextDelayMs: 260, labelVi: 'Vừa', labelEn: 'Normal' };
+    return { mp3Rate: 1.02, ttsRate: 0.94, pauseMs: 210, nextDelayMs: 250, labelVi: 'Vừa', labelEn: 'Normal' };
   }
   const age = currentAgeId !== null ? currentAgeId : (store.activeProfile?.preferredAge ?? 0);
   return AGE_SPEED_PROFILES[age] || AGE_SPEED_PROFILES[0];
@@ -122,86 +138,17 @@ export function sfx(kind) {
   }
 }
 
-// Hiệu ứng âm thanh mô phỏng vui nhộn riêng cho từng con vật (1–2 tuổi)
-function glide(f1, f2, delay, dur, type = 'sine', vol = 0.13) {
+export function animalSfx(animalId) {
+  // Tiếng kêu thật đã được đưa trực tiếp vào chuỗi speakSeq(['__sfx:id', 'sfx']) để không bao giờ nói đè lên nhau
   if (!store.settings.sfx) return;
-  const ctx = ensureAudioCtx();
-  if (!ctx) return;
-  try {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const s = ctx.currentTime + delay;
-    osc.type = type;
-    osc.frequency.setValueAtTime(f1, s);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), s + dur);
-    gain.gain.setValueAtTime(0.0001, s);
-    gain.gain.linearRampToValueAtTime(vol, s + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, s + dur);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(s);
-    osc.stop(s + dur + 0.03);
-  } catch {
-    // Bỏ qua
+  if (animalId && ANIMAL_SFX_URLS[animalId]) {
+    const a = new Audio(ANIMAL_SFX_URLS[animalId]);
+    a.volume = 0.95;
+    a.play().catch(() => {});
+    return;
   }
-}
-
-export function animalSfx(id) {
-  if (!store.settings.sfx) return;
-  switch (id) {
-    case 'dog':
-      glide(360, 220, 0, 0.11, 'triangle', 0.14);
-      glide(400, 240, 0.15, 0.12, 'triangle', 0.14);
-      break;
-    case 'cat':
-      glide(580, 860, 0, 0.16, 'sine', 0.13);
-      glide(860, 520, 0.16, 0.22, 'sine', 0.12);
-      break;
-    case 'duck':
-      glide(520, 390, 0, 0.09, 'sawtooth', 0.07);
-      glide(540, 380, 0.13, 0.09, 'sawtooth', 0.07);
-      break;
-    case 'chicken':
-      tone(587, 0, 0.09, 'triangle', 0.12);
-      tone(784, 0.1, 0.09, 'triangle', 0.12);
-      glide(988, 740, 0.2, 0.22, 'triangle', 0.13);
-      break;
-    case 'cow':
-      glide(175, 225, 0, 0.18, 'sawtooth', 0.07);
-      glide(225, 145, 0.18, 0.28, 'sawtooth', 0.06);
-      break;
-    case 'pig':
-      glide(240, 340, 0, 0.09, 'triangle', 0.14);
-      glide(250, 360, 0.13, 0.09, 'triangle', 0.14);
-      break;
-    case 'frog':
-      glide(220, 520, 0, 0.12, 'triangle', 0.13);
-      glide(240, 560, 0.16, 0.13, 'triangle', 0.13);
-      break;
-    case 'sheep':
-      glide(390, 440, 0, 0.1, 'triangle', 0.12);
-      glide(440, 370, 0.11, 0.1, 'triangle', 0.12);
-      glide(420, 350, 0.22, 0.12, 'triangle', 0.11);
-      break;
-    case 'lion':
-      glide(210, 110, 0, 0.34, 'sawtooth', 0.08);
-      break;
-    case 'elephant':
-      glide(320, 680, 0, 0.24, 'triangle', 0.14);
-      glide(680, 520, 0.24, 0.16, 'triangle', 0.11);
-      break;
-    case 'monkey':
-      glide(520, 880, 0, 0.1, 'sine', 0.13);
-      glide(560, 960, 0.13, 0.11, 'sine', 0.13);
-      break;
-    case 'fish':
-      glide(340, 760, 0, 0.08, 'sine', 0.12);
-      glide(420, 880, 0.1, 0.08, 'sine', 0.12);
-      glide(500, 1020, 0.2, 0.09, 'sine', 0.12);
-      break;
-    default:
-      sfx('pop');
-  }
+  tone(659, 0, 0.08, 'sine', 0.09);
+  tone(880, 0.06, 0.09, 'sine', 0.09);
 }
 
 export function lookupAudioUrl(text, lang) {
@@ -240,7 +187,7 @@ function waitMs(ms, myToken) {
   });
 }
 
-function playRecordedClip(url, myToken) {
+function playRecordedClip(url, myToken, forceNormalRate = false) {
   return new Promise((resolve) => {
     if (myToken !== speechToken) {
       resolve('aborted');
@@ -252,7 +199,7 @@ function playRecordedClip(url, myToken) {
       return;
     }
 
-    const { mp3Rate } = getSpeedProfile();
+    const mp3Rate = forceNormalRate ? 1.0 : getSpeedProfile().mp3Rate;
     let settled = false;
 
     const cleanup = () => {
@@ -467,7 +414,23 @@ function speakViaTTS(text, lang, myToken) {
 
 async function speakOnce(text, lang, myToken) {
   if (myToken !== speechToken) return;
-  if (!store.settings.tts || !text) {
+  if (!text) {
+    await waitMs(200, myToken);
+    return;
+  }
+
+  // 0. Phát tiếng kêu thật của con vật (tôn trọng cài đặt hiệu ứng âm thanh, luôn phát đúng tốc độ gốc 1.0x)
+  if (lang === 'sfx' && String(text).startsWith('__sfx:')) {
+    if (!store.settings.sfx) return;
+    const animalId = String(text).slice(6);
+    const sfxUrl = ANIMAL_SFX_URLS[animalId];
+    if (sfxUrl) {
+      await playRecordedClip(sfxUrl, myToken, true);
+    }
+    return;
+  }
+
+  if (!store.settings.tts) {
     await waitMs(280, myToken);
     return;
   }
@@ -475,7 +438,7 @@ async function speakOnce(text, lang, myToken) {
   // 1. Ưu tiên phát file MP3 giọng đọc tự nhiên thu sẵn
   const clipUrl = lookupAudioUrl(text, lang);
   if (clipUrl) {
-    const status = await playRecordedClip(clipUrl, myToken);
+    const status = await playRecordedClip(clipUrl, myToken, false);
     if (status === 'ok' || status === 'aborted' || myToken !== speechToken) return;
   }
 
@@ -523,7 +486,7 @@ export function speakSeq(items, onComplete) {
       await speakOnce(text, lang, my);
       if (my !== speechToken) return;
       if (i < items.length - 1) {
-        await waitMs(pauseMs, my);
+        await waitMs(lang === 'sfx' ? 220 : pauseMs, my);
       }
     }
     if (my === speechToken && typeof onComplete === 'function') {

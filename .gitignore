@@ -10,3 +10,5 @@ ios/DerivedData/
 *.ipa
 *.p12
 *.mobileprovision
+scripts/.gemini_done.json
+scripts/preview_gemini_*.mp3
