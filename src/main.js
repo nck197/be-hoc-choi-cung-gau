@@ -11,7 +11,7 @@ import { AGE_TOPICS } from './data/topics.js';
 import { TOPIC_ICON_SVGS } from './components/topicArt.js';
 import { getLang, t, formatSay, filterSpeech, LANG_OPTIONS } from './data/i18n.js';
 import { store } from './services/storage.js';
-import { sfx, speakSeq, stopSpeech, unlockAudioOnGesture, setActiveAge } from './services/audio.js';
+import { sfx, speakSeq, stopSpeech, muteActivePlayback, unlockAudioOnGesture, setActiveAge } from './services/audio.js';
 import { hapticTap } from './services/haptics.js';
 import { renderBear, animateBear } from './components/bear.js';
 import { setWorldByAge } from './components/worldScene.js';
@@ -127,6 +127,7 @@ function syncTopBar() {
 
   const isMuted = !store.settings.tts && !store.settings.sfx;
   $('mute-btn').textContent = isMuted ? '🔇' : '🔊';
+  $('mute-btn').setAttribute('aria-label', ui.muteAria);
 }
 
 function escapeHtml(s) {
@@ -253,7 +254,11 @@ function showGameMenu(ageId) {
   const stats = store.activeProfile.gameStats || {};
   const lang = getLang();
   const ui = t();
-  const bannerLabel = lang === 'en' ? `TOPICS · ${age.titleEn.toUpperCase()}` : `CHỦ ĐỀ · ${age.title.toUpperCase()}`;
+  const ageTitleUp = (lang === 'en' ? age.titleEn : age.title).toUpperCase();
+  const bannerHtml =
+    lang === 'en'
+      ? `TOPICS · <span class="nowrap">${ageTitleUp}</span>`
+      : `CHỦ ĐỀ · <span class="nowrap">${ageTitleUp}</span>`;
 
   viewEl.innerHTML = `
     <section class="menu-screen topic-hub-screen">
@@ -261,7 +266,7 @@ function showGameMenu(ageId) {
         <button type="button" class="topic-circle-back" id="hub-back-age" aria-label="${ui.changeAge}">⬅</button>
         <div class="topic-banner-pill" id="bear-encourage" role="button" tabindex="0">
           <span class="banner-star">★</span>
-          <span>${bannerLabel}</span>
+          <span class="banner-text">${bannerHtml}</span>
           <span class="banner-star">★</span>
         </div>
         <button type="button" class="bear-tap topic-mini-bear" id="bear-hub-tap" aria-label="Bear">
@@ -367,7 +372,7 @@ function openTopicActivity(topic, actKey) {
   bar.className = 'topic-bar';
   bar.style.setProperty('--t-pill', topic.pill);
   bar.innerHTML = `
-    <button type="button" class="topic-circle-back sm" id="topic-back-btn" aria-label="Quay lại chủ đề">⬅</button>
+    <button type="button" class="topic-circle-back sm" id="topic-back-btn" aria-label="${t().backTopicsAria}">⬅</button>
     <div class="topic-bar-title">${lang === 'en' ? topic.titleEn : topic.titleVi}</div>
     ${
       topic.activities.length > 1
@@ -485,11 +490,12 @@ $('mute-btn').addEventListener('click', () => {
   const currentlyMuted = !store.settings.tts && !store.settings.sfx;
   if (currentlyMuted) {
     store.updateSettings({ tts: true, sfx: true });
+    muteActivePlayback(false);
     sfx('pop');
     showToast(ui.muteOn);
   } else {
-    stopSpeech();
     store.updateSettings({ tts: false, sfx: false });
+    muteActivePlayback(true);
     showToast(ui.muteOff);
   }
 });

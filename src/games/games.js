@@ -31,15 +31,6 @@ import {
   runQuiz
 } from './quizEngine.js';
 
-function askPrompt(thing) {
-  return pk([
-    `Where is ${thing}?`,
-    `Can you find ${thing}?`,
-    `Touch ${thing}!`,
-    `Show me ${thing}!`
-  ]);
-}
-
 function mapOf(arr, keyFn, valFn) {
   const m = {};
   arr.forEach((x) => {
@@ -574,18 +565,19 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     });
   }
 
-  // 5. Màu sắc
+  // 5. Màu sắc (tự động hiển thị 2 thẻ khổng lồ cho bé 1–2 tuổi, 3 thẻ cho bé lớn hơn)
   function color() {
-    const sample = shuffle(COLORS).slice(0, 6);
+    const isToddler = typeof getAgeId === 'function' && getAgeId() === 0;
+    const sample = shuffle(COLORS).slice(0, isToddler ? 5 : 6);
     runQuiz({
       ...common,
       gameKey: 'color',
-      rounds: 6,
+      rounds: sample.length,
       hintOnMiss: true,
       onAgain: color,
       buildRound: (r) => {
         const tItem = sample[r];
-        const m = makeChoicesFromPool(tItem, COLORS, (x) => colorSvg(x));
+        const m = makeChoicesFromPool(tItem, COLORS, (x) => colorSvg(x), isToddler ? 1 : 2);
         return {
           en: `Where is the ${tItem.en} one?`,
           vi: `Màu ${tItem.vi} đâu nhỉ?`,
@@ -595,7 +587,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           ],
           opts: m.opts,
           answerIndex: m.answerIndex,
-          svgOpt: true,
+          giant: isToddler,
+          svgOpt: !isToddler,
           nm: mapOf(COLORS, (x) => colorSvg(x), (x) => x.en),
           nmVi: mapOf(COLORS, (x) => colorSvg(x), (x) => `Màu ${x.vi}`),
           win: [

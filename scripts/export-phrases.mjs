@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { LETTERS, PICNIC_ITEMS, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
+import { LETTERS, PICNIC_ITEMS, VOCAB_BASIC, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
 import { ANIMALS } from '../src/data/animals.js';
 import { TOPIC_DECKS } from '../src/data/topics.js';
@@ -117,6 +117,12 @@ for (let n = 1; n <= 10; n++) {
 for (const m of MEMORY_POOL) {
   add('en', `${m.en}!`);
   add('vi', m.vi);
+}
+
+// 9b. 100% Từ vựng cơ bản (dùng cho Ghép chữ, Đây là gì?, Nghĩa của từ)
+for (const w of VOCAB_BASIC) {
+  add('en', `${w.en}!`);
+  add('vi', w.vi);
 }
 
 // 10. Toàn bộ lời khen & lời hướng dẫn cốt lõi

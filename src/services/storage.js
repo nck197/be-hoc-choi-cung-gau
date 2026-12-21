@@ -74,6 +74,7 @@ class Store {
   constructor() {
     this.state = this.load();
     this.listeners = new Set();
+    this._playTicks = 0;
     this.touchStreak();
   }
 
@@ -275,7 +276,16 @@ class Store {
         return true; // vừa hết giờ
       }
     }
-    this.save();
+    // Ghi localStorage định kỳ mỗi 10 giây (tiết kiệm pin & tránh ghi thừa mỗi giây)
+    this._playTicks = (this._playTicks || 0) + 1;
+    if (this._playTicks >= 10) {
+      this._playTicks = 0;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+      } catch {
+        // Bỏ qua
+      }
+    }
     return false;
   }
 

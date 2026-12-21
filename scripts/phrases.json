@@ -3432,6 +3432,48 @@
     "expressive": false
   },
   {
+    "lang": "vi",
+    "text": "sữa",
+    "key": "vi|sữa",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "bird!",
+    "key": "en|bird",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "con chim",
+    "key": "vi|con chim",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "house!",
+    "key": "en|house",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "ngôi nhà",
+    "key": "vi|ngôi nhà",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "bear!",
+    "key": "en|bear",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "con gấu",
+    "key": "vi|con gấu",
+    "expressive": false
+  },
+  {
     "lang": "en",
     "text": "Hooray!",
     "key": "en|hooray",

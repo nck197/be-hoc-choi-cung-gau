@@ -40,6 +40,7 @@ let currentAgeId = null;
 let audioCtx = null;
 let voicePlayer = null;
 let activeClipStop = null;
+let activeClipMuteFinish = null;
 let speechToken = 0;
 let webVoiceCache = {};
 let nativeVoiceIndexCache = null;
@@ -151,11 +152,48 @@ export function animalSfx(animalId) {
   tone(880, 0.06, 0.09, 'sine', 0.09);
 }
 
+const VI_DIGIT_ALIASES = ['số không', 'số một', 'số hai', 'số ba', 'số bốn', 'số năm', 'số sáu', 'số bảy', 'số tám', 'số chín', 'số mười'];
+
 export function lookupAudioUrl(text, lang) {
   if (!text || !lang) return null;
   const lang2 = lang.slice(0, 2).toLowerCase();
   const clean = String(text).trim().toLowerCase().replace(/[!.,]+$/g, '');
-  return AUDIO_MANIFEST[`${lang2}|${clean}`] || null;
+  if (AUDIO_MANIFEST[`${lang2}|${clean}`]) return AUDIO_MANIFEST[`${lang2}|${clean}`];
+  if (lang2 === 'vi' && /^\d+$/.test(clean)) {
+    const n = parseInt(clean, 10);
+    if (n >= 0 && n <= 10) return AUDIO_MANIFEST[`vi|${VI_DIGIT_ALIASES[n]}`] || null;
+  }
+  if (lang2 === 'en' && clean === '0') {
+    return AUDIO_MANIFEST['en|zero'] || null;
+  }
+  return null;
+}
+
+export function muteActivePlayback(muted) {
+  if (voicePlayer) {
+    try {
+      voicePlayer.muted = Boolean(muted);
+    } catch {
+      // Bỏ qua
+    }
+  }
+  if (muted) {
+    // Dừng phát tiếng ngay lập tức NHƯNG vẫn cho hoàn tất tiến trình để quiz/memory/spell không bao giờ bị treo
+    if (activeClipMuteFinish) {
+      const fn = activeClipMuteFinish;
+      activeClipMuteFinish = null;
+      fn();
+    }
+    if (isNative) {
+      TextToSpeech.stop().catch(() => {});
+    } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Bỏ qua
+      }
+    }
+  }
 }
 
 function stopVoicePlayer() {
@@ -209,6 +247,7 @@ function playRecordedClip(url, myToken, forceNormalRate = false) {
       player.onloadedmetadata = null;
       player.onplay = null;
       if (activeClipStop === cancel) activeClipStop = null;
+      if (activeClipMuteFinish === muteFinish) activeClipMuteFinish = null;
     };
 
     const finish = (status) => {
@@ -228,7 +267,17 @@ function playRecordedClip(url, myToken, forceNormalRate = false) {
       finish('aborted');
     };
 
+    const muteFinish = () => {
+      try {
+        player.pause();
+      } catch {
+        // Bỏ qua
+      }
+      finish('ok');
+    };
+
     activeClipStop = cancel;
+    activeClipMuteFinish = muteFinish;
     const guard = setTimeout(() => finish('ok'), 12000);
 
     const applyRate = () => {

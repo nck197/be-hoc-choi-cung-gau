@@ -9,6 +9,26 @@ import { sfx, stopSpeech } from '../services/audio.js';
 import { hapticTap, hapticError, hapticSuccess } from '../services/haptics.js';
 import { renderBear } from './bear.js';
 
+const DECK_SKILL_LABELS = {
+  fruits: { vi: 'Hoa quả', en: 'Fruits' },
+  vehicles: { vi: 'Phương tiện', en: 'Vehicles' },
+  flowers: { vi: 'Loài hoa', en: 'Flowers' },
+  items: { vi: 'Đồ dùng', en: 'Everyday Items' },
+  numbers: { vi: 'Số học', en: 'Numbers' },
+  colors: { vi: 'Màu sắc', en: 'Colors' },
+  shapes: { vi: 'Hình học', en: 'Shapes' }
+};
+
+function getSkillLabel(gameKey, lang) {
+  const meta = GAME_META[gameKey];
+  if (meta) return lang === 'en' ? meta.skillEn : meta.skill;
+  const m = /^deck_([a-z]+)_/.exec(gameKey);
+  if (m && DECK_SKILL_LABELS[m[1]]) {
+    return lang === 'en' ? DECK_SKILL_LABELS[m[1]].en : DECK_SKILL_LABELS[m[1]].vi;
+  }
+  return lang === 'en' ? 'Topics' : 'Chủ đề';
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
@@ -78,7 +98,7 @@ export function createParentController({
       <div class="modal-box gate-box">
         <div class="modal-head">
           <h2>${ui.gateTitle}</h2>
-          ${store.settings.timerLocked ? '' : '<button class="close-x" id="gate-close" aria-label="Đóng">✕</button>'}
+          ${store.settings.timerLocked ? '' : `<button class="close-x" id="gate-close" aria-label="${ui.closeAria}">✕</button>`}
         </div>
         <p class="muted">${ui.gateDesc}</p>
         <div class="gate-question">${q.text}</div>
@@ -145,16 +165,20 @@ export function createParentController({
       <div class="modal-box">
         <div class="modal-head">
           <h2>🌐 ${ui.chooseLang}</h2>
-          <button class="close-x" id="lang-close" aria-label="Đóng">✕</button>
+          <button class="close-x" id="lang-close" aria-label="${ui.closeAria}">✕</button>
         </div>
         <div class="lang-modal-list">
           ${LANG_OPTIONS.map((opt) => {
             const desc =
               opt.id === 'vi'
-                ? 'Giao diện & giọng đọc Tiếng Việt'
+                ? curLang === 'en'
+                  ? 'Vietnamese UI & voice'
+                  : 'Giao diện & giọng đọc Tiếng Việt'
                 : opt.id === 'en'
                   ? 'Full English UI & voice'
-                  : 'Hiển thị & đọc cả Tiếng Anh + Tiếng Việt';
+                  : curLang === 'en'
+                    ? 'Bilingual English + Vietnamese'
+                    : 'Hiển thị & đọc cả Tiếng Anh + Tiếng Việt';
             return `
               <button class="lang-modal-opt ${curLang === opt.id ? 'active' : ''}" data-pick-lang="${opt.id}">
                 <span>${opt.flag} ${opt.label}<small style="display:block;font-size:12.5px;font-weight:600;opacity:.75">${desc}</small></span>
@@ -203,8 +227,7 @@ export function createParentController({
 
     const skillMap = {};
     Object.entries(profile.gameStats || {}).forEach(([k, stat]) => {
-      const meta = GAME_META[k];
-      const skill = meta ? (lang === 'en' ? meta.skillEn : meta.skill) : 'General';
+      const skill = getSkillLabel(k, lang);
       if (!skillMap[skill]) skillMap[skill] = { c: 0, t: 0, plays: 0 };
       skillMap[skill].c += stat.totalCorrect || 0;
       skillMap[skill].t += stat.totalQuestions || 0;
@@ -369,7 +392,7 @@ export function createParentController({
       <div class="modal-box dash-box">
         <div class="modal-head">
           <h2>${ui.dashTitle}</h2>
-          <button class="close-x" id="dash-close" aria-label="Đóng">✕</button>
+          <button class="close-x" id="dash-close" aria-label="${ui.closeAria}">✕</button>
         </div>
         <div class="dash-tabs" role="tablist">
           <button class="tab-btn ${activeTab === 'profiles' ? 'active' : ''}" data-tab="profiles">${ui.tabProfiles}</button>
@@ -530,7 +553,7 @@ export function createParentController({
             navigator
               .share({
                 title: 'Bé học chơi cùng Gấu',
-                text: '18 trò chơi học chữ cái, số, toán & tiếng Anh song ngữ miễn phí cho bé 2–11 tuổi!',
+                text: 'Ứng dụng học theo chủ đề song ngữ miễn phí cho bé 1–11 tuổi: Động vật tiếng kêu thật, Hoa quả, Phương tiện, 29 chữ cái Việt, Ghép vần, Toán & Tiếng Anh — không quảng cáo!',
                 url
               })
               .catch(() => {});
