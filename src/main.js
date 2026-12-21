@@ -12,6 +12,7 @@ import { store } from './services/storage.js';
 import { sfx, speakSeq, stopSpeech, unlockAudioOnGesture, setActiveAge } from './services/audio.js';
 import { hapticTap } from './services/haptics.js';
 import { renderBear, animateBear } from './components/bear.js';
+import { setWorldByAge } from './components/worldScene.js';
 import { renderStickerBook } from './components/stickerBook.js';
 import { createParentController } from './components/parentGate.js';
 import { createGames } from './games/games.js';
@@ -151,6 +152,7 @@ function setLanguage(nextLang) {
 function showAgeMenu() {
   stopSpeech();
   setActiveAge(null);
+  setWorldByAge(null);
   currentScreen = 'ages';
   currentAge = null;
   currentGameKey = null;
@@ -234,6 +236,7 @@ function showAgeMenu() {
 function showGameMenu(ageId) {
   stopSpeech();
   setActiveAge(ageId);
+  setWorldByAge(ageId);
   currentScreen = 'games';
   currentAge = ageId;
   currentGameKey = null;
