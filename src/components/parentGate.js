@@ -14,6 +14,8 @@ const DECK_SKILL_LABELS = {
   vehicles: { vi: 'Phương tiện', en: 'Vehicles' },
   flowers: { vi: 'Loài hoa', en: 'Flowers' },
   items: { vi: 'Đồ dùng', en: 'Everyday Items' },
+  body: { vi: 'Cơ thể bé', en: 'Body Parts' },
+  family: { vi: 'Gia đình', en: 'Family' },
   numbers: { vi: 'Số học', en: 'Numbers' },
   colors: { vi: 'Màu sắc', en: 'Colors' },
   shapes: { vi: 'Hình học', en: 'Shapes' }
@@ -22,6 +24,7 @@ const DECK_SKILL_LABELS = {
 function getSkillLabel(gameKey, lang) {
   const meta = GAME_META[gameKey];
   if (meta) return lang === 'en' ? meta.skillEn : meta.skill;
+  if (gameKey.startsWith('trace')) return lang === 'en' ? 'Tracing' : 'Tập tô nét';
   const m = /^deck_([a-z]+)_/.exec(gameKey);
   if (m && DECK_SKILL_LABELS[m[1]]) {
     return lang === 'en' ? DECK_SKILL_LABELS[m[1]].en : DECK_SKILL_LABELS[m[1]].vi;
@@ -306,6 +309,21 @@ export function createParentController({
                   </div>`
                 : `<p class="muted small">${ui.noStatsYet}</p>`
             }
+            ${(() => {
+              const weak = store.getWeakSummary(6);
+              const heading = lang === 'en' ? '📌 Recommended review (auto-repeated in games)' : '📌 Bé cần ôn thêm (app tự lặp lại nhẹ nhàng)';
+              if (!weak.length) {
+                return `<p class="muted small" style="margin-top:8px">${lang === 'en' ? '🌟 Great job! No tricky items right now.' : '🌟 Bé đang nắm rất chắc, chưa có mục nào hay nhầm!'}</p>`;
+              }
+              return `
+                <div class="weak-box">
+                  <div class="weak-title">${heading}</div>
+                  <div class="weak-chips">
+                    ${weak.map((w) => `<span class="weak-chip">${escapeHtml(lang === 'en' ? w.labelEn || w.labelVi : w.labelVi || w.labelEn)}</span>`).join('')}
+                  </div>
+                </div>
+              `;
+            })()}
             <button class="btn-sm danger-outline" id="reset-progress-btn">${ui.resetBtn}</button>
           </div>
         </div>

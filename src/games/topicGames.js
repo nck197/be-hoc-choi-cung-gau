@@ -1,11 +1,11 @@
-// Bộ trò chơi "Đọc theo" (Flashcard) & "Tìm hình" dùng chung cho các Chủ đề mới (Hoa quả, Phương tiện, Loài hoa, Đồ dùng, Chữ số, Màu sắc, Hình học)
+// Bộ trò chơi "Đọc theo" (Flashcard + Tự chạy) & "Tìm hình" (Lặp lại thông minh) cho các Chủ đề
 
 import { TOPIC_DECKS } from '../data/topics.js';
 import { getLang, t, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
 import { sfx, speakSeq, stopSpeech } from '../services/audio.js';
 import { hapticTap } from '../services/haptics.js';
-import { shuffle, makeChoicesFromPool, runQuiz } from './quizEngine.js';
+import { prioritizeWeak, makeChoicesFromPool, runQuiz } from './quizEngine.js';
 
 function mapOf(arr, keyFn, valFn) {
   const m = {};
@@ -24,6 +24,12 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
       const deck = TOPIC_DECKS[deckKey] || [];
       const visited = new Set();
       let cur = 0;
+      let autoPlaying = false;
+      let autoTimer = null;
+
+      const lang0 = getLang();
+      const autoOnTxt = lang0 === 'en' ? '⏸️ Pause' : '⏸️ Dừng';
+      const autoOffTxt = lang0 === 'en' ? '▶️ Auto' : '▶️ Tự chạy';
 
       viewEl.innerHTML = `
         <section class="animal-explore">
@@ -32,6 +38,7 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
             <button class="big" id="dk-pv" aria-label="Thẻ trước">◀</button>
             <button class="big" id="dk-sp" aria-label="Đọc lại">🔊</button>
             <button class="big" id="dk-nx" aria-label="Thẻ sau">▶</button>
+            <button class="big alt auto-btn" id="dk-auto" aria-label="Tự động đọc">${autoOffTxt}</button>
           </div>
           <div class="animal-grid" id="dk-grid">
             ${deck
@@ -50,8 +57,25 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
 
       const grid = viewEl.querySelector('#dk-grid');
       const stage = viewEl.querySelector('#dk-stage');
+      const autoBtn = viewEl.querySelector('#dk-auto');
 
-      function showItem(i) {
+      function stopAuto() {
+        autoPlaying = false;
+        clearTimeout(autoTimer);
+        if (autoBtn) {
+          autoBtn.textContent = autoOffTxt;
+          autoBtn.classList.remove('active');
+        }
+      }
+
+      function showItem(i, fromAuto = false) {
+        if (!viewEl.contains(stage)) {
+          stopAuto();
+          return;
+        }
+        clearTimeout(autoTimer);
+        if (!fromAuto && autoPlaying) stopAuto();
+
         cur = i;
         const item = deck[i];
         const lang = getLang();
@@ -66,7 +90,10 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
             }
           }
           if (visited.size === Math.min(4, deck.length)) {
-            store.recordGameResult(`deck_${deckKey}_learn`, { correctFirst: 4, total: 4 });
+            const res = store.recordGameResult(`deck_${deckKey}_learn`, { correctFirst: 4, total: 4 });
+            if (res.questCompleted && onToast) {
+              onToast(lang === 'en' ? '🎯 Daily Goal Complete! +3 ⭐' : '🎯 Hoàn thành Nhiệm vụ hôm nay! +3 ⭐');
+            }
           }
         }
 
@@ -95,7 +122,16 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
           filterSpeech([
             [`${item.en}!`, 'en-US'],
             [item.vi, 'vi-VN']
-          ])
+          ]),
+          () => {
+            if (autoPlaying && viewEl.contains(stage)) {
+              autoTimer = setTimeout(() => {
+                if (autoPlaying && viewEl.contains(stage)) {
+                  showItem((cur + 1) % deck.length, true);
+                }
+              }, 1300);
+            }
+          }
         );
       }
 
@@ -106,6 +142,17 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
       viewEl.querySelector('#dk-pv').addEventListener('click', () => showItem((cur + deck.length - 1) % deck.length));
       viewEl.querySelector('#dk-nx').addEventListener('click', () => showItem((cur + 1) % deck.length));
       viewEl.querySelector('#dk-sp').addEventListener('click', () => showItem(cur));
+      autoBtn.addEventListener('click', () => {
+        hapticTap();
+        if (autoPlaying) {
+          stopAuto();
+        } else {
+          autoPlaying = true;
+          autoBtn.textContent = autoOnTxt;
+          autoBtn.classList.add('active');
+          showItem(cur, true);
+        }
+      });
 
       showItem(0);
     };
@@ -117,12 +164,13 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
       const ageId = typeof getAgeId === 'function' ? getAgeId() : 0;
       const isToddler = ageId === 0;
       const wrongCount = isToddler ? 1 : 2;
-      const sample = shuffle(deck).slice(0, Math.min(5, deck.length));
+      const gameKey = `deck_${deckKey}_quiz`;
+      const sample = prioritizeWeak(deck, (x) => `${deckKey}:${x.id}`, gameKey, Math.min(5, deck.length));
       const artOf = (x) => `<span class="giant-animal-wrap" style="background:${x.bg}">${x.art}</span>`;
 
       runQuiz({
         ...common,
-        gameKey: `deck_${deckKey}_quiz`,
+        gameKey,
         rounds: sample.length,
         hintOnMiss: true,
         onAgain: deckQuiz,
@@ -130,6 +178,9 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
           const target = sample[r];
           const m = makeChoicesFromPool(target, deck, artOf, wrongCount);
           return {
+            itemKey: `${deckKey}:${target.id}`,
+            itemLabelVi: target.labelVi,
+            itemLabelEn: target.labelEn,
             en: `Where is the ${target.en}?`,
             vi: `${target.labelVi} ở đâu nhỉ?`,
             say: [

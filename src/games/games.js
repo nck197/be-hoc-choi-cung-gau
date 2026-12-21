@@ -19,10 +19,12 @@ import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech } from '../services/a
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
 import { renderBear, animateBear } from '../components/bear.js';
 import { createTopicDeckGames } from './topicGames.js';
+import { createTraceGames } from './traceGame.js';
 import {
   rnd,
   pk,
   shuffle,
+  prioritizeWeak,
   makeChoicesFromPool,
   makeNumChoices,
   cap,
@@ -46,14 +48,21 @@ function colorSvg(c) {
 export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) {
   const common = { viewEl, onMenu, onCelebrate, onToast };
   const topicDeckGames = createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId });
+  const traceGames = createTraceGames({ viewEl, onCelebrate, onToast });
 
-  // === NHÓM 1–2 TUỔI: NHẬN BIẾT CON VẬT & TIẾNG KÊU (hình khổng lồ, cực dễ chạm, không áp lực) ===
+  // === NHÓM 1–2 TUỔI: NHẬN BIẾT CON VẬT & TIẾNG KÊU (hình khổng lồ, cực dễ chạm, hỗ trợ Tự chạy) ===
 
-  // 00a. Làm quen 12 con vật — Hình vẽ hoạt hình SVG KHỔNG LỒ, chạm là phát tiếng kêu & giọng kể vui tươi!
+  // 00a. Làm quen 12 con vật — Hình vẽ hoạt hình SVG KHỔNG LỒ, chạm là phát tiếng kêu THẬT & giọng kể tự nhiên!
   function animalExplore() {
     stopSpeech();
     const visited = new Set();
     let cur = 0;
+    let autoPlaying = false;
+    let autoTimer = null;
+
+    const lang0 = getLang();
+    const autoOnTxt = lang0 === 'en' ? '⏸️ Pause' : '⏸️ Dừng';
+    const autoOffTxt = lang0 === 'en' ? '▶️ Auto' : '▶️ Tự chạy';
 
     viewEl.innerHTML = `
       <section class="animal-explore">
@@ -62,6 +71,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           <button class="big" id="an-pv" aria-label="Con vật trước">◀</button>
           <button class="big" id="an-sp" aria-label="Nghe lại">🔊</button>
           <button class="big" id="an-nx" aria-label="Con vật sau">▶</button>
+          <button class="big alt auto-btn" id="an-auto" aria-label="Tự động chạy">${autoOffTxt}</button>
         </div>
         <div class="animal-grid" id="an-grid">
           ${ANIMALS.map(
@@ -78,8 +88,25 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
 
     const grid = viewEl.querySelector('#an-grid');
     const stage = viewEl.querySelector('#an-stage');
+    const autoBtn = viewEl.querySelector('#an-auto');
 
-    function showAnimal(i) {
+    function stopAuto() {
+      autoPlaying = false;
+      clearTimeout(autoTimer);
+      if (autoBtn) {
+        autoBtn.textContent = autoOffTxt;
+        autoBtn.classList.remove('active');
+      }
+    }
+
+    function showAnimal(i, fromAuto = false) {
+      if (!viewEl.contains(stage)) {
+        stopAuto();
+        return;
+      }
+      clearTimeout(autoTimer);
+      if (!fromAuto && autoPlaying) stopAuto();
+
       cur = i;
       const a = ANIMALS[i];
       const lang = getLang();
@@ -93,7 +120,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           }
         }
         if (visited.size === 4) {
-          store.recordGameResult('animalExplore', { correctFirst: 4, total: 4 });
+          const res = store.recordGameResult('animalExplore', { correctFirst: 4, total: 4 });
+          if (res.questCompleted && onToast) {
+            onToast(lang === 'en' ? '🎯 Daily Goal Complete! +3 ⭐' : '🎯 Hoàn thành Nhiệm vụ hôm nay! +3 ⭐');
+          }
         }
       }
 
@@ -122,7 +152,16 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           [`__sfx:${a.id}`, 'sfx'],
           [a.exploreEn, 'en-US'],
           [a.exploreVi, 'vi-VN']
-        ])
+        ]),
+        () => {
+          if (autoPlaying && viewEl.contains(stage)) {
+            autoTimer = setTimeout(() => {
+              if (autoPlaying && viewEl.contains(stage)) {
+                showAnimal((cur + 1) % ANIMALS.length, true);
+              }
+            }, 1400);
+          }
+        }
       );
     }
 
@@ -133,13 +172,24 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     viewEl.querySelector('#an-pv').addEventListener('click', () => showAnimal((cur + ANIMALS.length - 1) % ANIMALS.length));
     viewEl.querySelector('#an-nx').addEventListener('click', () => showAnimal((cur + 1) % ANIMALS.length));
     viewEl.querySelector('#an-sp').addEventListener('click', () => showAnimal(cur));
+    autoBtn.addEventListener('click', () => {
+      hapticTap();
+      if (autoPlaying) {
+        stopAuto();
+      } else {
+        autoPlaying = true;
+        autoBtn.textContent = autoOnTxt;
+        autoBtn.classList.add('active');
+        showAnimal(cur, true);
+      }
+    });
 
     showAnimal(0);
   }
 
-  // 00b. Tìm con vật (1–2 tuổi — 2 TRANH HOẠT HÌNH SVG KHỔNG LỒ cực dễ nhận dạng & chạm)
+  // 00b. Tìm con vật (1–2 tuổi — 2 TRANH HOẠT HÌNH SVG KHỔNG LỒ + Lặp lại thông minh)
   function animalFind() {
-    const sample = shuffle(ANIMALS).slice(0, 5);
+    const sample = prioritizeWeak(ANIMALS, (x) => `animal:${x.id}`, 'animalFind', 5);
     const svgOf = (x) => `<span class="giant-animal-wrap" style="background:${x.bg}">${ANIMAL_SVGS[x.id]}</span>`;
     runQuiz({
       ...common,
@@ -151,6 +201,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const target = sample[r];
         const m = makeChoicesFromPool(target, ANIMALS, svgOf, 1);
         return {
+          itemKey: `animal:${target.id}`,
+          itemLabelVi: target.labelVi,
+          itemLabelEn: target.labelEn,
           en: target.findEn,
           vi: target.findVi,
           say: [
@@ -174,9 +227,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     });
   }
 
-  // 00c. Con nào kêu thế nhỉ? (1–2 tuổi — phát TIẾNG KÊU THẬT + chọn 1 trong 2 tranh con vật khổng lồ!)
+  // 00c. Con nào kêu thế nhỉ? (1–2 tuổi — phát TIẾNG KÊU THẬT + Lặp lại thông minh)
   function animalSound() {
-    const sample = shuffle(ANIMALS).slice(0, 5);
+    const sample = prioritizeWeak(ANIMALS, (x) => `animalSnd:${x.id}`, 'animalSound', 5);
     const svgOf = (x) => `<span class="giant-animal-wrap" style="background:${x.bg}">${ANIMAL_SVGS[x.id]}</span>`;
     runQuiz({
       ...common,
@@ -189,6 +242,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const m = makeChoicesFromPool(target, ANIMALS, svgOf, 1);
         const bubbleLabel = getLang() === 'en' ? '🔊 Tap to hear the sound again!' : '🔊 Chạm để nghe lại tiếng kêu!';
         return {
+          itemKey: `animalSnd:${target.id}`,
+          itemLabelVi: `Tiếng kêu: ${target.labelVi}`,
+          itemLabelEn: `Sound: ${target.labelEn}`,
           vis: `<button type="button" class="sound-bubble" id="replay-sfx">${bubbleLabel}</button>`,
           en: target.whoEn,
           vi: target.whoVi,
@@ -214,11 +270,15 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     });
   }
 
-  // 0a. Học 29 Chữ cái Tiếng Việt chuẩn Bộ GD&ĐT (nổi bật 7 chữ đặc trưng Ă, Â, Đ, Ê, Ô, Ơ, Ư)
+  // 0a. Học 29 Chữ cái Tiếng Việt chuẩn Bộ GD&ĐT (hỗ trợ Tự chạy)
   function learnVi() {
     stopSpeech();
     let cur = 0;
     const visited = new Set();
+    let autoPlaying = false;
+    let autoTimer = null;
+    const autoOnTxt = getLang() === 'en' ? '⏸️ Pause' : '⏸️ Dừng';
+    const autoOffTxt = getLang() === 'en' ? '▶️ Auto' : '▶️ Tự chạy';
 
     viewEl.innerHTML = `
       <section class="learn-layout">
@@ -228,6 +288,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
             <button class="big" id="pv" aria-label="Chữ trước">◀</button>
             <button class="big" id="sp" aria-label="Nghe lại">🔊</button>
             <button class="big" id="nx" aria-label="Chữ sau">▶</button>
+            <button class="big alt auto-btn" id="vi-auto" aria-label="Tự chạy">${autoOffTxt}</button>
           </div>
         </div>
         <div class="learn-right">
@@ -238,6 +299,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     `;
 
     const grid = viewEl.querySelector('#letter-grid');
+    const cardEl = viewEl.querySelector('#card');
+    const autoBtn = viewEl.querySelector('#vi-auto');
     VI_LETTERS.forEach((item, idx) => {
       const b = document.createElement('button');
       b.className = 'lt' + (item.special ? ' special' : '');
@@ -246,16 +309,34 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
       grid.appendChild(b);
     });
 
-    function selectLetter(i) {
+    function stopAuto() {
+      autoPlaying = false;
+      clearTimeout(autoTimer);
+      if (autoBtn) {
+        autoBtn.textContent = autoOffTxt;
+        autoBtn.classList.remove('active');
+      }
+    }
+
+    function selectLetter(i, fromAuto = false) {
+      if (!viewEl.contains(cardEl)) {
+        stopAuto();
+        return;
+      }
+      clearTimeout(autoTimer);
+      if (!fromAuto && autoPlaying) stopAuto();
       cur = i;
       const x = VI_LETTERS[i];
       if (!visited.has(i)) {
         visited.add(i);
         if (visited.size === 6) {
-          store.recordGameResult('learnVi', { correctFirst: 6, total: 6 });
+          const res = store.recordGameResult('learnVi', { correctFirst: 6, total: 6 });
+          if (res.questCompleted && onToast) {
+            onToast(getLang() === 'en' ? '🎯 Daily Goal Complete! +3 ⭐' : '🎯 Hoàn thành Nhiệm vụ hôm nay! +3 ⭐');
+          }
         }
       }
-      viewEl.querySelector('#card').innerHTML = `
+      cardEl.innerHTML = `
         <div class="L">${x.c} ${x.low}</div>
         <div class="E"><span class="b">${x.e}</span></div>
         <div class="en">${x.label}</div>
@@ -267,22 +348,38 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
       });
       hapticTap();
       sfx('pop');
-      speakSeq([[x.read, 'vi-VN']]);
+      speakSeq([[x.read, 'vi-VN']], () => {
+        if (autoPlaying && viewEl.contains(cardEl)) {
+          autoTimer = setTimeout(() => {
+            if (autoPlaying && viewEl.contains(cardEl)) {
+              selectLetter((cur + 1) % VI_LETTERS.length, true);
+            }
+          }, 1250);
+        }
+      });
     }
 
     viewEl.querySelector('#pv').addEventListener('click', () => selectLetter((cur + VI_LETTERS.length - 1) % VI_LETTERS.length));
     viewEl.querySelector('#nx').addEventListener('click', () => selectLetter((cur + 1) % VI_LETTERS.length));
     viewEl.querySelector('#sp').addEventListener('click', () => selectLetter(cur));
-    viewEl.querySelector('#card').addEventListener('click', () => selectLetter(cur));
+    cardEl.addEventListener('click', () => selectLetter(cur));
+    autoBtn.addEventListener('click', () => {
+      hapticTap();
+      if (autoPlaying) stopAuto();
+      else {
+        autoPlaying = true;
+        autoBtn.textContent = autoOnTxt;
+        autoBtn.classList.add('active');
+        selectLetter(cur, true);
+      }
+    });
 
     selectLetter(0);
   }
 
-  // 0b. Tìm chữ cái Tiếng Việt (ưu tiên cặp chữ bé hay nhầm: A/Ă/Â, D/Đ, E/Ê, O/Ô/Ơ, U/Ư)
+  // 0b. Tìm chữ cái Tiếng Việt (ưu tiên cặp chữ hay nhầm & lặp lại chữ bé vừa nhầm)
   function findVi() {
-    const specials = shuffle(VI_LETTERS.filter((x) => x.special)).slice(0, 4);
-    const regulars = shuffle(VI_LETTERS.filter((x) => !x.special)).slice(0, 2);
-    const sample = shuffle([...specials, ...regulars]);
+    const sample = prioritizeWeak(VI_LETTERS, (x) => `viLetter:${x.c}`, 'findVi', 6);
 
     runQuiz({
       ...common,
@@ -295,6 +392,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const item = sample[r];
         const opts = shuffle([item.c, ...item.conf.slice(0, 2)]);
         return {
+          itemKey: `viLetter:${item.c}`,
+          itemLabelVi: item.label,
+          itemLabelEn: `Letter ${item.c}`,
           en: `Listen & find the Vietnamese letter!`,
           vi: `Bé nghe và chạm vào chữ đúng nhé!`,
           say: [[`${item.call} đâu nhỉ?`, 'vi-VN']],
@@ -312,7 +412,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
 
   // 0c. Tập ghép vần & đánh vần chuẩn tiền tiểu học (5–6 tuổi)
   function ghepVan() {
-    const sample = shuffle(VI_SYLLABLES).slice(0, 6);
+    const sample = prioritizeWeak(VI_SYLLABLES, (x) => `syl:${x.id}`, 'ghepVan', 6);
     runQuiz({
       ...common,
       gameKey: 'ghepVan',
@@ -324,6 +424,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const item = sample[r];
         const opts = shuffle([item.rime, ...item.wrongs]);
         return {
+          itemKey: `syl:${item.id}`,
+          itemLabelVi: `Ghép vần: ${item.word}`,
+          itemLabelEn: `Syllable: ${item.word}`,
           vis: `
             <div class="spell-emo">${item.e}</div>
             <div class="syl-eq">
@@ -348,7 +451,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
 
   // 0d. Luyện 6 thanh điệu Tiếng Việt (không dấu, sắc, huyền, hỏi, ngã, nặng)
   function dauThanh() {
-    const sample = shuffle(VI_TONES).slice(0, 6);
+    const sample = prioritizeWeak(VI_TONES, (x) => `tone:${x.id}`, 'dauThanh', 6);
     runQuiz({
       ...common,
       gameKey: 'dauThanh',
@@ -360,6 +463,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const item = sample[r];
         const opts = shuffle([item.word, ...item.wrongs]);
         return {
+          itemKey: `tone:${item.id}`,
+          itemLabelVi: `${cap(item.word)} (${item.toneName})`,
+          itemLabelEn: `Tone: ${item.word}`,
           vis: `<div class="wordpic-emo">${item.e}</div>`,
           en: `Listen & choose the right tone!`,
           vi: `Nghe và chọn từ viết đúng dấu nhé!`,
@@ -458,7 +564,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
 
   // 2. Tìm chữ cái ABC (Tiếng Anh)
   function find() {
-    const sample = shuffle(LETTERS).slice(0, 5);
+    const sample = prioritizeWeak(LETTERS, (x) => `abc:${x.c}`, 'find', 5);
     const lang = getLang();
     runQuiz({
       ...common,
@@ -471,6 +577,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, LETTERS, (x) => x.c);
         return {
+          itemKey: `abc:${tItem.c}`,
+          itemLabelVi: `ABC: ${tItem.c}`,
+          itemLabelEn: `ABC: ${tItem.c}`,
           en: `Where is the letter ${tItem.c}?`,
           vi: `Tìm chữ cái tiếng Anh "${tItem.c}" nhé!`,
           say:
@@ -576,7 +685,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
   // 5. Màu sắc (tự động hiển thị 2 thẻ khổng lồ cho bé 1–2 tuổi, 3 thẻ cho bé lớn hơn)
   function color() {
     const isToddler = typeof getAgeId === 'function' && getAgeId() === 0;
-    const sample = shuffle(COLORS).slice(0, isToddler ? 5 : 6);
+    const sample = prioritizeWeak(COLORS, (x) => `color:${x.en}`, 'color', isToddler ? 5 : 6);
     runQuiz({
       ...common,
       gameKey: 'color',
@@ -587,6 +696,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, COLORS, (x) => colorSvg(x), isToddler ? 1 : 2);
         return {
+          itemKey: `color:${tItem.en}`,
+          itemLabelVi: `Màu ${tItem.vi}`,
+          itemLabelEn: cap(tItem.en),
           en: `Where is the ${tItem.en} one?`,
           vi: `Màu ${tItem.vi} đâu nhỉ?`,
           say: [
@@ -612,7 +724,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
 
   // 6. Hình dạng
   function shape() {
-    const sample = shuffle(SHAPES).slice(0, 6);
+    const sample = prioritizeWeak(SHAPES, (x) => `shape:${x.en}`, 'shape', 6);
     runQuiz({
       ...common,
       gameKey: 'shape',
@@ -623,6 +735,9 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const tItem = sample[r];
         const m = makeChoicesFromPool(tItem, SHAPES, (x) => x.svg);
         return {
+          itemKey: `shape:${tItem.en}`,
+          itemLabelVi: cap(tItem.vi),
+          itemLabelEn: cap(tItem.en),
           en: `Where is the ${tItem.en}?`,
           vi: `${cap(tItem.vi)} đâu nhỉ?`,
           say: [
@@ -1223,6 +1338,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     math3,
     pat2: () => patternGame(true, 'pat2'),
     mean2: () => meaningGame(VOCAB_HARD, 'mean2', true),
-    ...topicDeckGames
+    ...topicDeckGames,
+    ...traceGames
   };
 }

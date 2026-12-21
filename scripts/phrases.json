@@ -1003,6 +1003,294 @@
   },
   {
     "lang": "vi",
+    "text": "đôi mắt",
+    "key": "vi|đôi mắt",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "eyes!",
+    "key": "en|eyes",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đôi mắt ở đâu nhỉ?",
+    "key": "vi|đôi mắt ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the eyes?",
+    "key": "en|where is the eyes?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cái mũi",
+    "key": "vi|cái mũi",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "nose!",
+    "key": "en|nose",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cái mũi ở đâu nhỉ?",
+    "key": "vi|cái mũi ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the nose?",
+    "key": "en|where is the nose?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cái miệng",
+    "key": "vi|cái miệng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "mouth!",
+    "key": "en|mouth",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cái miệng ở đâu nhỉ?",
+    "key": "vi|cái miệng ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the mouth?",
+    "key": "en|where is the mouth?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "đôi tai",
+    "key": "vi|đôi tai",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "ears!",
+    "key": "en|ears",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đôi tai ở đâu nhỉ?",
+    "key": "vi|đôi tai ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the ears?",
+    "key": "en|where is the ears?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bàn tay",
+    "key": "vi|bàn tay",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "hand!",
+    "key": "en|hand",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bàn tay ở đâu nhỉ?",
+    "key": "vi|bàn tay ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the hand?",
+    "key": "en|where is the hand?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bàn chân",
+    "key": "vi|bàn chân",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "foot!",
+    "key": "en|foot",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bàn chân ở đâu nhỉ?",
+    "key": "vi|bàn chân ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the foot?",
+    "key": "en|where is the foot?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "ông nội",
+    "key": "vi|ông nội",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "grandpa!",
+    "key": "en|grandpa",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Ông ở đâu nhỉ?",
+    "key": "vi|ông ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the grandpa?",
+    "key": "en|where is the grandpa?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bà nội",
+    "key": "vi|bà nội",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "grandma!",
+    "key": "en|grandma",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bà ở đâu nhỉ?",
+    "key": "vi|bà ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the grandma?",
+    "key": "en|where is the grandma?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bố",
+    "key": "vi|bố",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "dad!",
+    "key": "en|dad",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bố ở đâu nhỉ?",
+    "key": "vi|bố ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the dad?",
+    "key": "en|where is the dad?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mẹ",
+    "key": "vi|mẹ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "mom!",
+    "key": "en|mom",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Mẹ ở đâu nhỉ?",
+    "key": "vi|mẹ ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the mom?",
+    "key": "en|where is the mom?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "anh trai",
+    "key": "vi|anh trai",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "brother!",
+    "key": "en|brother",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Anh trai ở đâu nhỉ?",
+    "key": "vi|anh trai ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the brother?",
+    "key": "en|where is the brother?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "em bé",
+    "key": "vi|em bé",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "baby!",
+    "key": "en|baby",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Em bé ở đâu nhỉ?",
+    "key": "vi|em bé ở đâu nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Where is the baby?",
+    "key": "en|where is the baby?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
     "text": "số không",
     "key": "vi|số không",
     "expressive": false
@@ -2463,18 +2751,6 @@
     "lang": "en",
     "text": "Nnn nose! Beep beep!",
     "key": "en|nnn nose! beep beep",
-    "expressive": false
-  },
-  {
-    "lang": "en",
-    "text": "nose!",
-    "key": "en|nose",
-    "expressive": false
-  },
-  {
-    "lang": "vi",
-    "text": "cái mũi",
-    "key": "vi|cái mũi",
     "expressive": false
   },
   {

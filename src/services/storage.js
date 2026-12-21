@@ -27,10 +27,15 @@ function createProfile(id, name, avatar = 'bear', initialStars = 0) {
     avatar,
     preferredAge: null,
     stars: initialStars,
+    spentStars: 0,
     gamesPlayed: 0,
     totalCorrectFirst: 0,
     totalQuestions: 0,
     gameStats: {}, // { [gameKey]: { plays, bestStars, totalCorrect, totalQuestions } }
+    weakItems: {}, // { [itemKey]: { labelVi, labelEn, gameKey, misses, lastSeen } }
+    dailyQuest: { date: todayKey(), gamesToday: 0, target: 2, claimed: false },
+    ownedAccessories: [],
+    equipped: { hat: null, face: null, neck: null },
     unlockedStickers: ['welcome_bear'],
     hasUnseenSticker: false,
     streakDays: 1,
@@ -88,6 +93,14 @@ class Store {
       }
       const def = defaultState();
       parsed.settings = { ...def.settings, ...(parsed.settings || {}) };
+      parsed.profiles = parsed.profiles.map((p) => ({
+        spentStars: 0,
+        weakItems: {},
+        dailyQuest: { date: todayKey(), gamesToday: 0, target: 2, claimed: false },
+        ownedAccessories: [],
+        equipped: { hat: null, face: null, neck: null },
+        ...p
+      }));
       if (!parsed.profiles.some((p) => p.id === parsed.activeProfileId)) {
         parsed.activeProfileId = parsed.profiles[0].id;
       }
@@ -225,8 +238,106 @@ class Store {
 
     const newlyUnlocked = evaluateNewStickers(p);
     if (newlyUnlocked.length) p.hasUnseenSticker = true;
+
+    // Cập nhật Nhiệm vụ mỗi ngày (Chơi 2 ván bất kỳ → thưởng +3 sao!)
+    const today = todayKey();
+    if (!p.dailyQuest || p.dailyQuest.date !== today) {
+      p.dailyQuest = { date: today, gamesToday: 0, target: 2, claimed: false };
+    }
+    p.dailyQuest.gamesToday += 1;
+    let questCompleted = false;
+    if (p.dailyQuest.gamesToday >= p.dailyQuest.target && !p.dailyQuest.claimed) {
+      p.dailyQuest.claimed = true;
+      p.stars = (p.stars || 0) + 3;
+      questCompleted = true;
+      const bonusStickers = evaluateNewStickers(p);
+      if (bonusStickers.length) {
+        p.hasUnseenSticker = true;
+        newlyUnlocked.push(...bonusStickers);
+      }
+    }
+
     this.save();
-    return { earnedStars, newlyUnlocked };
+    return { earnedStars, newlyUnlocked, questCompleted };
+  }
+
+  getDailyQuest() {
+    const p = this.activeProfile;
+    const today = todayKey();
+    if (!p.dailyQuest || p.dailyQuest.date !== today) {
+      p.dailyQuest = { date: today, gamesToday: 0, target: 2, claimed: false };
+    }
+    return p.dailyQuest;
+  }
+
+  // Ghi nhận mục bé làm đúng/sai để lặp lại thông minh (Spaced Repetition) & báo cáo phụ huynh
+  recordItemOutcome(itemKey, { correct, labelVi, labelEn, gameKey }) {
+    if (!itemKey) return;
+    const p = this.activeProfile;
+    if (!p.weakItems) p.weakItems = {};
+    if (correct) {
+      if (p.weakItems[itemKey]) {
+        p.weakItems[itemKey].misses -= 1;
+        if (p.weakItems[itemKey].misses <= 0) {
+          delete p.weakItems[itemKey];
+        }
+        this.save();
+      }
+    } else {
+      const prev = p.weakItems[itemKey] || { labelVi, labelEn, gameKey, misses: 0, lastSeen: 0 };
+      prev.misses = Math.min(5, (prev.misses || 0) + 1);
+      prev.labelVi = labelVi || prev.labelVi;
+      prev.labelEn = labelEn || prev.labelEn;
+      prev.gameKey = gameKey || prev.gameKey;
+      prev.lastSeen = Date.now();
+      p.weakItems[itemKey] = prev;
+      this.save();
+    }
+  }
+
+  getWeakKeys(gameKey) {
+    const p = this.activeProfile;
+    const weak = p.weakItems || {};
+    return Object.entries(weak)
+      .filter(([, v]) => !gameKey || v.gameKey === gameKey)
+      .sort((a, b) => (b[1].misses || 0) - (a[1].misses || 0))
+      .map(([k]) => k);
+  }
+
+  getWeakSummary(limit = 6) {
+    const p = this.activeProfile;
+    return Object.entries(p.weakItems || {})
+      .sort((a, b) => (b[1].misses || 0) - (a[1].misses || 0))
+      .slice(0, limit)
+      .map(([key, v]) => ({ key, ...v }));
+  }
+
+  // Tủ đồ của Gấu: Số sao khả dụng để đổi quà (không bao giờ trừ tổng sao tích lũy mở Sticker)
+  getAvailableStars() {
+    const p = this.activeProfile;
+    return Math.max(0, (p.stars || 0) - (p.spentStars || 0));
+  }
+
+  buyAccessory(acc) {
+    const p = this.activeProfile;
+    if (!p.ownedAccessories) p.ownedAccessories = [];
+    if (p.ownedAccessories.includes(acc.id)) return true;
+    if (this.getAvailableStars() < acc.cost) return false;
+    p.spentStars = (p.spentStars || 0) + acc.cost;
+    p.ownedAccessories.push(acc.id);
+    if (!p.equipped) p.equipped = { hat: null, face: null, neck: null };
+    p.equipped[acc.slot] = acc.id;
+    this.save();
+    return true;
+  }
+
+  toggleAccessory(acc) {
+    const p = this.activeProfile;
+    if (!p.ownedAccessories?.includes(acc.id)) return false;
+    if (!p.equipped) p.equipped = { hat: null, face: null, neck: null };
+    p.equipped[acc.slot] = p.equipped[acc.slot] === acc.id ? null : acc.id;
+    this.save();
+    return true;
   }
 
   markStickersSeen() {
@@ -240,10 +351,15 @@ class Store {
   resetActiveProfileProgress() {
     const p = this.activeProfile;
     p.stars = 0;
+    p.spentStars = 0;
     p.gamesPlayed = 0;
     p.totalCorrectFirst = 0;
     p.totalQuestions = 0;
     p.gameStats = {};
+    p.weakItems = {};
+    p.dailyQuest = { date: todayKey(), gamesToday: 0, target: 2, claimed: false };
+    p.ownedAccessories = [];
+    p.equipped = { hat: null, face: null, neck: null };
     p.unlockedStickers = ['welcome_bear'];
     p.hasUnseenSticker = false;
     p.playSeconds = 0;

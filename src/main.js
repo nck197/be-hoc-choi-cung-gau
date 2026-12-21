@@ -16,6 +16,7 @@ import { hapticTap } from './services/haptics.js';
 import { renderBear, animateBear } from './components/bear.js';
 import { setWorldByAge } from './components/worldScene.js';
 import { renderStickerBook } from './components/stickerBook.js';
+import { renderWardrobeScreen } from './components/wardrobeModal.js';
 import { createParentController } from './components/parentGate.js';
 import { createGames } from './games/games.js';
 
@@ -139,6 +140,7 @@ function refreshCurrentScreen() {
   if (currentScreen === 'ages') showAgeMenu();
   else if (currentScreen === 'games') showGameMenu(currentAge ?? 0);
   else if (currentScreen === 'stickers') openStickers();
+  else if (currentScreen === 'wardrobe') openWardrobe();
   else if (currentScreen === 'play' && currentTopic && currentGameKey) {
     openTopicActivity(currentTopic, currentGameKey);
   }
@@ -170,6 +172,20 @@ function showAgeMenu() {
   const greet = formatSay(`Hello, ${p.name}!`, `Xin chào, ${p.name}!`);
   const subText = lang === 'both' ? ui.agePromptSub : lang === 'en' ? ui.agePromptSub : ui.agePromptSub;
 
+  const quest = store.getDailyQuest();
+  const qDone = Math.min(quest.gamesToday, quest.target);
+  const qPct = Math.round((qDone / quest.target) * 100);
+  const availStars = store.getAvailableStars();
+  const questTitle = quest.claimed
+    ? lang === 'en'
+      ? '🎯 Daily Quest Done! (+3 ⭐ earned)'
+      : '🎯 Đã hoàn thành nhiệm vụ hôm nay! (+3 ⭐)'
+    : lang === 'en'
+      ? `🎯 Today’s Quest: Play ${qDone}/${quest.target} games → +3 ⭐`
+      : `🎯 Nhiệm vụ hôm nay: Chơi ${qDone}/${quest.target} ván → Thưởng +3 ⭐`;
+  const wardrobeLabel =
+    lang === 'en' ? `🐻 Dress Bear (${availStars}⭐)` : `🐻 Tủ đồ Gấu (${availStars}⭐)`;
+
   viewEl.innerHTML = `
     <section class="menu-screen">
       <div class="lang-bar" role="group" aria-label="${ui.chooseLang}">
@@ -187,6 +203,14 @@ function showAgeMenu() {
           <div class="en">${escapeHtml(greet.primary)}</div>
           <div class="vi">${escapeHtml(subText)}</div>
         </div>
+      </div>
+
+      <div class="quest-strip ${quest.claimed ? 'done' : ''}">
+        <div class="quest-info">
+          <div class="quest-title">${questTitle}</div>
+          <div class="quest-bar"><i style="width:${qPct}%"></i></div>
+        </div>
+        <button type="button" class="wardrobe-pill-btn" id="open-wardrobe-home">${wardrobeLabel}</button>
       </div>
 
       <div class="age-grid">
@@ -227,6 +251,12 @@ function showAgeMenu() {
         ['Xin chào bé yêu! Cùng học chơi nào!', 'vi-VN']
       ])
     );
+  });
+
+  viewEl.querySelector('#open-wardrobe-home').addEventListener('click', () => {
+    hapticTap();
+    sfx('pop');
+    openWardrobe();
   });
 
   viewEl.querySelectorAll('[data-age]').forEach((btn) => {
@@ -307,6 +337,7 @@ function showGameMenu(ageId) {
 
       <div class="menu-footer-actions">
         <button class="big alt" id="change-age-btn">${ui.changeAge}</button>
+        <button class="big alt" id="open-wardrobe-btn">${lang === 'en' ? '🐻 Dress Bear' : '🐻 Tủ đồ Gấu'}</button>
         <button class="big alt" id="open-stickers-btn">${ui.stickerBookBtn}</button>
       </div>
     </section>
@@ -347,6 +378,12 @@ function showGameMenu(ageId) {
     hapticTap();
     sfx('pop');
     showAgeMenu();
+  });
+
+  viewEl.querySelector('#open-wardrobe-btn').addEventListener('click', () => {
+    hapticTap();
+    sfx('pop');
+    openWardrobe();
   });
 
   viewEl.querySelector('#open-stickers-btn').addEventListener('click', () => {
@@ -428,6 +465,15 @@ function openStickers() {
   renderStickerBook(viewEl, goBackToMenu);
 }
 
+function openWardrobe() {
+  currentScreen = 'wardrobe';
+  renderWardrobeScreen(viewEl, {
+    onBack: goBackToMenu,
+    onCelebrate: fireConfetti,
+    onToast: showToast
+  });
+}
+
 const games = createGames({
   viewEl: gameStageEl,
   onMenu: goBackToMenu,
@@ -458,7 +504,7 @@ $('home').addEventListener('click', () => {
   if (store.settings.timerLocked || parentCtrl.isOpen()) return;
   hapticTap();
   sfx('pop');
-  if (currentScreen === 'play' || currentScreen === 'stickers') goBackToMenu();
+  if (currentScreen === 'play' || currentScreen === 'stickers' || currentScreen === 'wardrobe') goBackToMenu();
   else showAgeMenu();
 });
 

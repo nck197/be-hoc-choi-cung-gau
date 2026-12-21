@@ -17,7 +17,8 @@ import {
 import { STICKERS, evaluateNewStickers } from '../src/data/stickers.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
 import { ANIMALS } from '../src/data/animals.js';
-import { AGE_TOPICS, TOPIC_DECKS } from '../src/data/topics.js';
+import { AGE_TOPICS, TOPIC_DECKS, BODY_DECK, FAMILY_DECK } from '../src/data/topics.js';
+import { BEAR_ACCESSORIES } from '../src/data/wardrobe.js';
 import { TOPIC_ICON_SVGS } from '../src/components/topicArt.js';
 import { AUDIO_MANIFEST } from '../src/data/audioManifest.js';
 
@@ -135,6 +136,26 @@ const lockedAtLimit = store.addActivePlayTime(4 * 60000);
 check('Bộ hẹn giờ chỉ khóa khi đủ thời gian chơi thực tế', !lockedEarly && lockedAtLimit && store.settings.timerLocked === true);
 const res = store.recordGameResult('count', { correctFirst: 6, total: 6 });
 check('Ghi nhận kết quả game đạt tối đa 3 sao và mở khóa sticker mới', res.earnedStars === 3 && res.newlyUnlocked.length >= 1);
+
+// Kiểm thử Nâng cấp 1–4: Lặp lại thông minh, Nhiệm vụ mỗi ngày (+3 sao), Tủ đồ Gấu, Chủ đề Cơ thể & Gia đình
+store.recordItemOutcome('viLetter:Ă', { correct: false, labelVi: 'Chữ Ă', labelEn: 'Letter Ă', gameKey: 'findVi' });
+const hasWeak = store.getWeakKeys('findVi').includes('viLetter:Ă') && store.getWeakSummary().length >= 1;
+store.recordItemOutcome('viLetter:Ă', { correct: true, labelVi: 'Chữ Ă', labelEn: 'Letter Ă', gameKey: 'findVi' });
+check('Hệ thống ghi nhớ & lặp lại thông minh (weakItems) hoạt động đúng', hasWeak && !store.getWeakKeys('findVi').includes('viLetter:Ă'));
+
+const qRes2 = store.recordGameResult('shape', { correctFirst: 6, total: 6 });
+check('Nhiệm vụ mỗi ngày (2 ván → thưởng +3 ⭐) hoạt động đúng', qRes2.questCompleted === true && store.getDailyQuest().claimed === true);
+
+store.addStar(10);
+const acc0 = BEAR_ACCESSORIES[0];
+const bought = store.buyAccessory(acc0);
+const equippedAfterBuy = store.activeProfile.equipped[acc0.slot] === acc0.id;
+store.toggleAccessory(acc0);
+check(
+  'Tủ đồ hóa trang của Gấu (8 phụ kiện, đổi sao & mặc/tháo không làm tụt tổng sao) hoạt động đúng',
+  BEAR_ACCESSORIES.length === 8 && bought && equippedAfterBuy && store.activeProfile.equipped[acc0.slot] === null
+);
+check('Có đủ 2 chủ đề tập nói mới Cơ thể bé (6 thẻ) & Gia đình (6 thẻ)', BODY_DECK.length === 6 && FAMILY_DECK.length === 6);
 
 const { filterSpeech, formatSay, t } = await import('../src/data/i18n.js');
 check('Tất cả 24 từ nâng cao đều có gợi ý định nghĩa tiếng Anh (clueEn)', VOCAB_HARD.every((w) => Boolean(w.clueEn)));

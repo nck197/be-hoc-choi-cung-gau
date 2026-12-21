@@ -122,6 +122,33 @@ export const TOPIC_ICON_SVGS = {
     <circle cx="24" cy="50" r="14" fill="#a855f7"/><text x="24" y="56" text-anchor="middle" font-weight="900" font-size="16" fill="#fff">2</text>
     <circle cx="52" cy="50" r="14" fill="#6366f1"/><text x="52" y="56" text-anchor="middle" font-weight="900" font-size="16" fill="#fff">4</text>
     <circle cx="80" cy="50" r="14" fill="#f59e0b"/><text x="80" y="56" text-anchor="middle" font-weight="900" font-size="18" fill="#fff">?</text>
+  </svg>`,
+  body: `<svg class="topic-icon-svg" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="52" r="34" fill="#fde68a" stroke="#f59e0b" stroke-width="3.5"/>
+    <circle cx="18" cy="52" r="8" fill="#fcd34d"/><circle cx="82" cy="52" r="8" fill="#fcd34d"/>
+    <path d="M22 36 Q50 10 78 36 Q66 26 50 28 Q34 26 22 36 Z" fill="#78350f"/>
+    <circle cx="38" cy="50" r="5" fill="#1e293b"/><circle cx="62" cy="50" r="5" fill="#1e293b"/>
+    <circle cx="39.5" cy="48.5" r="1.8" fill="#fff"/><circle cx="63.5" cy="48.5" r="1.8" fill="#fff"/>
+    <ellipse cx="30" cy="60" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.65"/>
+    <ellipse cx="70" cy="60" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.65"/>
+    <path d="M40 66 Q50 76 60 66" fill="none" stroke="#9f1239" stroke-width="3.8" stroke-linecap="round"/>
+  </svg>`,
+  family: `<svg class="topic-icon-svg" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="30" cy="40" r="15" fill="#fde68a" stroke="#0284c7" stroke-width="3"/>
+    <path d="M16 78 C16 60 44 60 44 78 Z" fill="#38bdf8"/>
+    <circle cx="70" cy="40" r="15" fill="#fde68a" stroke="#db2777" stroke-width="3"/>
+    <path d="M56 78 C56 60 84 60 84 78 Z" fill="#f472b6"/>
+    <circle cx="50" cy="54" r="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M38 82 C38 68 62 68 62 82 Z" fill="#facc15"/>
+    <path d="M50 26 C46 18 38 22 42 29 L50 35 L58 29 C62 22 54 18 50 26 Z" fill="#f43f5e"/>
+  </svg>`,
+  trace: `<svg class="topic-icon-svg" viewBox="0 0 100 100" aria-hidden="true">
+    <text x="42" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="56" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6 4">A</text>
+    <g transform="translate(64,26) rotate(35)">
+      <rect x="-6" y="-12" width="12" height="36" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+      <polygon points="-6,24 6,24 0,36" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+      <polygon points="-2,32 2,32 0,36" fill="#1e293b"/>
+    </g>
   </svg>`
 };
 
@@ -356,6 +383,116 @@ export const ITEM_ART_SVGS = {
     <line x1="80" y1="86" x2="80" y2="54" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
     <line x1="80" y1="86" x2="104" y2="94" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
     <circle cx="80" cy="86" r="6" fill="#1e293b"/>
+  </svg>`,
+
+  // === CƠ THỂ BÉ (6 bộ phận quen thuộc) ===
+  eye: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <g transform="translate(0,4)">
+      <ellipse cx="52" cy="80" rx="28" ry="22" fill="#fff" stroke="#334155" stroke-width="4.5"/>
+      <circle cx="54" cy="80" r="13" fill="#2563eb"/><circle cx="55" cy="80" r="7" fill="#0f172a"/>
+      <circle cx="59" cy="75" r="4" fill="#fff"/>
+      <path d="M30 58 Q52 44 74 58" fill="none" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="108" cy="80" rx="28" ry="22" fill="#fff" stroke="#334155" stroke-width="4.5"/>
+      <circle cx="106" cy="80" r="13" fill="#2563eb"/><circle cx="105" cy="80" r="7" fill="#0f172a"/>
+      <circle cx="109" cy="75" r="4" fill="#fff"/>
+      <path d="M86 58 Q108 44 130 58" fill="none" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+  nose: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="80" r="54" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+    <path d="M80 42 C72 68 62 84 62 94 C62 108 98 108 98 94 C98 84 88 68 80 42 Z" fill="#fb923c" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="72" cy="96" r="4" fill="#7c2d12"/><circle cx="88" cy="96" r="4" fill="#7c2d12"/>
+  </svg>`,
+  mouth: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M26 70 Q80 56 134 70 C128 118 98 128 80 128 C62 128 32 118 26 70 Z" fill="#f43f5e" stroke="#be123c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 72 Q80 65 120 72 L116 86 Q80 82 44 86 Z" fill="#ffffff"/>
+    <ellipse cx="80" cy="112" rx="22" ry="11" fill="#fb7185"/>
+  </svg>`,
+  ear: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M84 28 C44 28 36 68 48 98 C56 118 68 134 86 134 C104 134 114 118 106 104 C98 92 108 78 116 64 C124 46 108 28 84 28 Z" fill="#fcd34d" stroke="#d97706" stroke-width="5"/>
+    <path d="M86 48 C64 48 60 72 70 90 C76 102 88 102 90 92 C92 84 82 78 88 66" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+  </svg>`,
+  hand: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <g fill="#fde68a" stroke="#d97706" stroke-width="4" stroke-linejoin="round">
+      <rect x="46" y="42" width="16" height="52" rx="8"/>
+      <rect x="64" y="28" width="16" height="62" rx="8"/>
+      <rect x="82" y="34" width="16" height="58" rx="8"/>
+      <rect x="100" y="48" width="15" height="46" rx="7.5"/>
+      <rect x="26" y="74" width="26" height="16" rx="8" transform="rotate(28 39 82)"/>
+      <rect x="46" y="76" width="69" height="54" rx="24"/>
+    </g>
+    <circle cx="80" cy="102" r="12" fill="#fca5a5" opacity="0.5"/>
+  </svg>`,
+  foot: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <g fill="#fde68a" stroke="#d97706" stroke-width="4">
+      <ellipse cx="82" cy="96" rx="30" ry="38" transform="rotate(-10 82 96)"/>
+      <circle cx="54" cy="48" r="12"/>
+      <circle cx="76" cy="40" r="9.5"/>
+      <circle cx="94" cy="46" r="8.5"/>
+      <circle cx="108" cy="56" r="7.5"/>
+      <circle cx="118" cy="69" r="6.5"/>
+    </g>
+  </svg>`,
+
+  // === GIA ĐÌNH (6 thành viên thân quen) ===
+  grandpa: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M36 144 C36 112 124 112 124 144 Z" fill="#64748b"/>
+    <circle cx="80" cy="76" r="42" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+    <path d="M38 72 C38 40 52 34 62 42 M122 72 C122 40 108 34 98 42" fill="none" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="64" cy="74" r="11" fill="rgba(255,255,255,0.5)" stroke="#334155" stroke-width="3.5"/>
+    <circle cx="96" cy="74" r="11" fill="rgba(255,255,255,0.5)" stroke="#334155" stroke-width="3.5"/>
+    <line x1="75" y1="74" x2="85" y2="74" stroke="#334155" stroke-width="3.5"/>
+    <circle cx="64" cy="74" r="3.5" fill="#1e293b"/><circle cx="96" cy="74" r="3.5" fill="#1e293b"/>
+    <path d="M64 94 Q80 86 96 94" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M70 102 Q80 110 90 102" fill="none" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`,
+  grandma: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="28" r="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M36 144 C36 112 124 112 124 144 Z" fill="#a855f7"/>
+    <circle cx="80" cy="78" r="42" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+    <path d="M38 72 C38 36 122 36 122 72 Q100 54 80 56 Q60 54 38 72 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="64" cy="78" r="10" fill="rgba(255,255,255,0.5)" stroke="#7e22ce" stroke-width="3"/>
+    <circle cx="96" cy="78" r="10" fill="rgba(255,255,255,0.5)" stroke="#7e22ce" stroke-width="3"/>
+    <line x1="74" y1="78" x2="86" y2="78" stroke="#7e22ce" stroke-width="3"/>
+    <circle cx="64" cy="78" r="3.5" fill="#1e293b"/><circle cx="96" cy="78" r="3.5" fill="#1e293b"/>
+    <path d="M68 98 Q80 108 92 98" fill="none" stroke="#be123c" stroke-width="3.8" stroke-linecap="round"/>
+  </svg>`,
+  dad: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M34 144 C34 110 126 110 126 144 Z" fill="#2563eb"/>
+    <polygon points="80,118 73,138 87,138" fill="#ef4444"/>
+    <circle cx="80" cy="76" r="42" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+    <path d="M38 66 C38 30 122 30 122 66 Q102 48 80 50 Q58 48 38 66 Z" fill="#1e293b"/>
+    <circle cx="64" cy="76" r="5" fill="#1e293b"/><circle cx="96" cy="76" r="5" fill="#1e293b"/>
+    <path d="M68 96 Q80 106 92 96" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  mom: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M32 76 C32 26 128 26 128 76 L132 128 L28 128 Z" fill="#451a03"/>
+    <path d="M36 144 C36 112 124 112 124 144 Z" fill="#ec4899"/>
+    <circle cx="80" cy="78" r="40" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+    <path d="M40 68 Q80 42 120 68 Q100 54 80 56 Q60 54 40 68 Z" fill="#451a03"/>
+    <circle cx="65" cy="78" r="4.8" fill="#1e293b"/><circle cx="95" cy="78" r="4.8" fill="#1e293b"/>
+    <ellipse cx="56" cy="88" rx="6" ry="3.5" fill="#fb7185" opacity="0.65"/>
+    <ellipse cx="104" cy="88" rx="6" ry="3.5" fill="#fb7185" opacity="0.65"/>
+    <path d="M68 98 Q80 108 92 98" fill="none" stroke="#be123c" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  brother: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M38 144 C38 114 122 114 122 144 Z" fill="#10b981"/>
+    <circle cx="80" cy="78" r="40" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+    <path d="M42 64 Q80 34 118 64 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+    <path d="M98 62 L128 60 L124 68 L98 68 Z" fill="#facc15"/>
+    <circle cx="65" cy="80" r="4.8" fill="#1e293b"/><circle cx="95" cy="80" r="4.8" fill="#1e293b"/>
+    <path d="M68 98 Q80 108 92 98" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  baby: `<svg class="animal-svg" viewBox="0 0 160 160" aria-hidden="true">
+    <path d="M44 144 C44 114 116 114 116 144 Z" fill="#38bdf8"/>
+    <circle cx="80" cy="80" r="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="3.5"/>
+    <path d="M78 40 Q88 26 92 40 Q82 44 78 40 Z" fill="#78350f"/>
+    <circle cx="65" cy="78" r="5.5" fill="#1e293b"/><circle cx="95" cy="78" r="5.5" fill="#1e293b"/>
+    <circle cx="67" cy="76" r="2" fill="#fff"/><circle cx="97" cy="76" r="2" fill="#fff"/>
+    <ellipse cx="54" cy="88" rx="6.5" ry="4" fill="#fb7185" opacity="0.6"/>
+    <ellipse cx="106" cy="88" rx="6.5" ry="4" fill="#fb7185" opacity="0.6"/>
+    <circle cx="80" cy="100" r="9" fill="#f472b6" stroke="#db2777" stroke-width="3"/>
+    <circle cx="80" cy="100" r="3.5" fill="#fde047"/>
   </svg>`
 };
 

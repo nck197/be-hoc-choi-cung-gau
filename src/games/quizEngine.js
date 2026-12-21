@@ -19,6 +19,16 @@ export function shuffle(arr) {
   return copy;
 }
 
+// Ưu tiên lặp lại nhẹ nhàng tối đa 2 mục bé từng nhầm ở ván trước (Spaced Repetition)
+export function prioritizeWeak(pool, keyFn, gameKey, count) {
+  const weakKeys = new Set(store.getWeakKeys(gameKey));
+  if (!weakKeys.size) return shuffle(pool).slice(0, count);
+  const weakItems = shuffle(pool.filter((x) => weakKeys.has(keyFn(x)))).slice(0, Math.min(2, count));
+  const weakSet = new Set(weakItems.map(keyFn));
+  const freshItems = shuffle(pool.filter((x) => !weakSet.has(keyFn(x)))).slice(0, count - weakItems.length);
+  return shuffle([...weakItems, ...freshItems]);
+}
+
 export function makeChoices(correct, wrongs) {
   const opts = shuffle([correct, ...wrongs]);
   return { opts, answerIndex: opts.indexOf(correct) };
@@ -88,10 +98,14 @@ export function renderCompleteScreen({
   const ui = t();
   const lang = getLang();
   const heading = title || ui.completeTitle;
-  const { earnedStars, newlyUnlocked } = store.recordGameResult(gameKey, { correctFirst, total });
+  const { earnedStars, newlyUnlocked, questCompleted } = store.recordGameResult(gameKey, { correctFirst, total });
   const starsHtml = [1, 2, 3]
     .map((n) => `<span class="res-star ${n <= earnedStars ? 'lit' : ''}">⭐</span>`)
     .join('');
+
+  const questBanner = questCompleted
+    ? `<div class="quest-win-banner">${lang === 'en' ? '🎯 Daily Goal Complete! Bonus +3 ⭐!' : '🎯 Hoàn thành Nhiệm vụ hôm nay! Thưởng +3 ⭐!'}</div>`
+    : '';
 
   const stickerBanner = newlyUnlocked.length
     ? `
@@ -115,6 +129,7 @@ export function renderCompleteScreen({
         <div class="en">${heading}</div>
         <div class="vi">${subtitle}</div>
       </div>
+      ${questBanner}
       ${stickerBanner}
       <div class="complete-actions">
         <button class="big" id="btn-again">${ui.playAgain}</button>
@@ -251,7 +266,17 @@ export function runQuiz({
     if (busy) return;
     if (idx === currentRound.answerIndex) {
       busy = true;
-      if (!missed) firstTryOk++;
+      if (!missed) {
+        firstTryOk++;
+        if (currentRound.itemKey) {
+          store.recordItemOutcome(currentRound.itemKey, {
+            correct: true,
+            labelVi: currentRound.itemLabelVi,
+            labelEn: currentRound.itemLabelEn,
+            gameKey
+          });
+        }
+      }
       btn.classList.add('correct');
       animateBear(viewEl, 'dance');
       hapticSuccess();
@@ -298,6 +323,14 @@ export function runQuiz({
         }, nextDelayMs);
       });
     } else {
+      if (!missed && currentRound.itemKey) {
+        store.recordItemOutcome(currentRound.itemKey, {
+          correct: false,
+          labelVi: currentRound.itemLabelVi,
+          labelEn: currentRound.itemLabelEn,
+          gameKey
+        });
+      }
       missed = true;
       hapticError();
       sfx('bad');

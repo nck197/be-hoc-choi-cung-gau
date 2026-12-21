@@ -1,6 +1,17 @@
 // Chú Gấu minh họa SVG nhiều cảm xúc & tự động thay trang phục vui nhộn theo từng nhóm tuổi!
 
 import { getWorldId } from './worldScene.js';
+import { store } from '../services/storage.js';
+import { BEAR_ACCESSORIES } from '../data/wardrobe.js';
+
+function equippedSvgLayer() {
+  const eq = store.activeProfile?.equipped || {};
+  const ids = [eq.neck, eq.face, eq.hat].filter(Boolean);
+  if (!ids.length) return { hasCustomHat: false, hasCustomNeck: false, svg: '' };
+  const map = new Map(BEAR_ACCESSORIES.map((a) => [a.id, a]));
+  const svg = ids.map((id) => map.get(id)?.svg || '').join('');
+  return { hasCustomHat: Boolean(eq.hat), hasCustomNeck: Boolean(eq.neck), svg };
+}
 
 function costumeForWorld(world) {
   switch (world) {
@@ -96,6 +107,10 @@ export function renderBear(mood = 'happy', size = 'md', worldOverride = null) {
     extras = '<text x="114" y="28" font-size="18" font-weight="800" fill="#ffd24a">Zzz</text>';
   }
 
+  const eqLayer = equippedSvgLayer();
+  // Nếu bé đã tự đội phụ kiện từ Tủ đồ của Gấu, ưu tiên hiển thị phụ kiện bé chọn
+  const worldCostume = eqLayer.hasCustomHat || eqLayer.hasCustomNeck ? '' : costumeForWorld(world);
+
   return `
     <svg class="${sizeClass}" data-bear="1" viewBox="0 0 150 150" role="img" aria-label="Chú gấu thân thiện">
       <circle cx="38" cy="38" r="21" fill="#b9783f"/>
@@ -109,7 +124,8 @@ export function renderBear(mood = 'happy', size = 'md', worldOverride = null) {
       <ellipse cx="75" cy="87" rx="8.5" ry="6.2" fill="#3a2a1e"/>
       <ellipse cx="73" cy="85" rx="2.2" ry="1.4" fill="#fff" opacity="0.65"/>
       ${mouth}
-      ${costumeForWorld(world)}
+      ${worldCostume}
+      ${eqLayer.svg}
       ${extras}
     </svg>
   `;

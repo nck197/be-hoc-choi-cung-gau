@@ -186,8 +186,8 @@ export const AGES = [
     emoji: '🍼',
     title: '1–2 tuổi',
     titleEn: 'Ages 1–2',
-    subtitle: '6 chủ đề: Động vật, Hoa quả, Xe cộ, Màu sắc, Loài hoa, Đồ dùng',
-    subtitleEn: '6 topics: Animals, Fruits, Vehicles, Colors, Flowers & Items',
+    subtitle: '8 chủ đề: Động vật, Hoa quả, Xe cộ, Màu sắc, Loài hoa, Đồ dùng, Cơ thể, Gia đình',
+    subtitleEn: '8 topics: Animals, Fruits, Vehicles, Colors, Flowers, Items, Body & Family',
     color: '#ff6b81',
     games: ['animalExplore', 'animalFind', 'animalSound']
   },
@@ -196,8 +196,8 @@ export const AGES = [
     emoji: '🧸',
     title: '2–3 tuổi',
     titleEn: 'Ages 2–3',
-    subtitle: '6 chủ đề: Bảng chữ cái, Chữ số, Động vật, Hoa quả, ABC, Đồ dùng',
-    subtitleEn: '6 topics: Vietnamese ABC, Numbers, Animals, Fruits, ABC & Items',
+    subtitle: '8 chủ đề: Chữ Việt (+ Tập tô), Chữ số, Động vật, Hoa quả, ABC, Đồ dùng, Cơ thể, Gia đình',
+    subtitleEn: '8 topics: VI ABC (+ Tracing), Numbers, Animals, Fruits, ABC, Items, Body & Family',
     color: '#ff9f43',
     games: ['learnVi', 'learn', 'find', 'picnic']
   },
@@ -206,8 +206,8 @@ export const AGES = [
     emoji: '🎈',
     title: '3–4 tuổi',
     titleEn: 'Ages 3–4',
-    subtitle: '6 chủ đề: Hình học, Màu sắc, Đếm số, Chữ Việt, Loài hoa, Trí nhớ',
-    subtitleEn: '6 topics: Shapes, Colors, Counting, Vietnamese, Flowers & Memory',
+    subtitle: '6 chủ đề: Hình học, Màu sắc, Đếm & Tô số, Tô chữ Việt, Loài hoa, Trí nhớ',
+    subtitleEn: '6 topics: Shapes, Colors, Counting & Tracing, Vietnamese, Flowers & Memory',
     color: '#ee5253',
     games: ['findVi', 'count', 'color', 'shape', 'memory1']
   },
@@ -216,8 +216,8 @@ export const AGES = [
     emoji: '🎒',
     title: '5–6 tuổi',
     titleEn: 'Ages 5–6',
-    subtitle: 'Ghép vần, dấu thanh, ghép chữ Anh, cộng trừ 10',
-    subtitleEn: 'Syllables, tones, English spelling, +/- to 10 & memory',
+    subtitle: '7 chủ đề: Ghép vần, 6 Dấu thanh, Toán +/- 10, Ghép chữ Anh, Tập tô chữ & số, Trí nhớ',
+    subtitleEn: '7 topics: Phonics, Tones, Math 10, Spelling, Tracing, Words & Memory',
     color: '#10ac84',
     games: ['ghepVan', 'dauThanh', 'spell', 'wordpic', 'add10', 'memory2']
   },

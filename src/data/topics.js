@@ -80,11 +80,31 @@ export const SHAPES_DECK = SHAPES.map((s) => ({
   art: s.svg.replace('class="shape-svg"', 'class="animal-svg"')
 }));
 
+export const BODY_DECK = [
+  { id: 'eye', bg: '#e0f2fe', vi: 'đôi mắt', en: 'eyes', labelVi: 'Đôi mắt', labelEn: 'Eyes', art: ITEM_ART_SVGS.eye },
+  { id: 'nose', bg: '#ffedd5', vi: 'cái mũi', en: 'nose', labelVi: 'Cái mũi', labelEn: 'Nose', art: ITEM_ART_SVGS.nose },
+  { id: 'mouth', bg: '#ffe4e6', vi: 'cái miệng', en: 'mouth', labelVi: 'Cái miệng', labelEn: 'Mouth', art: ITEM_ART_SVGS.mouth },
+  { id: 'ear', bg: '#fef3c7', vi: 'đôi tai', en: 'ears', labelVi: 'Đôi tai', labelEn: 'Ears', art: ITEM_ART_SVGS.ear },
+  { id: 'hand', bg: '#fef9c3', vi: 'bàn tay', en: 'hand', labelVi: 'Bàn tay', labelEn: 'Hand', art: ITEM_ART_SVGS.hand },
+  { id: 'foot', bg: '#dcfce7', vi: 'bàn chân', en: 'foot', labelVi: 'Bàn chân', labelEn: 'Foot', art: ITEM_ART_SVGS.foot }
+];
+
+export const FAMILY_DECK = [
+  { id: 'grandpa', bg: '#f1f5f9', vi: 'ông nội', en: 'grandpa', labelVi: 'Ông', labelEn: 'Grandpa', art: ITEM_ART_SVGS.grandpa },
+  { id: 'grandma', bg: '#f3e8ff', vi: 'bà nội', en: 'grandma', labelVi: 'Bà', labelEn: 'Grandma', art: ITEM_ART_SVGS.grandma },
+  { id: 'dad', bg: '#dbeafe', vi: 'bố', en: 'dad', labelVi: 'Bố', labelEn: 'Dad', art: ITEM_ART_SVGS.dad },
+  { id: 'mom', bg: '#fce7f3', vi: 'mẹ', en: 'mom', labelVi: 'Mẹ', labelEn: 'Mom', art: ITEM_ART_SVGS.mom },
+  { id: 'brother', bg: '#d1fae5', vi: 'anh trai', en: 'brother', labelVi: 'Anh trai', labelEn: 'Brother', art: ITEM_ART_SVGS.brother },
+  { id: 'baby', bg: '#e0f2fe', vi: 'em bé', en: 'baby', labelVi: 'Em bé', labelEn: 'Baby', art: ITEM_ART_SVGS.baby }
+];
+
 export const TOPIC_DECKS = {
   fruits: FRUITS_DECK,
   vehicles: VEHICLES_DECK,
   flowers: FLOWERS_DECK,
   items: ITEMS_DECK,
+  body: BODY_DECK,
+  family: FAMILY_DECK,
   numbers: NUMBERS_DECK,
   colors: COLORS_DECK,
   shapes: SHAPES_DECK
@@ -174,10 +194,36 @@ export const AGE_TOPICS = {
         { key: 'deck_items_learn', labelVi: '🔊 Đọc theo', labelEn: '🔊 Listen' },
         { key: 'deck_items_quiz', labelVi: '🎮 Tìm đồ vật', labelEn: '🎮 Find Item' }
       ]
+    },
+    {
+      id: 't0_body',
+      titleVi: 'Cơ thể bé',
+      titleEn: 'My Body',
+      icon: 'body',
+      bg: '#fefce8',
+      border: '#eab308',
+      pill: '#eab308',
+      activities: [
+        { key: 'deck_body_learn', labelVi: '🔊 Đọc theo', labelEn: '🔊 Listen' },
+        { key: 'deck_body_quiz', labelVi: '🎮 Tìm bộ phận', labelEn: '🎮 Find Part' }
+      ]
+    },
+    {
+      id: 't0_family',
+      titleVi: 'Gia đình',
+      titleEn: 'My Family',
+      icon: 'family',
+      bg: '#fff1f2',
+      border: '#f43f5e',
+      pill: '#f43f5e',
+      activities: [
+        { key: 'deck_family_learn', labelVi: '🔊 Đọc theo', labelEn: '🔊 Listen' },
+        { key: 'deck_family_quiz', labelVi: '🎮 Tìm người thân', labelEn: '🎮 Find Family' }
+      ]
     }
   ],
 
-  // 2–3 tuổi: Bảng chữ cái, Chữ số, Hoa quả, Động vật, Đồ dùng, ABC
+  // 2–3 tuổi: Bảng chữ cái (+ Tập tô), Chữ số (+ Tập tô), Động vật, Hoa quả, ABC (+ Tập tô), Đồ dùng, Cơ thể, Gia đình
   1: [
     {
       id: 't1_alphabetVi',
@@ -189,6 +235,7 @@ export const AGE_TOPICS = {
       pill: '#f43f5e',
       activities: [
         { key: 'learnVi', labelVi: '🔊 Đọc 29 chữ', labelEn: '🔊 29 Letters' },
+        { key: 'traceVi', labelVi: '✍️ Tập tô chữ', labelEn: '✍️ Trace' },
         { key: 'findVi', labelVi: '🔎 Tìm chữ Việt', labelEn: '🔎 Find Letter' }
       ]
     },
@@ -202,6 +249,7 @@ export const AGE_TOPICS = {
       pill: '#f59e0b',
       activities: [
         { key: 'deck_numbers_learn', labelVi: '🔊 Đọc số 0–10', labelEn: '🔊 Learn 0–10' },
+        { key: 'traceNum', labelVi: '✍️ Tập tô số', labelEn: '✍️ Trace 0–9' },
         { key: 'count', labelVi: '🔢 Đếm số', labelEn: '🔢 Count' }
       ]
     },
@@ -242,6 +290,7 @@ export const AGE_TOPICS = {
       pill: '#6366f1',
       activities: [
         { key: 'learn', labelVi: '🔊 Đọc A–Z', labelEn: '🔊 Learn A–Z' },
+        { key: 'traceEn', labelVi: '✍️ Tập tô ABC', labelEn: '✍️ Trace ABC' },
         { key: 'find', labelVi: '🔍 Tìm chữ ABC', labelEn: '🔍 Find ABC' }
       ]
     },
@@ -257,10 +306,36 @@ export const AGE_TOPICS = {
         { key: 'deck_items_learn', labelVi: '🔊 Đọc theo', labelEn: '🔊 Listen' },
         { key: 'deck_items_quiz', labelVi: '🎮 Tìm đồ vật', labelEn: '🎮 Find Item' }
       ]
+    },
+    {
+      id: 't1_body',
+      titleVi: 'Cơ thể bé',
+      titleEn: 'My Body',
+      icon: 'body',
+      bg: '#f0f9ff',
+      border: '#0ea5e9',
+      pill: '#0ea5e9',
+      activities: [
+        { key: 'deck_body_learn', labelVi: '🔊 Đọc theo', labelEn: '🔊 Listen' },
+        { key: 'deck_body_quiz', labelVi: '🎮 Tìm bộ phận', labelEn: '🎮 Find Part' }
+      ]
+    },
+    {
+      id: 't1_family',
+      titleVi: 'Gia đình',
+      titleEn: 'My Family',
+      icon: 'family',
+      bg: '#fdf2f8',
+      border: '#ec4899',
+      pill: '#ec4899',
+      activities: [
+        { key: 'deck_family_learn', labelVi: '🔊 Đọc theo', labelEn: '🔊 Listen' },
+        { key: 'deck_family_quiz', labelVi: '🎮 Tìm người thân', labelEn: '🎮 Find Family' }
+      ]
     }
   ],
 
-  // 3–4 tuổi: Hình học, Màu sắc, Chữ số, Bảng chữ cái, Loài hoa, Trí nhớ
+  // 3–4 tuổi: Hình học, Màu sắc, Đếm & Tô số, Chữ cái Việt (+ Tập tô), Loài hoa, Trí nhớ
   2: [
     {
       id: 't2_shapes',
@@ -290,14 +365,15 @@ export const AGE_TOPICS = {
     },
     {
       id: 't2_numbers',
-      titleVi: 'Đếm số',
-      titleEn: 'Counting',
+      titleVi: 'Chữ số',
+      titleEn: 'Numbers',
       icon: 'numbers',
       bg: '#fefce8',
       border: '#f59e0b',
       pill: '#f59e0b',
       activities: [
         { key: 'count', labelVi: '🔢 Đếm số', labelEn: '🔢 Count 1–10' },
+        { key: 'traceNum', labelVi: '✍️ Tập tô số', labelEn: '✍️ Trace 0–9' },
         { key: 'deck_numbers_learn', labelVi: '🔊 Đọc số 0–10', labelEn: '🔊 Learn 0–10' }
       ]
     },
@@ -310,6 +386,7 @@ export const AGE_TOPICS = {
       border: '#f43f5e',
       pill: '#f43f5e',
       activities: [
+        { key: 'traceVi', labelVi: '✍️ Tập tô chữ', labelEn: '✍️ Trace' },
         { key: 'findVi', labelVi: '🔎 Tìm chữ khó', labelEn: '🔎 Find Letters' },
         { key: 'learnVi', labelVi: '🔊 Ôn 29 chữ', labelEn: '🔊 Review ABC' }
       ]
@@ -402,6 +479,20 @@ export const AGE_TOPICS = {
       border: '#8b5cf6',
       pill: '#8b5cf6',
       activities: [{ key: 'memory2', labelVi: '🧠 Lật thẻ', labelEn: '🧠 Super Match' }]
+    },
+    {
+      id: 't3_trace',
+      titleVi: 'Tập tô chữ & số',
+      titleEn: 'Trace Letters & 0–9',
+      icon: 'trace',
+      bg: '#f0fdfa',
+      border: '#14b8a6',
+      pill: '#14b8a6',
+      activities: [
+        { key: 'traceVi', labelVi: '✍️ Tập tô 29 chữ', labelEn: '✍️ Trace VI' },
+        { key: 'traceNum', labelVi: '✍️ Tập tô 0–9', labelEn: '✍️ Trace 0–9' },
+        { key: 'traceEn', labelVi: '✍️ Tập tô ABC', labelEn: '✍️ Trace ABC' }
+      ]
     }
   ],
 

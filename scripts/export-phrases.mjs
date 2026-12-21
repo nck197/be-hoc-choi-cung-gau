@@ -40,8 +40,8 @@ for (const a of ANIMALS) {
   add('en', a.whoEn, true);
 }
 
-// 0b. 100% các chủ đề Đọc theo & Tìm hình mới (Hoa quả, Phương tiện, Loài hoa, Đồ dùng, Chữ số, Màu sắc, Hình học)
-const QUIZ_DECK_KEYS = new Set(['fruits', 'vehicles', 'flowers', 'items']);
+// 0b. 100% các chủ đề Đọc theo & Tìm hình mới (Hoa quả, Phương tiện, Loài hoa, Đồ dùng, Cơ thể bé, Gia đình, Chữ số, Màu sắc, Hình học)
+const QUIZ_DECK_KEYS = new Set(['fruits', 'vehicles', 'flowers', 'items', 'body', 'family']);
 for (const [deckKey, deck] of Object.entries(TOPIC_DECKS)) {
   for (const item of deck) {
     add('vi', item.vi);
