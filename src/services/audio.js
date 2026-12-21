@@ -10,14 +10,14 @@ import { store } from './storage.js';
 
 const isNative = Capacitor.isNativePlatform();
 
-// Cấu hình tốc độ & khoảng nghỉ thực tế theo khả năng nghe của từng nhóm tuổi (1–11 tuổi)
+// Cấu hình tốc độ & khoảng nghỉ thực tế theo từng nhóm tuổi (giữ mp3Rate >= 0.90 vì file gốc đã thu chậm -14%..-16%, tránh hoàn toàn tiếng rè/vấp)
 const AGE_SPEED_PROFILES = {
-  0: { mp3Rate: 0.74, ttsRate: 0.64, pauseMs: 540, nextDelayMs: 750, labelVi: 'Siêu chậm êm (1–2 tuổi)', labelEn: 'Extra slow (Ages 1–2)' },
-  1: { mp3Rate: 0.78, ttsRate: 0.68, pauseMs: 480, nextDelayMs: 650, labelVi: 'Rất chậm (2–3 tuổi)', labelEn: 'Very slow (Ages 2–3)' },
-  2: { mp3Rate: 0.83, ttsRate: 0.74, pauseMs: 400, nextDelayMs: 520, labelVi: 'Chậm rõ (3–4 tuổi)', labelEn: 'Slow & clear (Ages 3–4)' },
-  3: { mp3Rate: 0.88, ttsRate: 0.80, pauseMs: 340, nextDelayMs: 420, labelVi: 'Chậm vừa (5–6 tuổi)', labelEn: 'Gentle (Ages 5–6)' },
-  4: { mp3Rate: 0.94, ttsRate: 0.88, pauseMs: 240, nextDelayMs: 300, labelVi: 'Vừa phải (7–8 tuổi)', labelEn: 'Moderate (Ages 7–8)' },
-  5: { mp3Rate: 1.00, ttsRate: 0.95, pauseMs: 180, nextDelayMs: 220, labelVi: 'Tự nhiên (9–11 tuổi)', labelEn: 'Natural (Ages 9–11)' }
+  0: { mp3Rate: 0.90, ttsRate: 0.68, pauseMs: 520, nextDelayMs: 760, labelVi: 'Chậm êm dịu (1–2 tuổi)', labelEn: 'Gentle & slow (Ages 1–2)' },
+  1: { mp3Rate: 0.92, ttsRate: 0.72, pauseMs: 460, nextDelayMs: 620, labelVi: 'Chậm rõ (2–3 tuổi)', labelEn: 'Slow & clear (Ages 2–3)' },
+  2: { mp3Rate: 0.95, ttsRate: 0.78, pauseMs: 380, nextDelayMs: 500, labelVi: 'Vừa chậm (3–4 tuổi)', labelEn: 'Easy pace (Ages 3–4)' },
+  3: { mp3Rate: 0.97, ttsRate: 0.84, pauseMs: 320, nextDelayMs: 400, labelVi: 'Chậm vừa (5–6 tuổi)', labelEn: 'Balanced (Ages 5–6)' },
+  4: { mp3Rate: 1.00, ttsRate: 0.90, pauseMs: 240, nextDelayMs: 300, labelVi: 'Vừa phải (7–8 tuổi)', labelEn: 'Moderate (Ages 7–8)' },
+  5: { mp3Rate: 1.04, ttsRate: 0.96, pauseMs: 180, nextDelayMs: 220, labelVi: 'Tự nhiên (9–11 tuổi)', labelEn: 'Natural (Ages 9–11)' }
 };
 
 let currentAgeId = null;
@@ -35,7 +35,7 @@ export function setActiveAge(ageId) {
 export function getSpeedProfile() {
   const mode = store.settings.speechSpeedMode || 'auto';
   if (mode === 'very_slow') {
-    return { mp3Rate: 0.75, ttsRate: 0.65, pauseMs: 520, nextDelayMs: 680, labelVi: 'Rất chậm', labelEn: 'Very slow' };
+    return { mp3Rate: 0.86, ttsRate: 0.66, pauseMs: 540, nextDelayMs: 720, labelVi: 'Rất chậm', labelEn: 'Very slow' };
   }
   if (mode === 'normal') {
     return { mp3Rate: 0.98, ttsRate: 0.90, pauseMs: 220, nextDelayMs: 260, labelVi: 'Vừa', labelEn: 'Normal' };
@@ -119,6 +119,88 @@ export function sfx(kind) {
     [523, 659, 784, 659, 784, 1047, 988, 1047, 1319].forEach((f, i) =>
       tone(f, i * 0.095, 0.24, 'triangle', 0.12)
     );
+  }
+}
+
+// Hiệu ứng âm thanh mô phỏng vui nhộn riêng cho từng con vật (1–2 tuổi)
+function glide(f1, f2, delay, dur, type = 'sine', vol = 0.13) {
+  if (!store.settings.sfx) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const s = ctx.currentTime + delay;
+    osc.type = type;
+    osc.frequency.setValueAtTime(f1, s);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), s + dur);
+    gain.gain.setValueAtTime(0.0001, s);
+    gain.gain.linearRampToValueAtTime(vol, s + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, s + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(s);
+    osc.stop(s + dur + 0.03);
+  } catch {
+    // Bỏ qua
+  }
+}
+
+export function animalSfx(id) {
+  if (!store.settings.sfx) return;
+  switch (id) {
+    case 'dog':
+      glide(360, 220, 0, 0.11, 'triangle', 0.14);
+      glide(400, 240, 0.15, 0.12, 'triangle', 0.14);
+      break;
+    case 'cat':
+      glide(580, 860, 0, 0.16, 'sine', 0.13);
+      glide(860, 520, 0.16, 0.22, 'sine', 0.12);
+      break;
+    case 'duck':
+      glide(520, 390, 0, 0.09, 'sawtooth', 0.07);
+      glide(540, 380, 0.13, 0.09, 'sawtooth', 0.07);
+      break;
+    case 'chicken':
+      tone(587, 0, 0.09, 'triangle', 0.12);
+      tone(784, 0.1, 0.09, 'triangle', 0.12);
+      glide(988, 740, 0.2, 0.22, 'triangle', 0.13);
+      break;
+    case 'cow':
+      glide(175, 225, 0, 0.18, 'sawtooth', 0.07);
+      glide(225, 145, 0.18, 0.28, 'sawtooth', 0.06);
+      break;
+    case 'pig':
+      glide(240, 340, 0, 0.09, 'triangle', 0.14);
+      glide(250, 360, 0.13, 0.09, 'triangle', 0.14);
+      break;
+    case 'frog':
+      glide(220, 520, 0, 0.12, 'triangle', 0.13);
+      glide(240, 560, 0.16, 0.13, 'triangle', 0.13);
+      break;
+    case 'sheep':
+      glide(390, 440, 0, 0.1, 'triangle', 0.12);
+      glide(440, 370, 0.11, 0.1, 'triangle', 0.12);
+      glide(420, 350, 0.22, 0.12, 'triangle', 0.11);
+      break;
+    case 'lion':
+      glide(210, 110, 0, 0.34, 'sawtooth', 0.08);
+      break;
+    case 'elephant':
+      glide(320, 680, 0, 0.24, 'triangle', 0.14);
+      glide(680, 520, 0.24, 0.16, 'triangle', 0.11);
+      break;
+    case 'monkey':
+      glide(520, 880, 0, 0.1, 'sine', 0.13);
+      glide(560, 960, 0.13, 0.11, 'sine', 0.13);
+      break;
+    case 'fish':
+      glide(340, 760, 0, 0.08, 'sine', 0.12);
+      glide(420, 880, 0.1, 0.08, 'sine', 0.12);
+      glide(500, 1020, 0.2, 0.09, 'sine', 0.12);
+      break;
+    default:
+      sfx('pop');
   }
 }
 

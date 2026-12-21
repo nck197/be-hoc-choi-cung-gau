@@ -887,26 +887,44 @@ button:focus-visible {
 }
 
 .pick.giant {
-  flex: 1 1 44%;
-  max-width: 240px;
-  font-size: clamp(78px, 22vw, 118px);
-  border-radius: 34px;
+  flex: 1 1 46%;
+  max-width: 310px;
+  min-height: 205px;
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: 36px;
 }
 
-/* Màn hình Khám phá 12 con vật cho bé 1–2 tuổi */
+.giant-animal-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.giant-animal-wrap .animal-svg {
+  width: clamp(135px, 34vw, 210px);
+  height: clamp(135px, 34vw, 210px);
+  filter: drop-shadow(0 6px 0 rgba(58, 42, 30, 0.14));
+}
+
+/* Màn hình Khám phá 12 con vật KHỔNG LỒ cho bé 1–2 tuổi */
 .animal-explore {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   width: 100%;
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto;
 }
 
 .animal-stage-card {
-  border: 0;
-  padding: 14px 18px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  padding: 16px 20px;
   color: #3a2a1e;
 }
 
@@ -914,35 +932,42 @@ button:focus-visible {
   color: #5c4635;
 }
 
-.an-stage-emo {
-  font-size: clamp(76px, 20vw, 108px);
-  line-height: 1.05;
+.an-stage-art {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.an-stage-art .animal-svg {
+  width: clamp(165px, 44vw, 225px);
+  height: clamp(165px, 44vw, 225px);
+  filter: drop-shadow(0 8px 0 rgba(58, 42, 30, 0.14));
 }
 
 .animal-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
   width: 100%;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 680px) {
   .animal-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .animal-tile {
-  border: 3px solid transparent;
-  border-radius: 22px;
-  padding: 10px 6px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  box-shadow: 0 5px 0 var(--shadow);
+  gap: 6px;
+  box-shadow: 0 6px 0 var(--shadow);
   color: #3a2a1e;
-  transition: transform 0.12s ease;
+  transition: transform 0.14s cubic-bezier(.34, 1.56, .64, 1);
 }
 
 .animal-tile.active {
@@ -954,14 +979,15 @@ button:focus-visible {
   transform: translateY(3px);
 }
 
-.an-emo {
-  font-size: clamp(44px, 11vw, 60px);
-  line-height: 1.05;
+.an-art-sm .animal-svg {
+  width: clamp(92px, 24vw, 128px);
+  height: clamp(92px, 24vw, 128px);
+  filter: drop-shadow(0 4px 0 rgba(58, 42, 30, 0.12));
 }
 
 .an-lbl {
   font-weight: 800;
-  font-size: clamp(14px, 3.6vw, 17px);
+  font-size: clamp(17px, 4.4vw, 21px);
 }
 
 .sound-bubble {

@@ -1,2557 +1,3068 @@
 [
   {
     "lang": "vi",
-    "text": "Con chó... Gâu gâu gâu!",
-    "key": "vi|con chó... gâu gâu gâu"
+    "text": "Ồ! Đây là bạn Chó con! Gâu, gâu, gâu!",
+    "key": "vi|ồ! đây là bạn chó con! gâu, gâu, gâu",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con chó đâu nhỉ?... Gâu gâu!",
-    "key": "vi|con chó đâu nhỉ?... gâu gâu"
+    "text": "Bạn Chó con ở đâu nhỉ? Gâu, gâu!",
+    "key": "vi|bạn chó con ở đâu nhỉ? gâu, gâu",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Gâu gâu gâu!... Con nào kêu gâu gâu nhỉ?",
-    "key": "vi|gâu gâu gâu!... con nào kêu gâu gâu nhỉ?"
+    "text": "Gâu, gâu, gâu! Bạn nào kêu gâu gâu thế nhỉ?",
+    "key": "vi|gâu, gâu, gâu! bạn nào kêu gâu gâu thế nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Dog... Woof woof!",
-    "key": "en|dog... woof woof"
+    "text": "Look! A friendly puppy dog! Woof, woof, woof!",
+    "key": "en|look! a friendly puppy dog! woof, woof, woof",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the dog?... Woof woof!",
-    "key": "en|where is the dog?... woof woof"
+    "text": "Where is the puppy dog? Woof, woof!",
+    "key": "en|where is the puppy dog? woof, woof",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Woof woof!... Who says woof woof?",
-    "key": "en|woof woof!... who says woof woof?"
+    "text": "Woof, woof! Who says woof, woof?",
+    "key": "en|woof, woof! who says woof, woof?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con mèo... Meo meo!",
-    "key": "vi|con mèo... meo meo"
+    "text": "A! Bạn Mèo con dễ thương quá! Meo, meo, meo!",
+    "key": "vi|a! bạn mèo con dễ thương quá! meo, meo, meo",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con mèo đâu nhỉ?... Meo meo!",
-    "key": "vi|con mèo đâu nhỉ?... meo meo"
+    "text": "Bạn Mèo con ở đâu nhỉ? Meo, meo!",
+    "key": "vi|bạn mèo con ở đâu nhỉ? meo, meo",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Meo meo!... Con nào kêu meo meo nhỉ?",
-    "key": "vi|meo meo!... con nào kêu meo meo nhỉ?"
+    "text": "Meo, meo, meo! Bạn nào kêu meo meo thế nhỉ?",
+    "key": "vi|meo, meo, meo! bạn nào kêu meo meo thế nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Cat... Meow meow!",
-    "key": "en|cat... meow meow"
+    "text": "Aww! A cute little kitty cat! Meow, meow, meow!",
+    "key": "en|aww! a cute little kitty cat! meow, meow, meow",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the cat?... Meow meow!",
-    "key": "en|where is the cat?... meow meow"
+    "text": "Where is the kitty cat? Meow, meow!",
+    "key": "en|where is the kitty cat? meow, meow",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Meow meow!... Who says meow?",
-    "key": "en|meow meow!... who says meow?"
+    "text": "Meow, meow! Who says meow, meow?",
+    "key": "en|meow, meow! who says meow, meow?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con vịt... Cạp cạp cạp!",
-    "key": "vi|con vịt... cạp cạp cạp"
+    "text": "Bạn Vịt vàng đang bơi kìa! Cạp, cạp, cạp!",
+    "key": "vi|bạn vịt vàng đang bơi kìa! cạp, cạp, cạp",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con vịt đâu nhỉ?... Cạp cạp!",
-    "key": "vi|con vịt đâu nhỉ?... cạp cạp"
+    "text": "Bạn Vịt vàng ở đâu nhỉ? Cạp, cạp!",
+    "key": "vi|bạn vịt vàng ở đâu nhỉ? cạp, cạp",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Cạp cạp cạp!... Con nào kêu cạp cạp nhỉ?",
-    "key": "vi|cạp cạp cạp!... con nào kêu cạp cạp nhỉ?"
+    "text": "Cạp, cạp, cạp! Bạn nào kêu cạp cạp thế nhỉ?",
+    "key": "vi|cạp, cạp, cạp! bạn nào kêu cạp cạp thế nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Duck... Quack quack!",
-    "key": "en|duck... quack quack"
+    "text": "Here comes a happy yellow duck! Quack, quack, quack!",
+    "key": "en|here comes a happy yellow duck! quack, quack, quack",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the duck?... Quack quack!",
-    "key": "en|where is the duck?... quack quack"
+    "text": "Where is the yellow duck? Quack, quack!",
+    "key": "en|where is the yellow duck? quack, quack",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Quack quack!... Who says quack quack?",
-    "key": "en|quack quack!... who says quack quack?"
+    "text": "Quack, quack! Who says quack, quack?",
+    "key": "en|quack, quack! who says quack, quack?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con gà... Ò ó o!",
-    "key": "vi|con gà... ò ó o"
+    "text": "Bạn Gà trống dậy sớm quá! Ò ó o, ò ó o!",
+    "key": "vi|bạn gà trống dậy sớm quá! ò ó o, ò ó o",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con gà đâu nhỉ?... Ò ó o!",
-    "key": "vi|con gà đâu nhỉ?... ò ó o"
+    "text": "Bạn Gà trống ở đâu nhỉ? Ò ó o!",
+    "key": "vi|bạn gà trống ở đâu nhỉ? ò ó o",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Ò ó o!... Con nào gáy ò ó o nhỉ?",
-    "key": "vi|ò ó o!... con nào gáy ò ó o nhỉ?"
+    "text": "Ò ó o! Bạn nào gáy ò ó o mỗi sáng nhỉ?",
+    "key": "vi|ò ó o! bạn nào gáy ò ó o mỗi sáng nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Chicken... Cluck cluck!",
-    "key": "en|chicken... cluck cluck"
+    "text": "Good morning, little rooster! Cock-a-doodle-doo!",
+    "key": "en|good morning, little rooster! cock-a-doodle-doo",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the chicken?... Cluck cluck!",
-    "key": "en|where is the chicken?... cluck cluck"
+    "text": "Where is the rooster? Cock-a-doodle-doo!",
+    "key": "en|where is the rooster? cock-a-doodle-doo",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Cluck cluck!... Who says cluck cluck?",
-    "key": "en|cluck cluck!... who says cluck cluck?"
+    "text": "Cock-a-doodle-doo! Who wakes us up?",
+    "key": "en|cock-a-doodle-doo! who wakes us up?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con bò... Ùm bò!",
-    "key": "vi|con bò... ùm bò"
+    "text": "Bạn Bò sữa đang ăn cỏ nè! Ùm bò, ùm bò!",
+    "key": "vi|bạn bò sữa đang ăn cỏ nè! ùm bò, ùm bò",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con bò đâu nhỉ?... Ùm bò!",
-    "key": "vi|con bò đâu nhỉ?... ùm bò"
+    "text": "Bạn Bò sữa ở đâu nhỉ? Ùm bò!",
+    "key": "vi|bạn bò sữa ở đâu nhỉ? ùm bò",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Ùm bò!... Con nào kêu ùm bò nhỉ?",
-    "key": "vi|ùm bò!... con nào kêu ùm bò nhỉ?"
+    "text": "Ùm bò, ùm bò! Bạn nào kêu ùm bò thế nhỉ?",
+    "key": "vi|ùm bò, ùm bò! bạn nào kêu ùm bò thế nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Cow... Moo moo!",
-    "key": "en|cow... moo moo"
+    "text": "Hello, sweet spotted cow! Moo, moo, moo!",
+    "key": "en|hello, sweet spotted cow! moo, moo, moo",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the cow?... Moo moo!",
-    "key": "en|where is the cow?... moo moo"
+    "text": "Where is the spotted cow? Moo, moo!",
+    "key": "en|where is the spotted cow? moo, moo",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Moo moo!... Who says moo moo?",
-    "key": "en|moo moo!... who says moo moo?"
+    "text": "Moo, moo! Who says moo, moo?",
+    "key": "en|moo, moo! who says moo, moo?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con heo... Ụt ịt ụt ịt!",
-    "key": "vi|con heo... ụt ịt ụt ịt"
+    "text": "Bạn Heo hồng mũm mĩm quá! Ụt ịt, ụt ịt!",
+    "key": "vi|bạn heo hồng mũm mĩm quá! ụt ịt, ụt ịt",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con heo đâu nhỉ?... Ụt ịt!",
-    "key": "vi|con heo đâu nhỉ?... ụt ịt"
+    "text": "Bạn Heo hồng ở đâu nhỉ? Ụt ịt!",
+    "key": "vi|bạn heo hồng ở đâu nhỉ? ụt ịt",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Ụt ịt ụt ịt!... Con nào kêu ụt ịt nhỉ?",
-    "key": "vi|ụt ịt ụt ịt!... con nào kêu ụt ịt nhỉ?"
+    "text": "Ụt ịt, ụt ịt! Bạn nào kêu ụt ịt thế nhỉ?",
+    "key": "vi|ụt ịt, ụt ịt! bạn nào kêu ụt ịt thế nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Pig... Oink oink!",
-    "key": "en|pig... oink oink"
+    "text": "Look at the chubby pink piggy! Oink, oink, oink!",
+    "key": "en|look at the chubby pink piggy! oink, oink, oink",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the pig?... Oink oink!",
-    "key": "en|where is the pig?... oink oink"
+    "text": "Where is the pink piggy? Oink, oink!",
+    "key": "en|where is the pink piggy? oink, oink",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Oink oink!... Who says oink oink?",
-    "key": "en|oink oink!... who says oink oink?"
+    "text": "Oink, oink! Who says oink, oink?",
+    "key": "en|oink, oink! who says oink, oink?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con ếch... Ộp ộp!",
-    "key": "vi|con ếch... ộp ộp"
+    "text": "Bạn Ếch xanh nhảy cao chưa kìa! Ộp ộp, ộp ộp!",
+    "key": "vi|bạn ếch xanh nhảy cao chưa kìa! ộp ộp, ộp ộp",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con ếch đâu nhỉ?... Ộp ộp!",
-    "key": "vi|con ếch đâu nhỉ?... ộp ộp"
+    "text": "Bạn Ếch xanh ở đâu nhỉ? Ộp ộp!",
+    "key": "vi|bạn ếch xanh ở đâu nhỉ? ộp ộp",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Ộp ộp!... Con nào kêu ộp ộp nhỉ?",
-    "key": "vi|ộp ộp!... con nào kêu ộp ộp nhỉ?"
+    "text": "Ộp ộp, ộp ộp! Bạn nào nhảy cao và kêu ộp ộp nhỉ?",
+    "key": "vi|ộp ộp, ộp ộp! bạn nào nhảy cao và kêu ộp ộp nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Frog... Ribbit ribbit!",
-    "key": "en|frog... ribbit ribbit"
+    "text": "Boing! Jump like a green frog! Ribbit, ribbit!",
+    "key": "en|boing! jump like a green frog! ribbit, ribbit",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the frog?... Ribbit ribbit!",
-    "key": "en|where is the frog?... ribbit ribbit"
+    "text": "Where is the green frog? Ribbit, ribbit!",
+    "key": "en|where is the green frog? ribbit, ribbit",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Ribbit ribbit!... Who says ribbit?",
-    "key": "en|ribbit ribbit!... who says ribbit?"
+    "text": "Ribbit, ribbit! Who loves to jump?",
+    "key": "en|ribbit, ribbit! who loves to jump?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con cừu... Be be!",
-    "key": "vi|con cừu... be be"
+    "text": "Bạn Cừu trắng lông mềm mịn quá! Be, be, be!",
+    "key": "vi|bạn cừu trắng lông mềm mịn quá! be, be, be",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con cừu đâu nhỉ?... Be be!",
-    "key": "vi|con cừu đâu nhỉ?... be be"
+    "text": "Bạn Cừu trắng ở đâu nhỉ? Be, be!",
+    "key": "vi|bạn cừu trắng ở đâu nhỉ? be, be",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Be be!... Con nào kêu be be nhỉ?",
-    "key": "vi|be be!... con nào kêu be be nhỉ?"
+    "text": "Be, be, be! Bạn nào có bộ lông trắng mịn kêu be be nhỉ?",
+    "key": "vi|be, be, be! bạn nào có bộ lông trắng mịn kêu be be nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Sheep... Baa baa!",
-    "key": "en|sheep... baa baa"
+    "text": "So fluffy! A soft white sheep! Baa, baa, baa!",
+    "key": "en|so fluffy! a soft white sheep! baa, baa, baa",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the sheep?... Baa baa!",
-    "key": "en|where is the sheep?... baa baa"
+    "text": "Where is the fluffy sheep? Baa, baa!",
+    "key": "en|where is the fluffy sheep? baa, baa",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Baa baa!... Who says baa baa?",
-    "key": "en|baa baa!... who says baa baa?"
+    "text": "Baa, baa! Who has soft fluffy wool?",
+    "key": "en|baa, baa! who has soft fluffy wool?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Sư tử... Gầm gừ!",
-    "key": "vi|sư tử... gầm gừ"
+    "text": "Ôi! Chú Sư tử dũng mãnh quá! Gầm gừ, gầm gừ!",
+    "key": "vi|ôi! chú sư tử dũng mãnh quá! gầm gừ, gầm gừ",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Sư tử đâu nhỉ?... Gầm gừ!",
-    "key": "vi|sư tử đâu nhỉ?... gầm gừ"
+    "text": "Chú Sư tử ở đâu nhỉ? Gầm gừ!",
+    "key": "vi|chú sư tử ở đâu nhỉ? gầm gừ",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Gầm gừ!... Con nào gầm to thế nhỉ?",
-    "key": "vi|gầm gừ!... con nào gầm to thế nhỉ?"
+    "text": "Gầm gừ! Bạn nào có bờm vàng oai phong thế nhỉ?",
+    "key": "vi|gầm gừ! bạn nào có bờm vàng oai phong thế nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Lion... Roar!",
-    "key": "en|lion... roar"
+    "text": "Whoa! A brave golden lion! Roar, roar!",
+    "key": "en|whoa! a brave golden lion! roar, roar",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the lion?... Roar!",
-    "key": "en|where is the lion?... roar"
+    "text": "Where is the golden lion? Roar!",
+    "key": "en|where is the golden lion? roar",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Roar!... Who goes roar?",
-    "key": "en|roar!... who goes roar?"
+    "text": "Roar! Who has a big golden mane?",
+    "key": "en|roar! who has a big golden mane?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con voi... Voi có cái vòi dài!",
-    "key": "vi|con voi... voi có cái vòi dài"
+    "text": "Chú Voi to lớn có cái vòi thật dài! Hú òa!",
+    "key": "vi|chú voi to lớn có cái vòi thật dài! hú òa",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con voi đâu nhỉ?",
-    "key": "vi|con voi đâu nhỉ?"
+    "text": "Chú Voi có vòi dài ở đâu nhỉ?",
+    "key": "vi|chú voi có vòi dài ở đâu nhỉ?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con nào to lớn và có cái vòi dài nhỉ?",
-    "key": "vi|con nào to lớn và có cái vòi dài nhỉ?"
+    "text": "Bạn nào to lớn và có cái vòi thật dài nhỉ?",
+    "key": "vi|bạn nào to lớn và có cái vòi thật dài nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Elephant... Big long trunk!",
-    "key": "en|elephant... big long trunk"
+    "text": "Big gentle elephant with a long trunk! Toot, toot!",
+    "key": "en|big gentle elephant with a long trunk! toot, toot",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the elephant?",
-    "key": "en|where is the elephant?"
+    "text": "Where is the big elephant?",
+    "key": "en|where is the big elephant?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Which animal has a big long trunk?",
-    "key": "en|which animal has a big long trunk?"
+    "text": "Who is huge and has a long trunk?",
+    "key": "en|who is huge and has a long trunk?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con khỉ... Khẹc khẹc!",
-    "key": "vi|con khỉ... khẹc khẹc"
+    "text": "Bạn Khỉ con tinh nghịch thích ăn chuối! Khẹc khẹc!",
+    "key": "vi|bạn khỉ con tinh nghịch thích ăn chuối! khẹc khẹc",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con khỉ đâu nhỉ?... Khẹc khẹc!",
-    "key": "vi|con khỉ đâu nhỉ?... khẹc khẹc"
+    "text": "Bạn Khỉ con thích ăn chuối ở đâu nhỉ?",
+    "key": "vi|bạn khỉ con thích ăn chuối ở đâu nhỉ?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Khẹc khẹc!... Con nào thích ăn chuối nhỉ?",
-    "key": "vi|khẹc khẹc!... con nào thích ăn chuối nhỉ?"
+    "text": "Khẹc khẹc! Bạn nào thích leo cây ăn chuối nhỉ?",
+    "key": "vi|khẹc khẹc! bạn nào thích leo cây ăn chuối nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Monkey... Ooh ooh aah!",
-    "key": "en|monkey... ooh ooh aah"
+    "text": "Silly little monkey loves bananas! Ooh ooh, aah aah!",
+    "key": "en|silly little monkey loves bananas! ooh ooh, aah aah",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the monkey?... Ooh ooh aah!",
-    "key": "en|where is the monkey?... ooh ooh aah"
+    "text": "Where is the silly monkey?",
+    "key": "en|where is the silly monkey?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Ooh ooh aah!... Who loves bananas?",
-    "key": "en|ooh ooh aah!... who loves bananas?"
+    "text": "Ooh ooh, aah aah! Who loves eating bananas?",
+    "key": "en|ooh ooh, aah aah! who loves eating bananas?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con cá... Bơi lội dưới nước!",
-    "key": "vi|con cá... bơi lội dưới nước"
+    "text": "Bạn Cá xinh đang bơi tung tăng dưới nước! Ùm bủm!",
+    "key": "vi|bạn cá xinh đang bơi tung tăng dưới nước! ùm bủm",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con cá đâu nhỉ?",
-    "key": "vi|con cá đâu nhỉ?"
+    "text": "Bạn Cá xinh đang bơi ở đâu nhỉ?",
+    "key": "vi|bạn cá xinh đang bơi ở đâu nhỉ?",
+    "expressive": true
   },
   {
     "lang": "vi",
-    "text": "Con nào bơi lội dưới nước nhỉ?",
-    "key": "vi|con nào bơi lội dưới nước nhỉ?"
+    "text": "Ùm bủm! Bạn nào bơi lội tung tăng dưới nước nhỉ?",
+    "key": "vi|ùm bủm! bạn nào bơi lội tung tăng dưới nước nhỉ?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Fish... Blub blub!",
-    "key": "en|fish... blub blub"
+    "text": "Look at the happy blue fish swimming! Blub, blub, blub!",
+    "key": "en|look at the happy blue fish swimming! blub, blub, blub",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Where is the fish?",
-    "key": "en|where is the fish?"
+    "text": "Where is the happy fish?",
+    "key": "en|where is the happy fish?",
+    "expressive": true
   },
   {
     "lang": "en",
-    "text": "Blub blub!... Who swims in the water?",
-    "key": "en|blub blub!... who swims in the water?"
+    "text": "Blub, blub! Who swims in the water?",
+    "key": "en|blub, blub! who swims in the water?",
+    "expressive": true
   },
   {
     "lang": "vi",
     "text": "Chữ A... cái áo!",
-    "key": "vi|chữ a... cái áo"
+    "key": "vi|chữ a... cái áo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ A",
-    "key": "vi|chữ a"
+    "key": "vi|chữ a",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ A đâu nhỉ?",
-    "key": "vi|chữ a đâu nhỉ?"
+    "key": "vi|chữ a đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Á... mặt trăng!",
-    "key": "vi|chữ á... mặt trăng"
+    "key": "vi|chữ á... mặt trăng",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Á",
-    "key": "vi|chữ á"
+    "key": "vi|chữ á",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Á đâu nhỉ?",
-    "key": "vi|chữ á đâu nhỉ?"
+    "key": "vi|chữ á đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ớ... con gấu!",
-    "key": "vi|chữ ớ... con gấu"
+    "key": "vi|chữ ớ... con gấu",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ớ",
-    "key": "vi|chữ ớ"
+    "key": "vi|chữ ớ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ớ đâu nhỉ?",
-    "key": "vi|chữ ớ đâu nhỉ?"
+    "key": "vi|chữ ớ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Bờ... quả bóng!",
-    "key": "vi|chữ bờ... quả bóng"
+    "key": "vi|chữ bờ... quả bóng",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Bờ",
-    "key": "vi|chữ bờ"
+    "key": "vi|chữ bờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Bờ đâu nhỉ?",
-    "key": "vi|chữ bờ đâu nhỉ?"
+    "key": "vi|chữ bờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Cờ... con cá!",
-    "key": "vi|chữ cờ... con cá"
+    "key": "vi|chữ cờ... con cá",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Cờ",
-    "key": "vi|chữ cờ"
+    "key": "vi|chữ cờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Cờ đâu nhỉ?",
-    "key": "vi|chữ cờ đâu nhỉ?"
+    "key": "vi|chữ cờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Dờ... con dê!",
-    "key": "vi|chữ dờ... con dê"
+    "key": "vi|chữ dờ... con dê",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Dờ",
-    "key": "vi|chữ dờ"
+    "key": "vi|chữ dờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Dờ đâu nhỉ?",
-    "key": "vi|chữ dờ đâu nhỉ?"
+    "key": "vi|chữ dờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Đờ... đồng hồ!",
-    "key": "vi|chữ đờ... đồng hồ"
+    "key": "vi|chữ đờ... đồng hồ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Đờ",
-    "key": "vi|chữ đờ"
+    "key": "vi|chữ đờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Đờ đâu nhỉ?",
-    "key": "vi|chữ đờ đâu nhỉ?"
+    "key": "vi|chữ đờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ E... em bé!",
-    "key": "vi|chữ e... em bé"
+    "key": "vi|chữ e... em bé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ E",
-    "key": "vi|chữ e"
+    "key": "vi|chữ e",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ E đâu nhỉ?",
-    "key": "vi|chữ e đâu nhỉ?"
+    "key": "vi|chữ e đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ê... con ếch!",
-    "key": "vi|chữ ê... con ếch"
+    "key": "vi|chữ ê... con ếch",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ê",
-    "key": "vi|chữ ê"
+    "key": "vi|chữ ê",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ê đâu nhỉ?",
-    "key": "vi|chữ ê đâu nhỉ?"
+    "key": "vi|chữ ê đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Gờ... con gà!",
-    "key": "vi|chữ gờ... con gà"
+    "key": "vi|chữ gờ... con gà",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Gờ",
-    "key": "vi|chữ gờ"
+    "key": "vi|chữ gờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Gờ đâu nhỉ?",
-    "key": "vi|chữ gờ đâu nhỉ?"
+    "key": "vi|chữ gờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Hờ... bông hoa!",
-    "key": "vi|chữ hờ... bông hoa"
+    "key": "vi|chữ hờ... bông hoa",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Hờ",
-    "key": "vi|chữ hờ"
+    "key": "vi|chữ hờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Hờ đâu nhỉ?",
-    "key": "vi|chữ hờ đâu nhỉ?"
+    "key": "vi|chữ hờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I ngắn... con vịt!",
-    "key": "vi|chữ i ngắn... con vịt"
+    "key": "vi|chữ i ngắn... con vịt",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I ngắn",
-    "key": "vi|chữ i ngắn"
+    "key": "vi|chữ i ngắn",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I ngắn đâu nhỉ?",
-    "key": "vi|chữ i ngắn đâu nhỉ?"
+    "key": "vi|chữ i ngắn đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ca... cái kéo!",
-    "key": "vi|chữ ca... cái kéo"
+    "key": "vi|chữ ca... cái kéo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ca",
-    "key": "vi|chữ ca"
+    "key": "vi|chữ ca",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ca đâu nhỉ?",
-    "key": "vi|chữ ca đâu nhỉ?"
+    "key": "vi|chữ ca đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Lờ... chiếc lá!",
-    "key": "vi|chữ lờ... chiếc lá"
+    "key": "vi|chữ lờ... chiếc lá",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Lờ",
-    "key": "vi|chữ lờ"
+    "key": "vi|chữ lờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Lờ đâu nhỉ?",
-    "key": "vi|chữ lờ đâu nhỉ?"
+    "key": "vi|chữ lờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Mờ... con mèo!",
-    "key": "vi|chữ mờ... con mèo"
+    "key": "vi|chữ mờ... con mèo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Mờ",
-    "key": "vi|chữ mờ"
+    "key": "vi|chữ mờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Mờ đâu nhỉ?",
-    "key": "vi|chữ mờ đâu nhỉ?"
+    "key": "vi|chữ mờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Nờ... cái nơ!",
-    "key": "vi|chữ nờ... cái nơ"
+    "key": "vi|chữ nờ... cái nơ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Nờ",
-    "key": "vi|chữ nờ"
+    "key": "vi|chữ nờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Nờ đâu nhỉ?",
-    "key": "vi|chữ nờ đâu nhỉ?"
+    "key": "vi|chữ nờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ O... con ong!",
-    "key": "vi|chữ o... con ong"
+    "key": "vi|chữ o... con ong",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ O",
-    "key": "vi|chữ o"
+    "key": "vi|chữ o",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ O đâu nhỉ?",
-    "key": "vi|chữ o đâu nhỉ?"
+    "key": "vi|chữ o đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ô... cái ô!",
-    "key": "vi|chữ ô... cái ô"
+    "key": "vi|chữ ô... cái ô",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ô",
-    "key": "vi|chữ ô"
+    "key": "vi|chữ ô",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ô đâu nhỉ?",
-    "key": "vi|chữ ô đâu nhỉ?"
+    "key": "vi|chữ ô đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ơ... quả bơ!",
-    "key": "vi|chữ ơ... quả bơ"
+    "key": "vi|chữ ơ... quả bơ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ơ",
-    "key": "vi|chữ ơ"
+    "key": "vi|chữ ơ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ơ đâu nhỉ?",
-    "key": "vi|chữ ơ đâu nhỉ?"
+    "key": "vi|chữ ơ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Pờ... đèn pin!",
-    "key": "vi|chữ pờ... đèn pin"
+    "key": "vi|chữ pờ... đèn pin",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Pờ",
-    "key": "vi|chữ pờ"
+    "key": "vi|chữ pờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Pờ đâu nhỉ?",
-    "key": "vi|chữ pờ đâu nhỉ?"
+    "key": "vi|chữ pờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Cu... hộp quà!",
-    "key": "vi|chữ cu... hộp quà"
+    "key": "vi|chữ cu... hộp quà",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Cu",
-    "key": "vi|chữ cu"
+    "key": "vi|chữ cu",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Cu đâu nhỉ?",
-    "key": "vi|chữ cu đâu nhỉ?"
+    "key": "vi|chữ cu đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Rờ... con rùa!",
-    "key": "vi|chữ rờ... con rùa"
+    "key": "vi|chữ rờ... con rùa",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Rờ",
-    "key": "vi|chữ rờ"
+    "key": "vi|chữ rờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Rờ đâu nhỉ?",
-    "key": "vi|chữ rờ đâu nhỉ?"
+    "key": "vi|chữ rờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Sờ... sư tử!",
-    "key": "vi|chữ sờ... sư tử"
+    "key": "vi|chữ sờ... sư tử",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Sờ",
-    "key": "vi|chữ sờ"
+    "key": "vi|chữ sờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Sờ đâu nhỉ?",
-    "key": "vi|chữ sờ đâu nhỉ?"
+    "key": "vi|chữ sờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Tờ... quả táo!",
-    "key": "vi|chữ tờ... quả táo"
+    "key": "vi|chữ tờ... quả táo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Tờ",
-    "key": "vi|chữ tờ"
+    "key": "vi|chữ tờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Tờ đâu nhỉ?",
-    "key": "vi|chữ tờ đâu nhỉ?"
+    "key": "vi|chữ tờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ U... quả đu đủ!",
-    "key": "vi|chữ u... quả đu đủ"
+    "key": "vi|chữ u... quả đu đủ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ U",
-    "key": "vi|chữ u"
+    "key": "vi|chữ u",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ U đâu nhỉ?",
-    "key": "vi|chữ u đâu nhỉ?"
+    "key": "vi|chữ u đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ư... con cừu!",
-    "key": "vi|chữ ư... con cừu"
+    "key": "vi|chữ ư... con cừu",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ư",
-    "key": "vi|chữ ư"
+    "key": "vi|chữ ư",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Ư đâu nhỉ?",
-    "key": "vi|chữ ư đâu nhỉ?"
+    "key": "vi|chữ ư đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Vờ... con voi!",
-    "key": "vi|chữ vờ... con voi"
+    "key": "vi|chữ vờ... con voi",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Vờ",
-    "key": "vi|chữ vờ"
+    "key": "vi|chữ vờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Vờ đâu nhỉ?",
-    "key": "vi|chữ vờ đâu nhỉ?"
+    "key": "vi|chữ vờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Xờ... xe đạp!",
-    "key": "vi|chữ xờ... xe đạp"
+    "key": "vi|chữ xờ... xe đạp",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Xờ",
-    "key": "vi|chữ xờ"
+    "key": "vi|chữ xờ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Xờ đâu nhỉ?",
-    "key": "vi|chữ xờ đâu nhỉ?"
+    "key": "vi|chữ xờ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I dài... y tá!",
-    "key": "vi|chữ i dài... y tá"
+    "key": "vi|chữ i dài... y tá",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I dài",
-    "key": "vi|chữ i dài"
+    "key": "vi|chữ i dài",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I dài đâu nhỉ?",
-    "key": "vi|chữ i dài đâu nhỉ?"
+    "key": "vi|chữ i dài đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con cá nhé!",
-    "key": "vi|ghép vần từ con cá nhé"
+    "key": "vi|ghép vần từ con cá nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Cờ... a... ca... sắc... cá! ... Con cá!",
-    "key": "vi|cờ... a... ca... sắc... cá! ... con cá"
+    "key": "vi|cờ... a... ca... sắc... cá! ... con cá",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con mèo nhé!",
-    "key": "vi|ghép vần từ con mèo nhé"
+    "key": "vi|ghép vần từ con mèo nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Mờ... eo... meo... huyền... mèo! ... Con mèo!",
-    "key": "vi|mờ... eo... meo... huyền... mèo! ... con mèo"
+    "key": "vi|mờ... eo... meo... huyền... mèo! ... con mèo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ ngôi nhà nhé!",
-    "key": "vi|ghép vần từ ngôi nhà nhé"
+    "key": "vi|ghép vần từ ngôi nhà nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Nhờ... a... nha... huyền... nhà! ... Ngôi nhà!",
-    "key": "vi|nhờ... a... nha... huyền... nhà! ... ngôi nhà"
+    "key": "vi|nhờ... a... nha... huyền... nhà! ... ngôi nhà",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con gà nhé!",
-    "key": "vi|ghép vần từ con gà nhé"
+    "key": "vi|ghép vần từ con gà nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Gờ... a... ga... huyền... gà! ... Con gà!",
-    "key": "vi|gờ... a... ga... huyền... gà! ... con gà"
+    "key": "vi|gờ... a... ga... huyền... gà! ... con gà",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con bò nhé!",
-    "key": "vi|ghép vần từ con bò nhé"
+    "key": "vi|ghép vần từ con bò nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Bờ... o... bo... huyền... bò! ... Con bò!",
-    "key": "vi|bờ... o... bo... huyền... bò! ... con bò"
+    "key": "vi|bờ... o... bo... huyền... bò! ... con bò",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con vịt nhé!",
-    "key": "vi|ghép vần từ con vịt nhé"
+    "key": "vi|ghép vần từ con vịt nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Vờ... ít... vít... nặng... vịt! ... Con vịt!",
-    "key": "vi|vờ... ít... vít... nặng... vịt! ... con vịt"
+    "key": "vi|vờ... ít... vít... nặng... vịt! ... con vịt",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ bông hoa nhé!",
-    "key": "vi|ghép vần từ bông hoa nhé"
+    "key": "vi|ghép vần từ bông hoa nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Hờ... oa... hoa! ... Bông hoa!",
-    "key": "vi|hờ... oa... hoa! ... bông hoa"
+    "key": "vi|hờ... oa... hoa! ... bông hoa",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con chó nhé!",
-    "key": "vi|ghép vần từ con chó nhé"
+    "key": "vi|ghép vần từ con chó nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chờ... o... cho... sắc... chó! ... Con chó!",
-    "key": "vi|chờ... o... cho... sắc... chó! ... con chó"
+    "key": "vi|chờ... o... cho... sắc... chó! ... con chó",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ quả táo nhé!",
-    "key": "vi|ghép vần từ quả táo nhé"
+    "key": "vi|ghép vần từ quả táo nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Tờ... ao... tao... sắc... táo! ... Quả táo!",
-    "key": "vi|tờ... ao... tao... sắc... táo! ... quả táo"
+    "key": "vi|tờ... ao... tao... sắc... táo! ... quả táo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ chiếc xe nhé!",
-    "key": "vi|ghép vần từ chiếc xe nhé"
+    "key": "vi|ghép vần từ chiếc xe nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Xờ... e... xe! ... Chiếc xe!",
-    "key": "vi|xờ... e... xe! ... chiếc xe"
+    "key": "vi|xờ... e... xe! ... chiếc xe",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con thỏ nhé!",
-    "key": "vi|ghép vần từ con thỏ nhé"
+    "key": "vi|ghép vần từ con thỏ nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Thờ... o... tho... hỏi... thỏ! ... Con thỏ!",
-    "key": "vi|thờ... o... tho... hỏi... thỏ! ... con thỏ"
+    "key": "vi|thờ... o... tho... hỏi... thỏ! ... con thỏ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con rùa nhé!",
-    "key": "vi|ghép vần từ con rùa nhé"
+    "key": "vi|ghép vần từ con rùa nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Rờ... ua... rua... huyền... rùa! ... Con rùa!",
-    "key": "vi|rờ... ua... rua... huyền... rùa! ... con rùa"
+    "key": "vi|rờ... ua... rua... huyền... rùa! ... con rùa",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con cua nhé!",
-    "key": "vi|ghép vần từ con cua nhé"
+    "key": "vi|ghép vần từ con cua nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Cờ... ua... cua! ... Con cua!",
-    "key": "vi|cờ... ua... cua! ... con cua"
+    "key": "vi|cờ... ua... cua! ... con cua",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ chiếc lá nhé!",
-    "key": "vi|ghép vần từ chiếc lá nhé"
+    "key": "vi|ghép vần từ chiếc lá nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Lờ... a... la... sắc... lá! ... Chiếc lá!",
-    "key": "vi|lờ... a... la... sắc... lá! ... chiếc lá"
+    "key": "vi|lờ... a... la... sắc... lá! ... chiếc lá",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ con ngựa nhé!",
-    "key": "vi|ghép vần từ con ngựa nhé"
+    "key": "vi|ghép vần từ con ngựa nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ngờ... ưa... ngưa... nặng... ngựa! ... Con ngựa!",
-    "key": "vi|ngờ... ưa... ngưa... nặng... ngựa! ... con ngựa"
+    "key": "vi|ngờ... ưa... ngưa... nặng... ngựa! ... con ngựa",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép vần từ cái nơ nhé!",
-    "key": "vi|ghép vần từ cái nơ nhé"
+    "key": "vi|ghép vần từ cái nơ nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Nờ... ơ... nơ! ... Cái nơ!",
-    "key": "vi|nờ... ơ... nơ! ... cái nơ"
+    "key": "vi|nờ... ơ... nơ! ... cái nơ",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con cá?",
-    "key": "vi|từ nào viết đúng: con cá?"
+    "key": "vi|từ nào viết đúng: con cá?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con cá... dấu sắc!",
-    "key": "vi|con cá... dấu sắc"
+    "key": "vi|con cá... dấu sắc",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con mèo?",
-    "key": "vi|từ nào viết đúng: con mèo?"
+    "key": "vi|từ nào viết đúng: con mèo?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con mèo... dấu huyền!",
-    "key": "vi|con mèo... dấu huyền"
+    "key": "vi|con mèo... dấu huyền",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con thỏ?",
-    "key": "vi|từ nào viết đúng: con thỏ?"
+    "key": "vi|từ nào viết đúng: con thỏ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con thỏ... dấu hỏi!",
-    "key": "vi|con thỏ... dấu hỏi"
+    "key": "vi|con thỏ... dấu hỏi",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con ngựa?",
-    "key": "vi|từ nào viết đúng: con ngựa?"
+    "key": "vi|từ nào viết đúng: con ngựa?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con ngựa... dấu nặng!",
-    "key": "vi|con ngựa... dấu nặng"
+    "key": "vi|con ngựa... dấu nặng",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: cái mũ?",
-    "key": "vi|từ nào viết đúng: cái mũ?"
+    "key": "vi|từ nào viết đúng: cái mũ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Cái mũ... dấu ngã!",
-    "key": "vi|cái mũ... dấu ngã"
+    "key": "vi|cái mũ... dấu ngã",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: hộp sữa?",
-    "key": "vi|từ nào viết đúng: hộp sữa?"
+    "key": "vi|từ nào viết đúng: hộp sữa?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Hộp sữa... dấu ngã!",
-    "key": "vi|hộp sữa... dấu ngã"
+    "key": "vi|hộp sữa... dấu ngã",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con gấu?",
-    "key": "vi|từ nào viết đúng: con gấu?"
+    "key": "vi|từ nào viết đúng: con gấu?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con gấu... dấu sắc!",
-    "key": "vi|con gấu... dấu sắc"
+    "key": "vi|con gấu... dấu sắc",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: quả táo?",
-    "key": "vi|từ nào viết đúng: quả táo?"
+    "key": "vi|từ nào viết đúng: quả táo?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Quả táo... dấu sắc!",
-    "key": "vi|quả táo... dấu sắc"
+    "key": "vi|quả táo... dấu sắc",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: quả dừa?",
-    "key": "vi|từ nào viết đúng: quả dừa?"
+    "key": "vi|từ nào viết đúng: quả dừa?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Quả dừa... dấu huyền!",
-    "key": "vi|quả dừa... dấu huyền"
+    "key": "vi|quả dừa... dấu huyền",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: quả dứa?",
-    "key": "vi|từ nào viết đúng: quả dứa?"
+    "key": "vi|từ nào viết đúng: quả dứa?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Quả dứa... dấu sắc!",
-    "key": "vi|quả dứa... dấu sắc"
+    "key": "vi|quả dứa... dấu sắc",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con bò?",
-    "key": "vi|từ nào viết đúng: con bò?"
+    "key": "vi|từ nào viết đúng: con bò?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con bò... dấu huyền!",
-    "key": "vi|con bò... dấu huyền"
+    "key": "vi|con bò... dấu huyền",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con gà?",
-    "key": "vi|từ nào viết đúng: con gà?"
+    "key": "vi|từ nào viết đúng: con gà?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con gà... dấu huyền!",
-    "key": "vi|con gà... dấu huyền"
+    "key": "vi|con gà... dấu huyền",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: con chó?",
-    "key": "vi|từ nào viết đúng: con chó?"
+    "key": "vi|từ nào viết đúng: con chó?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Con chó... dấu sắc!",
-    "key": "vi|con chó... dấu sắc"
+    "key": "vi|con chó... dấu sắc",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Từ nào viết đúng: chùm nho?",
-    "key": "vi|từ nào viết đúng: chùm nho?"
+    "key": "vi|từ nào viết đúng: chùm nho?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chùm nho... không dấu!",
-    "key": "vi|chùm nho... không dấu"
+    "key": "vi|chùm nho... không dấu",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the letter",
-    "key": "en|where is the letter"
+    "key": "en|where is the letter",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "A!",
-    "key": "en|a"
+    "key": "en|a",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Ah ah apple! Yum yum!",
-    "key": "en|ah ah apple! yum yum"
+    "key": "en|ah ah apple! yum yum",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "apple!",
-    "key": "en|apple"
+    "key": "en|apple",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả táo",
-    "key": "vi|quả táo"
+    "key": "vi|quả táo",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "B!",
-    "key": "en|b"
+    "key": "en|b",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Buh buh ball! Bounce bounce!",
-    "key": "en|buh buh ball! bounce bounce"
+    "key": "en|buh buh ball! bounce bounce",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "ball!",
-    "key": "en|ball"
+    "key": "en|ball",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ B",
-    "key": "vi|chữ b"
+    "key": "vi|chữ b",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ B đâu nhỉ?",
-    "key": "vi|chữ b đâu nhỉ?"
+    "key": "vi|chữ b đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả bóng",
-    "key": "vi|quả bóng"
+    "key": "vi|quả bóng",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "C!",
-    "key": "en|c"
+    "key": "en|c",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Kuh kuh cat! Meow meow!",
-    "key": "en|kuh kuh cat! meow meow"
+    "key": "en|kuh kuh cat! meow meow",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "cat!",
-    "key": "en|cat"
+    "key": "en|cat",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ C",
-    "key": "vi|chữ c"
+    "key": "vi|chữ c",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ C đâu nhỉ?",
-    "key": "vi|chữ c đâu nhỉ?"
+    "key": "vi|chữ c đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con mèo",
-    "key": "vi|con mèo"
+    "key": "vi|con mèo",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "D!",
-    "key": "en|d"
+    "key": "en|d",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Duh duh dog! Woof woof!",
-    "key": "en|duh duh dog! woof woof"
+    "key": "en|duh duh dog! woof woof",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "dog!",
-    "key": "en|dog"
+    "key": "en|dog",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ D",
-    "key": "vi|chữ d"
+    "key": "vi|chữ d",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ D đâu nhỉ?",
-    "key": "vi|chữ d đâu nhỉ?"
+    "key": "vi|chữ d đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con chó",
-    "key": "vi|con chó"
+    "key": "vi|con chó",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "E!",
-    "key": "en|e"
+    "key": "en|e",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Eh eh egg! Crack, crack!",
-    "key": "en|eh eh egg! crack, crack"
+    "key": "en|eh eh egg! crack, crack",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "egg!",
-    "key": "en|egg"
+    "key": "en|egg",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả trứng",
-    "key": "vi|quả trứng"
+    "key": "vi|quả trứng",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "F!",
-    "key": "en|f"
+    "key": "en|f",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Fff fish! Blub blub!",
-    "key": "en|fff fish! blub blub"
+    "key": "en|fff fish! blub blub",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "fish!",
-    "key": "en|fish"
+    "key": "en|fish",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ F",
-    "key": "vi|chữ f"
+    "key": "vi|chữ f",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ F đâu nhỉ?",
-    "key": "vi|chữ f đâu nhỉ?"
+    "key": "vi|chữ f đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con cá",
-    "key": "vi|con cá"
+    "key": "vi|con cá",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "G!",
-    "key": "en|g"
+    "key": "en|g",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Guh guh grapes! So yummy!",
-    "key": "en|guh guh grapes! so yummy"
+    "key": "en|guh guh grapes! so yummy",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "grapes!",
-    "key": "en|grapes"
+    "key": "en|grapes",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ G",
-    "key": "vi|chữ g"
+    "key": "vi|chữ g",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ G đâu nhỉ?",
-    "key": "vi|chữ g đâu nhỉ?"
+    "key": "vi|chữ g đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "chùm nho",
-    "key": "vi|chùm nho"
+    "key": "vi|chùm nho",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "H!",
-    "key": "en|h"
+    "key": "en|h",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Huh huh hat! Hat on my head!",
-    "key": "en|huh huh hat! hat on my head"
+    "key": "en|huh huh hat! hat on my head",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "hat!",
-    "key": "en|hat"
+    "key": "en|hat",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ H",
-    "key": "vi|chữ h"
+    "key": "vi|chữ h",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ H đâu nhỉ?",
-    "key": "vi|chữ h đâu nhỉ?"
+    "key": "vi|chữ h đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cái mũ",
-    "key": "vi|cái mũ"
+    "key": "vi|cái mũ",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "I!",
-    "key": "en|i"
+    "key": "en|i",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Ih ih ice cream! Brrr, so cold!",
-    "key": "en|ih ih ice cream! brrr, so cold"
+    "key": "en|ih ih ice cream! brrr, so cold",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "ice cream!",
-    "key": "en|ice cream"
+    "key": "en|ice cream",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I",
-    "key": "vi|chữ i"
+    "key": "vi|chữ i",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ I đâu nhỉ?",
-    "key": "vi|chữ i đâu nhỉ?"
+    "key": "vi|chữ i đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cây kem",
-    "key": "vi|cây kem"
+    "key": "vi|cây kem",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "J!",
-    "key": "en|j"
+    "key": "en|j",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Juh juh juice! Glug glug glug!",
-    "key": "en|juh juh juice! glug glug glug"
+    "key": "en|juh juh juice! glug glug glug",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "juice!",
-    "key": "en|juice"
+    "key": "en|juice",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ J",
-    "key": "vi|chữ j"
+    "key": "vi|chữ j",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ J đâu nhỉ?",
-    "key": "vi|chữ j đâu nhỉ?"
+    "key": "vi|chữ j đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "nước ép",
-    "key": "vi|nước ép"
+    "key": "vi|nước ép",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "K!",
-    "key": "en|k"
+    "key": "en|k",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Kuh kuh kite! Fly up high!",
-    "key": "en|kuh kuh kite! fly up high"
+    "key": "en|kuh kuh kite! fly up high",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "kite!",
-    "key": "en|kite"
+    "key": "en|kite",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ K",
-    "key": "vi|chữ k"
+    "key": "vi|chữ k",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ K đâu nhỉ?",
-    "key": "vi|chữ k đâu nhỉ?"
+    "key": "vi|chữ k đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con diều",
-    "key": "vi|con diều"
+    "key": "vi|con diều",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "L!",
-    "key": "en|l"
+    "key": "en|l",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Lll lion! Roar!",
-    "key": "en|lll lion! roar"
+    "key": "en|lll lion! roar",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "lion!",
-    "key": "en|lion"
+    "key": "en|lion",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ L",
-    "key": "vi|chữ l"
+    "key": "vi|chữ l",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ L đâu nhỉ?",
-    "key": "vi|chữ l đâu nhỉ?"
+    "key": "vi|chữ l đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "sư tử",
-    "key": "vi|sư tử"
+    "key": "vi|sư tử",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "M!",
-    "key": "en|m"
+    "key": "en|m",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Mmm moon! Good night, moon!",
-    "key": "en|mmm moon! good night, moon"
+    "key": "en|mmm moon! good night, moon",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "moon!",
-    "key": "en|moon"
+    "key": "en|moon",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ M",
-    "key": "vi|chữ m"
+    "key": "vi|chữ m",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ M đâu nhỉ?",
-    "key": "vi|chữ m đâu nhỉ?"
+    "key": "vi|chữ m đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "mặt trăng",
-    "key": "vi|mặt trăng"
+    "key": "vi|mặt trăng",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "N!",
-    "key": "en|n"
+    "key": "en|n",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Nnn nose! Beep beep!",
-    "key": "en|nnn nose! beep beep"
+    "key": "en|nnn nose! beep beep",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "nose!",
-    "key": "en|nose"
+    "key": "en|nose",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ N",
-    "key": "vi|chữ n"
+    "key": "vi|chữ n",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ N đâu nhỉ?",
-    "key": "vi|chữ n đâu nhỉ?"
+    "key": "vi|chữ n đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cái mũi",
-    "key": "vi|cái mũi"
+    "key": "vi|cái mũi",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "O!",
-    "key": "en|o"
+    "key": "en|o",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Oh oh orange! So juicy!",
-    "key": "en|oh oh orange! so juicy"
+    "key": "en|oh oh orange! so juicy",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "orange!",
-    "key": "en|orange"
+    "key": "en|orange",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả cam",
-    "key": "vi|quả cam"
+    "key": "vi|quả cam",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "P!",
-    "key": "en|p"
+    "key": "en|p",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Puh puh pig! Oink oink!",
-    "key": "en|puh puh pig! oink oink"
+    "key": "en|puh puh pig! oink oink",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "pig!",
-    "key": "en|pig"
+    "key": "en|pig",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ P",
-    "key": "vi|chữ p"
+    "key": "vi|chữ p",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ P đâu nhỉ?",
-    "key": "vi|chữ p đâu nhỉ?"
+    "key": "vi|chữ p đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con heo",
-    "key": "vi|con heo"
+    "key": "vi|con heo",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Q!",
-    "key": "en|q"
+    "key": "en|q",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Kwuh kwuh queen! Hello, your majesty!",
-    "key": "en|kwuh kwuh queen! hello, your majesty"
+    "key": "en|kwuh kwuh queen! hello, your majesty",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "queen!",
-    "key": "en|queen"
+    "key": "en|queen",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Q",
-    "key": "vi|chữ q"
+    "key": "vi|chữ q",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Q đâu nhỉ?",
-    "key": "vi|chữ q đâu nhỉ?"
+    "key": "vi|chữ q đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "nữ hoàng",
-    "key": "vi|nữ hoàng"
+    "key": "vi|nữ hoàng",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "R!",
-    "key": "en|r"
+    "key": "en|r",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Rrr rabbit! Hop hop hop!",
-    "key": "en|rrr rabbit! hop hop hop"
+    "key": "en|rrr rabbit! hop hop hop",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "rabbit!",
-    "key": "en|rabbit"
+    "key": "en|rabbit",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ R",
-    "key": "vi|chữ r"
+    "key": "vi|chữ r",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ R đâu nhỉ?",
-    "key": "vi|chữ r đâu nhỉ?"
+    "key": "vi|chữ r đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con thỏ",
-    "key": "vi|con thỏ"
+    "key": "vi|con thỏ",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "S!",
-    "key": "en|s"
+    "key": "en|s",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Sss sun! Shine, shine, shine!",
-    "key": "en|sss sun! shine, shine, shine"
+    "key": "en|sss sun! shine, shine, shine",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "sun!",
-    "key": "en|sun"
+    "key": "en|sun",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ S",
-    "key": "vi|chữ s"
+    "key": "vi|chữ s",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ S đâu nhỉ?",
-    "key": "vi|chữ s đâu nhỉ?"
+    "key": "vi|chữ s đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "mặt trời",
-    "key": "vi|mặt trời"
+    "key": "vi|mặt trời",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "T!",
-    "key": "en|t"
+    "key": "en|t",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Tuh tuh tree! Rustle rustle!",
-    "key": "en|tuh tuh tree! rustle rustle"
+    "key": "en|tuh tuh tree! rustle rustle",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "tree!",
-    "key": "en|tree"
+    "key": "en|tree",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ T",
-    "key": "vi|chữ t"
+    "key": "vi|chữ t",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ T đâu nhỉ?",
-    "key": "vi|chữ t đâu nhỉ?"
+    "key": "vi|chữ t đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cái cây",
-    "key": "vi|cái cây"
+    "key": "vi|cái cây",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "U!",
-    "key": "en|u"
+    "key": "en|u",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Uh uh umbrella! Splash!",
-    "key": "en|uh uh umbrella! splash"
+    "key": "en|uh uh umbrella! splash",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "umbrella!",
-    "key": "en|umbrella"
+    "key": "en|umbrella",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cái ô",
-    "key": "vi|cái ô"
+    "key": "vi|cái ô",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "V!",
-    "key": "en|v"
+    "key": "en|v",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Vvv violin! La la la!",
-    "key": "en|vvv violin! la la la"
+    "key": "en|vvv violin! la la la",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "violin!",
-    "key": "en|violin"
+    "key": "en|violin",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ V",
-    "key": "vi|chữ v"
+    "key": "vi|chữ v",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ V đâu nhỉ?",
-    "key": "vi|chữ v đâu nhỉ?"
+    "key": "vi|chữ v đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "đàn vi-ô-lông",
-    "key": "vi|đàn vi-ô-lông"
+    "key": "vi|đàn vi-ô-lông",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "W!",
-    "key": "en|w"
+    "key": "en|w",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Wuh wuh water! Splash splash!",
-    "key": "en|wuh wuh water! splash splash"
+    "key": "en|wuh wuh water! splash splash",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "water!",
-    "key": "en|water"
+    "key": "en|water",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ W",
-    "key": "vi|chữ w"
+    "key": "vi|chữ w",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ W đâu nhỉ?",
-    "key": "vi|chữ w đâu nhỉ?"
+    "key": "vi|chữ w đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "nước",
-    "key": "vi|nước"
+    "key": "vi|nước",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "X!",
-    "key": "en|x"
+    "key": "en|x",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Ks ks fox! Fox ends with x!",
-    "key": "en|ks ks fox! fox ends with x"
+    "key": "en|ks ks fox! fox ends with x",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "fox!",
-    "key": "en|fox"
+    "key": "en|fox",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ X",
-    "key": "vi|chữ x"
+    "key": "vi|chữ x",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ X đâu nhỉ?",
-    "key": "vi|chữ x đâu nhỉ?"
+    "key": "vi|chữ x đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con cáo",
-    "key": "vi|con cáo"
+    "key": "vi|con cáo",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Y!",
-    "key": "en|y"
+    "key": "en|y",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Yuh yuh yo-yo! Up and down!",
-    "key": "en|yuh yuh yo-yo! up and down"
+    "key": "en|yuh yuh yo-yo! up and down",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "yo-yo!",
-    "key": "en|yo-yo"
+    "key": "en|yo-yo",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Y",
-    "key": "vi|chữ y"
+    "key": "vi|chữ y",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Y đâu nhỉ?",
-    "key": "vi|chữ y đâu nhỉ?"
+    "key": "vi|chữ y đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con quay yo-yo",
-    "key": "vi|con quay yo-yo"
+    "key": "vi|con quay yo-yo",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Z!",
-    "key": "en|z"
+    "key": "en|z",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Zzz zebra! Zoom zoom!",
-    "key": "en|zzz zebra! zoom zoom"
+    "key": "en|zzz zebra! zoom zoom",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "zebra!",
-    "key": "en|zebra"
+    "key": "en|zebra",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Z",
-    "key": "vi|chữ z"
+    "key": "vi|chữ z",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chữ Z đâu nhỉ?",
-    "key": "vi|chữ z đâu nhỉ?"
+    "key": "vi|chữ z đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "ngựa vằn",
-    "key": "vi|ngựa vằn"
+    "key": "vi|ngựa vằn",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the apple?",
-    "key": "en|where is the apple?"
+    "key": "en|where is the apple?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả táo đâu nhỉ?",
-    "key": "vi|quả táo đâu nhỉ?"
+    "key": "vi|quả táo đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the ball?",
-    "key": "en|where is the ball?"
+    "key": "en|where is the ball?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả bóng đâu nhỉ?",
-    "key": "vi|quả bóng đâu nhỉ?"
+    "key": "vi|quả bóng đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the cup?",
-    "key": "en|where is the cup?"
+    "key": "en|where is the cup?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "cup!",
-    "key": "en|cup"
+    "key": "en|cup",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cái cốc đâu nhỉ?",
-    "key": "vi|cái cốc đâu nhỉ?"
+    "key": "vi|cái cốc đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "cái cốc",
-    "key": "vi|cái cốc"
+    "key": "vi|cái cốc",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the banana?",
-    "key": "en|where is the banana?"
+    "key": "en|where is the banana?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "banana!",
-    "key": "en|banana"
+    "key": "en|banana",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả chuối đâu nhỉ?",
-    "key": "vi|quả chuối đâu nhỉ?"
+    "key": "vi|quả chuối đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả chuối",
-    "key": "vi|quả chuối"
+    "key": "vi|quả chuối",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the bread?",
-    "key": "en|where is the bread?"
+    "key": "en|where is the bread?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "bread!",
-    "key": "en|bread"
+    "key": "en|bread",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "bánh mì đâu nhỉ?",
-    "key": "vi|bánh mì đâu nhỉ?"
+    "key": "vi|bánh mì đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "bánh mì",
-    "key": "vi|bánh mì"
+    "key": "vi|bánh mì",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the cake?",
-    "key": "en|where is the cake?"
+    "key": "en|where is the cake?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "cake!",
-    "key": "en|cake"
+    "key": "en|cake",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "bánh ngọt đâu nhỉ?",
-    "key": "vi|bánh ngọt đâu nhỉ?"
+    "key": "vi|bánh ngọt đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "bánh ngọt",
-    "key": "vi|bánh ngọt"
+    "key": "vi|bánh ngọt",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the milk?",
-    "key": "en|where is the milk?"
+    "key": "en|where is the milk?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "milk!",
-    "key": "en|milk"
+    "key": "en|milk",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hộp sữa đâu nhỉ?",
-    "key": "vi|hộp sữa đâu nhỉ?"
+    "key": "vi|hộp sữa đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hộp sữa",
-    "key": "vi|hộp sữa"
+    "key": "vi|hộp sữa",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the strawberry?",
-    "key": "en|where is the strawberry?"
+    "key": "en|where is the strawberry?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "strawberry!",
-    "key": "en|strawberry"
+    "key": "en|strawberry",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả dâu tây đâu nhỉ?",
-    "key": "vi|quả dâu tây đâu nhỉ?"
+    "key": "vi|quả dâu tây đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "quả dâu tây",
-    "key": "vi|quả dâu tây"
+    "key": "vi|quả dâu tây",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the red one?",
-    "key": "en|where is the red one?"
+    "key": "en|where is the red one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "red!",
-    "key": "en|red"
+    "key": "en|red",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu đỏ đâu nhỉ?",
-    "key": "vi|màu đỏ đâu nhỉ?"
+    "key": "vi|màu đỏ đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu đỏ",
-    "key": "vi|màu đỏ"
+    "key": "vi|màu đỏ",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the blue one?",
-    "key": "en|where is the blue one?"
+    "key": "en|where is the blue one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "blue!",
-    "key": "en|blue"
+    "key": "en|blue",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu xanh dương đâu nhỉ?",
-    "key": "vi|màu xanh dương đâu nhỉ?"
+    "key": "vi|màu xanh dương đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu xanh dương",
-    "key": "vi|màu xanh dương"
+    "key": "vi|màu xanh dương",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the yellow one?",
-    "key": "en|where is the yellow one?"
+    "key": "en|where is the yellow one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "yellow!",
-    "key": "en|yellow"
+    "key": "en|yellow",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu vàng đâu nhỉ?",
-    "key": "vi|màu vàng đâu nhỉ?"
+    "key": "vi|màu vàng đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu vàng",
-    "key": "vi|màu vàng"
+    "key": "vi|màu vàng",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the green one?",
-    "key": "en|where is the green one?"
+    "key": "en|where is the green one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "green!",
-    "key": "en|green"
+    "key": "en|green",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu xanh lá đâu nhỉ?",
-    "key": "vi|màu xanh lá đâu nhỉ?"
+    "key": "vi|màu xanh lá đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu xanh lá",
-    "key": "vi|màu xanh lá"
+    "key": "vi|màu xanh lá",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the purple one?",
-    "key": "en|where is the purple one?"
+    "key": "en|where is the purple one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "purple!",
-    "key": "en|purple"
+    "key": "en|purple",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu tím đâu nhỉ?",
-    "key": "vi|màu tím đâu nhỉ?"
+    "key": "vi|màu tím đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu tím",
-    "key": "vi|màu tím"
+    "key": "vi|màu tím",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the orange one?",
-    "key": "en|where is the orange one?"
+    "key": "en|where is the orange one?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu cam đâu nhỉ?",
-    "key": "vi|màu cam đâu nhỉ?"
+    "key": "vi|màu cam đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu cam",
-    "key": "vi|màu cam"
+    "key": "vi|màu cam",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the pink one?",
-    "key": "en|where is the pink one?"
+    "key": "en|where is the pink one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "pink!",
-    "key": "en|pink"
+    "key": "en|pink",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu hồng đâu nhỉ?",
-    "key": "vi|màu hồng đâu nhỉ?"
+    "key": "vi|màu hồng đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu hồng",
-    "key": "vi|màu hồng"
+    "key": "vi|màu hồng",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the brown one?",
-    "key": "en|where is the brown one?"
+    "key": "en|where is the brown one?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "brown!",
-    "key": "en|brown"
+    "key": "en|brown",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Màu nâu đâu nhỉ?",
-    "key": "vi|màu nâu đâu nhỉ?"
+    "key": "vi|màu nâu đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "màu nâu",
-    "key": "vi|màu nâu"
+    "key": "vi|màu nâu",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the circle?",
-    "key": "en|where is the circle?"
+    "key": "en|where is the circle?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "circle!",
-    "key": "en|circle"
+    "key": "en|circle",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình tròn đâu nhỉ?",
-    "key": "vi|hình tròn đâu nhỉ?"
+    "key": "vi|hình tròn đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình tròn",
-    "key": "vi|hình tròn"
+    "key": "vi|hình tròn",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the square?",
-    "key": "en|where is the square?"
+    "key": "en|where is the square?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "square!",
-    "key": "en|square"
+    "key": "en|square",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình vuông đâu nhỉ?",
-    "key": "vi|hình vuông đâu nhỉ?"
+    "key": "vi|hình vuông đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình vuông",
-    "key": "vi|hình vuông"
+    "key": "vi|hình vuông",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the triangle?",
-    "key": "en|where is the triangle?"
+    "key": "en|where is the triangle?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "triangle!",
-    "key": "en|triangle"
+    "key": "en|triangle",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình tam giác đâu nhỉ?",
-    "key": "vi|hình tam giác đâu nhỉ?"
+    "key": "vi|hình tam giác đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình tam giác",
-    "key": "vi|hình tam giác"
+    "key": "vi|hình tam giác",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the star?",
-    "key": "en|where is the star?"
+    "key": "en|where is the star?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "star!",
-    "key": "en|star"
+    "key": "en|star",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "ngôi sao đâu nhỉ?",
-    "key": "vi|ngôi sao đâu nhỉ?"
+    "key": "vi|ngôi sao đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "ngôi sao",
-    "key": "vi|ngôi sao"
+    "key": "vi|ngôi sao",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the heart?",
-    "key": "en|where is the heart?"
+    "key": "en|where is the heart?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "heart!",
-    "key": "en|heart"
+    "key": "en|heart",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "trái tim đâu nhỉ?",
-    "key": "vi|trái tim đâu nhỉ?"
+    "key": "vi|trái tim đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "trái tim",
-    "key": "vi|trái tim"
+    "key": "vi|trái tim",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Where is the diamond?",
-    "key": "en|where is the diamond?"
+    "key": "en|where is the diamond?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "diamond!",
-    "key": "en|diamond"
+    "key": "en|diamond",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình thoi đâu nhỉ?",
-    "key": "vi|hình thoi đâu nhỉ?"
+    "key": "vi|hình thoi đâu nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "hình thoi",
-    "key": "vi|hình thoi"
+    "key": "vi|hình thoi",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "1!",
-    "key": "en|1"
+    "key": "en|1",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 1",
-    "key": "vi|có 1"
+    "key": "vi|có 1",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "2!",
-    "key": "en|2"
+    "key": "en|2",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 2",
-    "key": "vi|có 2"
+    "key": "vi|có 2",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "3!",
-    "key": "en|3"
+    "key": "en|3",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 3",
-    "key": "vi|có 3"
+    "key": "vi|có 3",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "4!",
-    "key": "en|4"
+    "key": "en|4",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 4",
-    "key": "vi|có 4"
+    "key": "vi|có 4",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "5!",
-    "key": "en|5"
+    "key": "en|5",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 5",
-    "key": "vi|có 5"
+    "key": "vi|có 5",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "6!",
-    "key": "en|6"
+    "key": "en|6",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 6",
-    "key": "vi|có 6"
+    "key": "vi|có 6",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "7!",
-    "key": "en|7"
+    "key": "en|7",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 7",
-    "key": "vi|có 7"
+    "key": "vi|có 7",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "8!",
-    "key": "en|8"
+    "key": "en|8",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 8",
-    "key": "vi|có 8"
+    "key": "vi|có 8",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "9!",
-    "key": "en|9"
+    "key": "en|9",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 9",
-    "key": "vi|có 9"
+    "key": "vi|có 9",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "10!",
-    "key": "en|10"
+    "key": "en|10",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "có 10",
-    "key": "vi|có 10"
+    "key": "vi|có 10",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "frog!",
-    "key": "en|frog"
+    "key": "en|frog",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con ếch",
-    "key": "vi|con ếch"
+    "key": "vi|con ếch",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "duck!",
-    "key": "en|duck"
+    "key": "en|duck",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "con vịt",
-    "key": "vi|con vịt"
+    "key": "vi|con vịt",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "car!",
-    "key": "en|car"
+    "key": "en|car",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "ô tô",
-    "key": "vi|ô tô"
+    "key": "vi|ô tô",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "flower!",
-    "key": "en|flower"
+    "key": "en|flower",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "bông hoa",
-    "key": "vi|bông hoa"
+    "key": "vi|bông hoa",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Hooray!",
-    "key": "en|hooray"
+    "key": "en|hooray",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Hoan hô!",
-    "key": "vi|hoan hô"
+    "key": "vi|hoan hô",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Yay!",
-    "key": "en|yay"
+    "key": "en|yay",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Hoan hô bé!",
-    "key": "vi|hoan hô bé"
+    "key": "vi|hoan hô bé",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Wow!",
-    "key": "en|wow"
+    "key": "en|wow",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Giỏi quá!",
-    "key": "vi|giỏi quá"
+    "key": "vi|giỏi quá",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Super!",
-    "key": "en|super"
+    "key": "en|super",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Tuyệt vời!",
-    "key": "vi|tuyệt vời"
+    "key": "vi|tuyệt vời",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Awesome!",
-    "key": "en|awesome"
+    "key": "en|awesome",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Siêu quá!",
-    "key": "vi|siêu quá"
+    "key": "vi|siêu quá",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Great job!",
-    "key": "en|great job"
+    "key": "en|great job",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Bé giỏi ghê!",
-    "key": "vi|bé giỏi ghê"
+    "key": "vi|bé giỏi ghê",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "You did it!",
-    "key": "en|you did it"
+    "key": "en|you did it",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Làm được rồi!",
-    "key": "vi|làm được rồi"
+    "key": "vi|làm được rồi",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Bé giỏi quá!",
-    "key": "vi|bé giỏi quá"
+    "key": "vi|bé giỏi quá",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Thử lại nhé!",
-    "key": "vi|thử lại nhé"
+    "key": "vi|thử lại nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Xin chào bé yêu! Cùng học chơi nào!",
-    "key": "vi|xin chào bé yêu! cùng học chơi nào"
+    "key": "vi|xin chào bé yêu! cùng học chơi nào",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Chọn trò chơi bé thích nào!",
-    "key": "vi|chọn trò chơi bé thích nào"
+    "key": "vi|chọn trò chơi bé thích nào",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Có mấy cái nhỉ? Bé đếm nào!",
-    "key": "vi|có mấy cái nhỉ? bé đếm nào"
+    "key": "vi|có mấy cái nhỉ? bé đếm nào",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Lật 2 thẻ giống nhau nhé!",
-    "key": "vi|lật 2 thẻ giống nhau nhé"
+    "key": "vi|lật 2 thẻ giống nhau nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Ghép chữ thành từ nhé!",
-    "key": "vi|ghép chữ thành từ nhé"
+    "key": "vi|ghép chữ thành từ nhé",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Đây là gì nhỉ?",
-    "key": "vi|đây là gì nhỉ?"
+    "key": "vi|đây là gì nhỉ?",
+    "expressive": false
   },
   {
     "lang": "vi",
     "text": "Số tiếp theo là số nào?",
-    "key": "vi|số tiếp theo là số nào?"
+    "key": "vi|số tiếp theo là số nào?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Yay! You did it!",
-    "key": "en|yay! you did it"
+    "key": "en|yay! you did it",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Try again!",
-    "key": "en|try again"
+    "key": "en|try again",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Hello! Let’s play together!",
-    "key": "en|hello! let’s play together"
+    "key": "en|hello! let’s play together",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Pick a fun game!",
-    "key": "en|pick a fun game"
+    "key": "en|pick a fun game",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "How many? Let’s count!",
-    "key": "en|how many? let’s count"
+    "key": "en|how many? let’s count",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Match the pairs!",
-    "key": "en|match the pairs"
+    "key": "en|match the pairs",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "Spell the word!",
-    "key": "en|spell the word"
+    "key": "en|spell the word",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "What is this?",
-    "key": "en|what is this?"
+    "key": "en|what is this?",
+    "expressive": false
   },
   {
     "lang": "en",
     "text": "What comes next?",
-    "key": "en|what comes next?"
+    "key": "en|what comes next?",
+    "expressive": false
   }
 ]

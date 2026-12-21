@@ -15,13 +15,13 @@ function normalizeKey(lang, text) {
   return `${lang}|${String(text).trim().toLowerCase().replace(/[!.,]+$/g, '')}`;
 }
 
-function add(lang, text) {
+function add(lang, text, expressive = false) {
   if (!text) return;
   const clean = String(text).trim();
   if (!clean) return;
   const key = normalizeKey(lang, clean);
   if (!phrases.has(key)) {
-    phrases.set(key, { lang, text: clean, key });
+    phrases.set(key, { lang, text: clean, key, expressive });
   }
 }
 
@@ -29,14 +29,14 @@ function cap(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
 }
 
-// 0. 100% 12 con vật & tiếng kêu dành cho bé 1–2 tuổi (VI + EN)
+// 0. 100% 12 con vật & tiếng kêu vui tươi dành cho bé 1–2 tuổi (gắn cờ expressive để thu giọng ấm áp, vui hơn)
 for (const a of ANIMALS) {
-  add('vi', a.exploreVi);
-  add('vi', a.findVi);
-  add('vi', a.whoVi);
-  add('en', a.exploreEn);
-  add('en', a.findEn);
-  add('en', a.whoEn);
+  add('vi', a.exploreVi, true);
+  add('vi', a.findVi, true);
+  add('vi', a.whoVi, true);
+  add('en', a.exploreEn, true);
+  add('en', a.findEn, true);
+  add('en', a.whoEn, true);
 }
 
 // 1. 100% 29 chữ cái Tiếng Việt

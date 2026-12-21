@@ -12,9 +12,10 @@ import {
 } from '../data/content.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../data/vietnamese.js';
 import { ANIMALS } from '../data/animals.js';
+import { ANIMAL_SVGS } from '../components/animalArt.js';
 import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, speakSeq, speakSingle, stopSpeech } from '../services/audio.js';
+import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
 import { renderBear, animateBear } from '../components/bear.js';
 import {
@@ -55,7 +56,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
 
   // === NHÓM 1–2 TUỔI: NHẬN BIẾT CON VẬT & TIẾNG KÊU (hình khổng lồ, cực dễ chạm, không áp lực) ===
 
-  // 00a. Làm quen 12 con vật — Chạm vào con vật là phóng to, nhảy vui, phát tiếng kêu & đọc tên!
+  // 00a. Làm quen 12 con vật — Hình vẽ hoạt hình SVG KHỔNG LỒ, chạm là phát tiếng kêu & giọng kể vui tươi!
   function animalExplore() {
     stopSpeech();
     const visited = new Set();
@@ -64,11 +65,16 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
     viewEl.innerHTML = `
       <section class="animal-explore">
         <button class="say animal-stage-card" id="an-stage" aria-label="Chạm để nghe lại"></button>
+        <div class="nav">
+          <button class="big" id="an-pv" aria-label="Con vật trước">◀</button>
+          <button class="big" id="an-sp" aria-label="Nghe lại">🔊</button>
+          <button class="big" id="an-nx" aria-label="Con vật sau">▶</button>
+        </div>
         <div class="animal-grid" id="an-grid">
           ${ANIMALS.map(
             (a, i) => `
             <button class="animal-tile" data-ai="${i}" style="background:${a.bg}" aria-label="${cap(a.vi)}">
-              <span class="an-emo">${a.e}</span>
+              <span class="an-art-sm">${ANIMAL_SVGS[a.id]}</span>
               <span class="an-lbl">${cap(getLang() === 'en' ? a.en : a.vi)}</span>
             </button>
           `
@@ -100,18 +106,18 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
 
       const mainTitle =
         lang === 'en'
-          ? `${cap(a.en)} — "${a.soundEn}!"`
-          : `${cap(a.vi)} — "${a.soundVi}!"`;
+          ? `${cap(a.en)} — "${a.soundEn}"`
+          : `${cap(a.vi)} — "${a.soundVi}"`;
       const subTitle =
         lang === 'both'
-          ? `${cap(a.en)} (${a.soundEn}!)`
+          ? `${cap(a.en)} (${a.soundEn})`
           : lang === 'en'
-            ? 'Tap any animal to hear it!'
-            : 'Bé chạm vào con vật để nghe tiếng kêu nhé!';
+            ? 'Tap the big animal to hear it again!'
+            : 'Bé chạm vào con vật to để nghe lại nhé!';
 
       stage.style.background = a.bg;
       stage.innerHTML = `
-        <div class="an-stage-emo"><span class="b">${a.e}</span></div>
+        <div class="an-stage-art"><span class="b">${ANIMAL_SVGS[a.id]}</span></div>
         <div class="en">${mainTitle}</div>
         <div class="vi">${subTitle}</div>
       `;
@@ -121,26 +127,32 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       });
 
       hapticTap();
-      sfx('pop');
-      speakSeq(
-        filterSpeech([
-          [a.exploreEn, 'en-US'],
-          [a.exploreVi, 'vi-VN']
-        ])
-      );
+      animalSfx(a.id);
+      setTimeout(() => {
+        speakSeq(
+          filterSpeech([
+            [a.exploreEn, 'en-US'],
+            [a.exploreVi, 'vi-VN']
+          ])
+        );
+      }, 280);
     }
 
     grid.querySelectorAll('[data-ai]').forEach((btn) => {
       btn.addEventListener('click', () => showAnimal(parseInt(btn.dataset.ai, 10)));
     });
     stage.addEventListener('click', () => showAnimal(cur));
+    viewEl.querySelector('#an-pv').addEventListener('click', () => showAnimal((cur + ANIMALS.length - 1) % ANIMALS.length));
+    viewEl.querySelector('#an-nx').addEventListener('click', () => showAnimal((cur + 1) % ANIMALS.length));
+    viewEl.querySelector('#an-sp').addEventListener('click', () => showAnimal(cur));
 
     showAnimal(0);
   }
 
-  // 00b. Tìm con vật (1–2 tuổi — CHỈ 2 HÌNH KHỔNG LỒ cho bé tập chỉ tay, không gây hụt hẫng)
+  // 00b. Tìm con vật (1–2 tuổi — 2 TRANH HOẠT HÌNH SVG KHỔNG LỒ cực dễ nhận dạng & chạm)
   function animalFind() {
     const sample = shuffle(ANIMALS).slice(0, 5);
+    const svgOf = (x) => `<span class="giant-animal-wrap" style="background:${x.bg}">${ANIMAL_SVGS[x.id]}</span>`;
     runQuiz({
       ...common,
       gameKey: 'animalFind',
@@ -149,7 +161,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       onAgain: animalFind,
       buildRound: (r) => {
         const target = sample[r];
-        const m = makeChoicesFromPool(target, ANIMALS, (x) => x.e, 1); // chỉ 2 lựa chọn khổng lồ!
+        const m = makeChoicesFromPool(target, ANIMALS, svgOf, 1);
         return {
           en: target.findEn,
           vi: target.findVi,
@@ -160,22 +172,23 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
           opts: m.opts,
           answerIndex: m.answerIndex,
           giant: true,
-          nm: mapOf(ANIMALS, (x) => x.e, (x) => x.exploreEn),
-          nmVi: mapOf(ANIMALS, (x) => x.e, (x) => x.exploreVi),
+          nm: mapOf(ANIMALS, svgOf, (x) => x.exploreEn),
+          nmVi: mapOf(ANIMALS, svgOf, (x) => x.exploreVi),
           win: [
             [target.exploreEn, 'en-US'],
             [target.exploreVi, 'vi-VN']
           ],
           we: `${cap(target.en)}! ${target.e}`,
-          wv: `${cap(target.vi)} (${target.soundVi}!) ${target.e}`
+          wv: `${cap(target.vi)} (${target.soundVi}) ${target.e}`
         };
       }
     });
   }
 
-  // 00c. Con nào kêu thế nhỉ? (1–2 tuổi — nghe tiếng kêu đoán 1 trong 2 con vật khổng lồ!)
+  // 00c. Con nào kêu thế nhỉ? (1–2 tuổi — phát tiếng kêu + chọn 1 trong 2 tranh con vật khổng lồ!)
   function animalSound() {
     const sample = shuffle(ANIMALS).slice(0, 5);
+    const svgOf = (x) => `<span class="giant-animal-wrap" style="background:${x.bg}">${ANIMAL_SVGS[x.id]}</span>`;
     runQuiz({
       ...common,
       gameKey: 'animalSound',
@@ -184,9 +197,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
       onAgain: animalSound,
       buildRound: (r) => {
         const target = sample[r];
-        const m = makeChoicesFromPool(target, ANIMALS, (x) => x.e, 1); // 2 hình khổng lồ!
+        animalSfx(target.id);
+        const m = makeChoicesFromPool(target, ANIMALS, svgOf, 1);
         return {
-          vis: `<div class="sound-bubble">🔊 "${getLang() === 'en' ? target.soundEn : target.soundVi}!"</div>`,
+          vis: `<div class="sound-bubble">🔊 "${getLang() === 'en' ? target.soundEn : target.soundVi}"</div>`,
           en: target.whoEn,
           vi: target.whoVi,
           say: [
@@ -196,14 +210,14 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast }) {
           opts: m.opts,
           answerIndex: m.answerIndex,
           giant: true,
-          nm: mapOf(ANIMALS, (x) => x.e, (x) => x.exploreEn),
-          nmVi: mapOf(ANIMALS, (x) => x.e, (x) => x.exploreVi),
+          nm: mapOf(ANIMALS, svgOf, (x) => x.exploreEn),
+          nmVi: mapOf(ANIMALS, svgOf, (x) => x.exploreVi),
           win: [
             [target.exploreEn, 'en-US'],
             [target.exploreVi, 'vi-VN']
           ],
           we: `${cap(target.en)}! ${target.e}`,
-          wv: `${cap(target.vi)} (${target.soundVi}!) ${target.e}`
+          wv: `${cap(target.vi)} (${target.soundVi}) ${target.e}`
         };
       }
     });

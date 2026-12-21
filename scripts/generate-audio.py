@@ -14,10 +14,14 @@ PHRASES_FILE = ROOT / "scripts" / "phrases.json"
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST_FILE = ROOT / "src" / "data" / "audioManifest.js"
 
-# Giọng chậm rãi, truyền cảm, rõ từng chữ phù hợp cho trẻ em chưa biết chữ
+# Giọng chậm rãi, truyền cảm, rõ từng chữ (con vật dùng pitch tươi vui +8Hz VI / +5Hz EN)
 VOICES = {
-    "vi": ("vi-VN-HoaiMyNeural", "-16%"),
-    "en": ("en-US-AnaNeural", "-14%"),
+    "vi": ("vi-VN-HoaiMyNeural", "-16%", "+0Hz"),
+    "en": ("en-US-AnaNeural", "-14%", "+0Hz"),
+}
+EXPRESSIVE_VOICES = {
+    "vi": ("vi-VN-HoaiMyNeural", "-13%", "+8Hz"),
+    "en": ("en-US-AnaNeural", "-11%", "+5Hz"),
 }
 
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
@@ -39,12 +43,12 @@ async def synth_one(sem: asyncio.Semaphore, item: dict, counter: dict, force: bo
         counter["done"] += 1
         return key, fname, True
 
-    voice, rate = VOICES[lang]
+    voice, rate, pitch = (EXPRESSIVE_VOICES if item.get("expressive") else VOICES)[lang]
     async with sem:
         for attempt in range(5):
             try:
                 await asyncio.sleep(0.28)
-                comm = edge_tts.Communicate(text, voice, rate=rate)
+                comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
                 await asyncio.wait_for(comm.save(str(out_path)), timeout=25)
                 if out_path.exists() and out_path.stat().st_size > 1200:
                     counter["done"] += 1
