@@ -3,7 +3,7 @@
 import { TOPIC_DECKS } from '../data/topics.js';
 import { getLang, t, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, speakSeq, stopSpeech } from '../services/audio.js';
+import { sfx, speakSeq, stopSpeech, getSpeedProfile } from '../services/audio.js';
 import { hapticTap } from '../services/haptics.js';
 import { prioritizeWeak, makeChoicesFromPool, runQuiz } from './quizEngine.js';
 
@@ -129,7 +129,7 @@ export function createTopicDeckGames({ viewEl, onMenu, onCelebrate, onToast, get
                 if (autoPlaying && viewEl.contains(stage)) {
                   showItem((cur + 1) % deck.length, true);
                 }
-              }, 1300);
+              }, getSpeedProfile().autoPlayDelayMs);
             }
           }
         );

@@ -20,7 +20,8 @@ import {
   primeAudioInGesture,
   resumeAudioOnForeground,
   onAudioBlockedChange,
-  setActiveAge
+  setActiveAge,
+  getSpeedBadgeLabel
 } from './services/audio.js';
 import { hapticTap } from './services/haptics.js';
 import { renderBear, animateBear } from './components/bear.js';
@@ -130,6 +131,13 @@ function syncTopBar() {
   if (langBtn) {
     langBtn.textContent = `${langOpt.flag} ${langOpt.short}`;
     langBtn.setAttribute('aria-label', ui.chooseLang);
+  }
+
+  const speedBtn = $('speed-btn');
+  if (speedBtn) {
+    speedBtn.textContent = getSpeedBadgeLabel();
+    speedBtn.setAttribute('aria-label', ui.speedAria);
+    speedBtn.classList.toggle('customized', store.settings.speechSpeedMode === 'custom');
   }
 
   $('home').setAttribute('aria-label', ui.homeAria);
@@ -538,6 +546,13 @@ $('lang-btn').addEventListener('click', () => {
   hapticTap();
   sfx('pop');
   parentCtrl.openLanguagePicker();
+});
+
+$('speed-btn').addEventListener('click', () => {
+  if (store.settings.timerLocked || parentCtrl.isOpen()) return;
+  hapticTap();
+  sfx('pop');
+  parentCtrl.openSpeedPicker();
 });
 
 $('mute-btn').addEventListener('click', () => {

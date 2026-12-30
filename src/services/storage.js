@@ -64,7 +64,9 @@ function defaultState() {
       language: 'both', // 'vi' | 'en' | 'both'
       sfx: true,
       tts: true,
-      speechSpeedMode: 'auto', // 'auto' (theo tuổi) | 'very_slow' | 'normal'
+      speechSpeedMode: 'auto', // 'auto' (theo tuổi) | 'custom' (tự chỉnh 0.65x–1.35x) | 'very_slow' | 'normal'
+      customSpeed: 1.0, // Tốc độ giọng đọc tự chỉnh (0.65x – 1.35x)
+      autoPlayDelayMs: 1300, // Khoảng nghỉ giữa các thẻ khi bật Tự chạy (500ms – 3000ms)
       speechRate: 0.82,
       haptics: true,
       theme: 'auto', // 'auto' | 'light' | 'dark'

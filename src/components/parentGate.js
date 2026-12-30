@@ -5,7 +5,15 @@ import { AVATARS, GAME_META } from '../data/content.js';
 import { PRIVACY_HTML } from '../data/privacyContent.js';
 import { getLang, t, LANG_OPTIONS } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, stopSpeech, muteActivePlayback, testTabletSound } from '../services/audio.js';
+import {
+  sfx,
+  stopSpeech,
+  muteActivePlayback,
+  testTabletSound,
+  getSpeedProfile,
+  clampSpeed,
+  clampAutoDelay
+} from '../services/audio.js';
 import { hapticTap, hapticError, hapticSuccess } from '../services/haptics.js';
 import { renderBear } from './bear.js';
 
@@ -155,6 +163,233 @@ export function createParentController({
         }
       });
     });
+  }
+
+  function renderSpeedControlsHtml(prefix) {
+    const ui = t();
+    const lang = getLang();
+    const settings = store.settings;
+    const prof = getSpeedProfile();
+    const mode = settings.speechSpeedMode || 'auto';
+    const rate = prof.mp3Rate;
+    const rateStr = `${rate.toFixed(2).replace(/\.?0+$/, '')}×`;
+    const delayMs = clampAutoDelay(settings.autoPlayDelayMs ?? 1300);
+    const delaySecStr = (delayMs / 1000).toFixed(2).replace(/\.?0+$/, '');
+    const modeBadge =
+      mode === 'auto'
+        ? lang === 'en'
+          ? `Auto (${rateStr})`
+          : `Theo tuổi (${rateStr})`
+        : rate <= 0.8
+          ? lang === 'en'
+            ? `${rateStr} · Very slow`
+            : `${rateStr} · Rất chậm`
+          : rate <= 0.95
+            ? lang === 'en'
+              ? `${rateStr} · Slow`
+              : `${rateStr} · Chậm rõ`
+            : rate <= 1.05
+              ? lang === 'en'
+                ? `${rateStr} · Natural`
+                : `${rateStr} · Chuẩn tự nhiên`
+              : rate <= 1.2
+                ? lang === 'en'
+                  ? `${rateStr} · Fast`
+                  : `${rateStr} · Nhanh`
+                : lang === 'en'
+                  ? `${rateStr} · Very fast`
+                  : `${rateStr} · Rất nhanh`;
+
+    const presets = [
+      { id: 'auto', label: ui.speedPresetAuto, active: mode === 'auto' },
+      { id: '0.75', label: '🐢 0.75×', active: mode === 'custom' && Math.abs(rate - 0.75) < 0.01 },
+      { id: '0.85', label: '🚶 0.85×', active: mode === 'custom' && Math.abs(rate - 0.85) < 0.01 },
+      { id: '1', label: '🙂 1.0×', active: mode === 'custom' && Math.abs(rate - 1.0) < 0.01 },
+      { id: '1.15', label: '🐇 1.15×', active: mode === 'custom' && Math.abs(rate - 1.15) < 0.01 },
+      { id: '1.3', label: '🚀 1.3×', active: mode === 'custom' && Math.abs(rate - 1.3) < 0.01 }
+    ];
+
+    return `
+      <div class="speed-preset-grid">
+        ${presets
+          .map(
+            (p) =>
+              `<button type="button" class="speed-preset-btn ${p.active ? 'active' : ''}" data-sp-preset="${p.id}">${p.label}</button>`
+          )
+          .join('')}
+      </div>
+
+      <div class="speed-control-card">
+        <div class="speed-card-head">
+          <span>${ui.speedVoiceLabel}</span>
+          <strong class="speed-val-pill" id="${prefix}-rate-val">${modeBadge}</strong>
+        </div>
+        <div class="speed-slider-row">
+          <button type="button" class="step-btn" id="${prefix}-rate-dec" aria-label="Giảm tốc độ">−</button>
+          <input
+            type="range"
+            class="speed-range"
+            id="${prefix}-rate-range"
+            min="0.65"
+            max="1.35"
+            step="0.05"
+            value="${rate.toFixed(2)}"
+          />
+          <button type="button" class="step-btn" id="${prefix}-rate-inc" aria-label="Tăng tốc độ">+</button>
+        </div>
+        <div class="speed-ticks"><span>0.65×</span><span>1.0×</span><span>1.35×</span></div>
+      </div>
+
+      <div class="speed-control-card">
+        <div class="speed-card-head">
+          <span>${ui.speedAutoDelayLabel}</span>
+          <strong class="speed-val-pill" id="${prefix}-delay-val">${ui.speedSeconds(delaySecStr)}</strong>
+        </div>
+        <div class="speed-slider-row">
+          <button type="button" class="step-btn" id="${prefix}-delay-dec" aria-label="Nhanh hơn">−</button>
+          <input
+            type="range"
+            class="speed-range"
+            id="${prefix}-delay-range"
+            min="500"
+            max="3000"
+            step="250"
+            value="${delayMs}"
+          />
+          <button type="button" class="step-btn" id="${prefix}-delay-inc" aria-label="Chậm hơn">+</button>
+        </div>
+        <div class="speed-ticks"><span>0.5s</span><span>1.5s</span><span>3.0s</span></div>
+      </div>
+    `;
+  }
+
+  function bindSpeedControls(container, prefix, onReRender) {
+    const setCustomRate = (nextVal) => {
+      const clamped = clampSpeed(nextVal);
+      store.updateSettings({ speechSpeedMode: 'custom', customSpeed: clamped });
+      onReRender();
+    };
+    const setAutoDelay = (nextMs) => {
+      const clamped = clampAutoDelay(nextMs);
+      store.updateSettings({ autoPlayDelayMs: clamped });
+      onReRender();
+    };
+
+    container.querySelectorAll('[data-sp-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hapticTap();
+        sfx('pop');
+        const val = btn.dataset.spPreset;
+        if (val === 'auto') {
+          store.updateSettings({ speechSpeedMode: 'auto' });
+          onReRender();
+        } else {
+          setCustomRate(parseFloat(val));
+        }
+      });
+    });
+
+    const rateRange = container.querySelector(`#${prefix}-rate-range`);
+    const rateValEl = container.querySelector(`#${prefix}-rate-val`);
+    if (rateRange) {
+      rateRange.addEventListener('input', () => {
+        const v = clampSpeed(rateRange.value);
+        const tag = `${v.toFixed(2).replace(/\.?0+$/, '')}×`;
+        if (rateValEl) rateValEl.textContent = tag;
+      });
+      rateRange.addEventListener('change', () => {
+        hapticTap();
+        setCustomRate(rateRange.value);
+      });
+    }
+    const rateDec = container.querySelector(`#${prefix}-rate-dec`);
+    const rateInc = container.querySelector(`#${prefix}-rate-inc`);
+    if (rateDec) {
+      rateDec.addEventListener('click', () => {
+        hapticTap();
+        sfx('pop');
+        setCustomRate(getSpeedProfile().mp3Rate - 0.05);
+      });
+    }
+    if (rateInc) {
+      rateInc.addEventListener('click', () => {
+        hapticTap();
+        sfx('pop');
+        setCustomRate(getSpeedProfile().mp3Rate + 0.05);
+      });
+    }
+
+    const delayRange = container.querySelector(`#${prefix}-delay-range`);
+    const delayValEl = container.querySelector(`#${prefix}-delay-val`);
+    if (delayRange) {
+      delayRange.addEventListener('input', () => {
+        const ms = clampAutoDelay(delayRange.value);
+        const s = (ms / 1000).toFixed(2).replace(/\.?0+$/, '');
+        if (delayValEl) delayValEl.textContent = t().speedSeconds(s);
+      });
+      delayRange.addEventListener('change', () => {
+        hapticTap();
+        setAutoDelay(delayRange.value);
+      });
+    }
+    const delayDec = container.querySelector(`#${prefix}-delay-dec`);
+    const delayInc = container.querySelector(`#${prefix}-delay-inc`);
+    if (delayDec) {
+      delayDec.addEventListener('click', () => {
+        hapticTap();
+        sfx('pop');
+        setAutoDelay((store.settings.autoPlayDelayMs ?? 1300) - 250);
+      });
+    }
+    if (delayInc) {
+      delayInc.addEventListener('click', () => {
+        hapticTap();
+        sfx('pop');
+        setAutoDelay((store.settings.autoPlayDelayMs ?? 1300) + 250);
+      });
+    }
+  }
+
+  function openSpeedPicker() {
+    stopSpeech();
+    clearTimerRefresh();
+    overlayEl.hidden = false;
+
+    const renderPicker = () => {
+      const ui = t();
+      overlayEl.innerHTML = `
+        <div class="modal-box speed-modal-box">
+          <div class="modal-head">
+            <h2>⚡ ${ui.speedTitle}</h2>
+            <button class="close-x" id="speed-close" aria-label="${ui.closeAria}">✕</button>
+          </div>
+          <div class="dash-body">
+            <div class="dash-section">
+              ${renderSpeedControlsHtml('sp')}
+              <button class="btn-sm alt-test-btn" id="sp-preview-btn" type="button">${ui.speedTestBtn}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      overlayEl.querySelector('#speed-close').addEventListener('click', () => {
+        sfx('pop');
+        closeModal();
+      });
+
+      bindSpeedControls(overlayEl, 'sp', renderPicker);
+
+      overlayEl.querySelector('#sp-preview-btn').addEventListener('click', () => {
+        hapticTap();
+        if (!store.settings.tts || !store.settings.sfx) {
+          store.updateSettings({ tts: true, sfx: true });
+        }
+        muteActivePlayback(false);
+        testTabletSound(getLang());
+      });
+    };
+
+    renderPicker();
   }
 
   function openLanguagePicker() {
@@ -381,12 +616,8 @@ export function createParentController({
           </button>
 
           <div class="seg-group">
-            <span>${ui.setRate}</span>
-            <div class="seg-btns">
-              <button class="seg-btn ${(settings.speechSpeedMode || 'auto') === 'auto' ? 'active' : ''}" data-speed="auto">${ui.rateAuto}</button>
-              <button class="seg-btn ${settings.speechSpeedMode === 'very_slow' ? 'active' : ''}" data-speed="very_slow">${ui.rateSlow}</button>
-              <button class="seg-btn ${settings.speechSpeedMode === 'normal' ? 'active' : ''}" data-speed="normal">${ui.rateNormal}</button>
-            </div>
+            <span>⚡ ${ui.speedTitle}</span>
+            ${renderSpeedControlsHtml('dash')}
           </div>
 
           <div class="seg-group">
@@ -572,12 +803,7 @@ export function createParentController({
         store.updateSettings({ haptics: e.target.checked });
         if (e.target.checked) hapticTap();
       });
-      overlayEl.querySelectorAll('[data-speed]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          store.updateSettings({ speechSpeedMode: btn.dataset.speed });
-          renderDashboard();
-        });
-      });
+      bindSpeedControls(overlayEl, 'dash', renderDashboard);
       overlayEl.querySelectorAll('[data-theme]').forEach((btn) => {
         btn.addEventListener('click', () => {
           store.updateSettings({ theme: btn.dataset.theme });
@@ -638,6 +864,7 @@ export function createParentController({
       openGate(() => openDashboard());
     },
     openLanguagePicker,
+    openSpeedPicker,
     showTimeUpLock,
     isOpen() {
       return !overlayEl.hidden;

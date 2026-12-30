@@ -383,10 +383,16 @@ button:focus-visible {
   padding: 0 15px;
 }
 
-.lang-pill {
+.lang-pill,
+.speed-pill {
   font-size: 14px;
   padding: 0 11px;
   white-space: nowrap;
+}
+
+.speed-pill.customized {
+  background: var(--sun);
+  color: #3a2a1e;
 }
 
 .lang-bar {
@@ -455,12 +461,22 @@ button:focus-visible {
   color: #3a2a1e;
 }
 
-@media (max-width: 430px) {
-  .icon-btn { width: 40px; height: 40px; font-size: 18px; }
-  .pill-btn { height: 40px; padding: 0 9px; font-size: 14px; white-space: nowrap; }
-  .star-pill { font-size: 15px; padding: 0 10px; white-space: nowrap; }
-  .lang-pill { font-size: 12.5px; padding: 0 8px; white-space: nowrap; }
-  #profile-name { max-width: 56px; }
+@media (max-width: 460px) {
+  #top {
+    gap: 5px;
+    padding-left: calc(env(safe-area-inset-left, 0px) + 8px);
+    padding-right: calc(env(safe-area-inset-right, 0px) + 8px);
+  }
+  .top-left,
+  .top-right {
+    gap: 5px;
+  }
+  .icon-btn { width: 36px; height: 36px; font-size: 16px; }
+  .pill-btn { height: 36px; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+  .star-pill { font-size: 13.5px; padding: 0 8px; white-space: nowrap; }
+  .lang-pill,
+  .speed-pill { font-size: 12px; padding: 0 7px; white-space: nowrap; }
+  #profile-name { max-width: 44px; }
 }
 
 .star-pill,
@@ -2567,6 +2583,108 @@ button:focus-visible {
   background: var(--card);
   color: var(--cloth);
   border: 1px solid rgba(232, 80, 58, 0.3);
+}
+
+/* Bộ tự chỉnh tốc độ đọc & nhịp chuyển thẻ Tự chạy (thân thiện ngón tay trên iPad/điện thoại) */
+.speed-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.speed-preset-btn {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-soft);
+  padding: 9px 6px;
+  font-weight: 800;
+  font-size: 13.5px;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.speed-preset-btn.active {
+  background: var(--sun);
+  border-color: var(--cloth);
+  color: #3a2a1e;
+}
+
+.speed-preset-btn:active {
+  transform: translateY(2px);
+}
+
+.speed-control-card {
+  background: var(--card-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.speed-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.speed-val-pill {
+  background: var(--card);
+  color: var(--cloth);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.speed-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-btn {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 3px 0 var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:active {
+  transform: translateY(2px);
+}
+
+.speed-range {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  accent-color: var(--cloth);
+  cursor: pointer;
+}
+
+.speed-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 0 46px;
 }
 
 /* Nút kiểm tra loa trong Góc phụ huynh & Thanh bật âm thanh dự phòng trên Tablet */

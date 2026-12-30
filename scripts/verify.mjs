@@ -175,12 +175,27 @@ check('dist/index.html đã xóa sạch meta claude:search', !distHtml.includes(
 check('Bản iOS không đăng ký Service Worker (tránh lỗi cache WKWebView)', !iosHtml.includes('serviceWorker'));
 check('ios/App/App/public/index.html khớp với dist/index.html', distHtml === iosHtml);
 check(
-  'Engine âm thanh Tablet hỗ trợ Web Audio decodeAudioData, audioSession=playback & phục hồi trạng thái interrupted',
+  'Engine âm thanh Tablet hỗ trợ Web Audio decodeAudioData, audioSession=playback, tự chỉnh tốc độ giữ cao độ & phục hồi trạng thái interrupted',
   audioSrc.includes('decodeAudioData') &&
     audioSrc.includes('audioSession') &&
     audioSrc.includes("ctx.state !== 'running'") &&
-    audioSrc.includes('SILENT_WAV_URI')
+    audioSrc.includes('SILENT_WAV_URI') &&
+    audioSrc.includes('fetchBlobUrl') &&
+    audioSrc.includes('clampSpeed')
 );
+const { clampSpeed, clampAutoDelay, getSpeedProfile } = await import('../src/services/audio.js');
+store.updateSettings({ speechSpeedMode: 'custom', customSpeed: 0.75, autoPlayDelayMs: 2250 });
+const spCustom = getSpeedProfile();
+check(
+  'Chế độ tự chỉnh tốc độ (0.65×–1.35×) & nhịp Tự chạy (500–3000ms) hoạt động chính xác',
+  clampSpeed(0.2) === 0.65 &&
+    clampSpeed(2.5) === 1.35 &&
+    clampAutoDelay(100) === 500 &&
+    clampAutoDelay(9999) === 3000 &&
+    spCustom.mp3Rate === 0.75 &&
+    spCustom.autoPlayDelayMs === 2250
+);
+store.updateSettings({ speechSpeedMode: 'auto', customSpeed: 1.0, autoPlayDelayMs: 1300 });
 check(
   'Service Worker PWA bỏ qua HTTP Range request (chống mất tiếng Safari iPadOS) & cache riêng MP3 không trả nhầm index.html',
   pwaSw.includes("req.headers.has('range')") &&

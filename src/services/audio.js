@@ -45,8 +45,11 @@ export const ANIMAL_SFX_URLS = {
 };
 
 const MAX_DECODED_CACHE = 80;
+const MAX_BLOB_CACHE = 60;
 const decodedBufferCache = new Map(); // url -> AudioBuffer (LRU)
 const inflightDecode = new Map(); // url -> Promise<AudioBuffer>
+const blobUrlCache = new Map(); // url -> blob: string (LRU, dùng cho tốc độ tùy chỉnh giữ nguyên cao độ giọng)
+const inflightBlob = new Map(); // url -> Promise<string>
 
 let currentAgeId = null;
 let audioCtx = null;
@@ -119,16 +122,75 @@ export function setActiveAge(ageId) {
   currentAgeId = typeof ageId === 'number' ? ageId : null;
 }
 
+export function clampSpeed(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 1.0;
+  return Math.round(Math.min(1.35, Math.max(0.65, n)) * 20) / 20;
+}
+
+export function clampAutoDelay(ms) {
+  const n = Number(ms);
+  if (!Number.isFinite(n)) return 1300;
+  return Math.round(Math.min(3000, Math.max(500, n)) / 250) * 250;
+}
+
 export function getSpeedProfile() {
   const mode = store.settings.speechSpeedMode || 'auto';
+  const autoPlayDelayMs = clampAutoDelay(store.settings.autoPlayDelayMs ?? 1300);
+
+  if (mode === 'custom') {
+    const rate = clampSpeed(store.settings.customSpeed ?? 1.0);
+    const ttsRate = Math.min(1.45, Math.max(0.55, Number((0.88 * rate).toFixed(2))));
+    const pauseMs = Math.round(Math.min(680, Math.max(120, 300 / rate)));
+    const nextDelayMs = Math.round(Math.min(920, Math.max(180, 420 / rate)));
+    const tag = `${rate.toFixed(2).replace(/\.?0+$/, '')}×`;
+    return {
+      mode: 'custom',
+      mp3Rate: rate,
+      ttsRate,
+      pauseMs,
+      nextDelayMs,
+      autoPlayDelayMs,
+      labelVi: `Tự chỉnh (${tag})`,
+      labelEn: `Custom (${tag})`
+    };
+  }
   if (mode === 'very_slow') {
-    return { mp3Rate: 0.95, ttsRate: 0.72, pauseMs: 540, nextDelayMs: 740, labelVi: 'Rất chậm', labelEn: 'Very slow' };
+    return {
+      mode: 'very_slow',
+      mp3Rate: 0.80,
+      ttsRate: 0.72,
+      pauseMs: 540,
+      nextDelayMs: 740,
+      autoPlayDelayMs,
+      labelVi: 'Rất chậm (0.8×)',
+      labelEn: 'Very slow (0.8×)'
+    };
   }
   if (mode === 'normal') {
-    return { mp3Rate: 1.02, ttsRate: 0.94, pauseMs: 190, nextDelayMs: 230, labelVi: 'Vừa', labelEn: 'Normal' };
+    return {
+      mode: 'normal',
+      mp3Rate: 1.05,
+      ttsRate: 0.94,
+      pauseMs: 190,
+      nextDelayMs: 230,
+      autoPlayDelayMs,
+      labelVi: 'Nhanh nhẹ (1.05×)',
+      labelEn: 'Brisk (1.05×)'
+    };
   }
   const age = currentAgeId !== null ? currentAgeId : (store.activeProfile?.preferredAge ?? 0);
-  return AGE_SPEED_PROFILES[age] || AGE_SPEED_PROFILES[0];
+  const base = AGE_SPEED_PROFILES[age] || AGE_SPEED_PROFILES[0];
+  return { mode: 'auto', ...base, autoPlayDelayMs };
+}
+
+export function getSpeedBadgeLabel() {
+  const prof = getSpeedProfile();
+  const r = prof.mp3Rate;
+  const numStr = r === 1 ? '1×' : `${r.toFixed(2).replace(/0$/, '')}×`;
+  if (r <= 0.9) return `🐢 ${numStr}`;
+  if (r >= 1.1) return `🐇 ${numStr}`;
+  return `⚡ ${numStr}`;
 }
 
 function ensureAudioCtx() {
@@ -766,16 +828,79 @@ function playViaHtmlAudio(url, myToken, mp3Rate) {
   });
 }
 
+function putCachedBlobUrl(url, blobUrl) {
+  if (blobUrlCache.has(url)) {
+    blobUrlCache.delete(url);
+  } else if (blobUrlCache.size >= MAX_BLOB_CACHE) {
+    const oldestEntry = blobUrlCache.entries().next().value;
+    if (oldestEntry) {
+      blobUrlCache.delete(oldestEntry[0]);
+      try {
+        URL.revokeObjectURL(oldestEntry[1]);
+      } catch {
+        // Bỏ qua
+      }
+    }
+  }
+  blobUrlCache.set(url, blobUrl);
+}
+
+// Tải MP3 qua fetch() chuẩn (không gửi Range header, tương thích 100% SW offline & Safari iPadOS) rồi tạo Blob URL trong bộ nhớ
+async function fetchBlobUrl(url) {
+  if (blobUrlCache.has(url)) {
+    const cached = blobUrlCache.get(url);
+    blobUrlCache.delete(url);
+    blobUrlCache.set(url, cached);
+    return cached;
+  }
+  if (inflightBlob.has(url)) {
+    return inflightBlob.get(url);
+  }
+  const task = (async () => {
+    const resp = await fetch(url, { cache: 'default' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const ct = (resp.headers.get('content-type') || '').toLowerCase();
+    if (ct.includes('text/html')) throw new Error('Unexpected HTML response for audio');
+    const raw = await resp.arrayBuffer();
+    if (!raw || raw.byteLength < 256) throw new Error('Empty audio payload');
+    const blob = new Blob([raw], { type: 'audio/mpeg' });
+    const bUrl = URL.createObjectURL(blob);
+    putCachedBlobUrl(url, bUrl);
+    return bUrl;
+  })().finally(() => {
+    inflightBlob.delete(url);
+  });
+  inflightBlob.set(url, task);
+  return task;
+}
+
 async function playRecordedClip(url, myToken, forceNormalRate = false) {
   const mp3Rate = forceNormalRate ? 1.0 : getSpeedProfile().mp3Rate;
+  const isCustomRate = Math.abs(mp3Rate - 1.0) >= 0.02;
 
-  // Ưu tiên 1: Web Audio API (siêu ổn định trên iPadOS Safari, iPad PWA & máy tính bảng Android)
+  // Khi người dùng tự chỉnh tốc độ khác 1.0x (vd 0.7x hoặc 1.25x):
+  // Ưu tiên phát Blob URL qua <audio playsinline preservesPitch=true> để GIỮ NGUYÊN CAO ĐỘ GIỌNG TỰ NHIÊN (không bị ồm hay ré),
+  // đồng thời không bao giờ dính lỗi Range/206 của SW. Nếu trình duyệt tablet chặn <audio>, tự động dự phòng mượt sang Web Audio API!
+  if (isCustomRate && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+    try {
+      const bUrl = await fetchBlobUrl(url);
+      if (myToken !== speechToken) return 'aborted';
+      const blobStatus = await playViaHtmlAudio(bUrl, myToken, mp3Rate);
+      if (blobStatus === 'ok' || blobStatus === 'aborted' || myToken !== speechToken) {
+        return blobStatus;
+      }
+    } catch {
+      // Rơi xuống Web Audio API bên dưới
+    }
+  }
+
+  // Ưu tiên chính (1.0x & tiếng kêu thật con vật) + Dự phòng chống chặn autoplay: Web Audio API
   const webStatus = await playViaWebAudio(url, myToken, mp3Rate);
   if (webStatus === 'ok' || webStatus === 'aborted' || myToken !== speechToken) {
     return webStatus;
   }
 
-  // Ưu tiên 2: Dự phòng sang <audio playsinline>
+  // Dự phòng cuối: <audio playsinline> trực tiếp
   const htmlStatus = await playViaHtmlAudio(url, myToken, mp3Rate);
   if (htmlStatus === 'ok' || htmlStatus === 'aborted' || myToken !== speechToken) {
     return htmlStatus;

@@ -15,7 +15,7 @@ import { ANIMALS } from '../data/animals.js';
 import { ANIMAL_SVGS } from '../components/animalArt.js';
 import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech } from '../services/audio.js';
+import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech, getSpeedProfile } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
 import { renderBear, animateBear } from '../components/bear.js';
 import { createTopicDeckGames } from './topicGames.js';
@@ -159,7 +159,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
               if (autoPlaying && viewEl.contains(stage)) {
                 showAnimal((cur + 1) % ANIMALS.length, true);
               }
-            }, 1400);
+            }, getSpeedProfile().autoPlayDelayMs);
           }
         }
       );
@@ -354,7 +354,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
             if (autoPlaying && viewEl.contains(cardEl)) {
               selectLetter((cur + 1) % VI_LETTERS.length, true);
             }
-          }, 1250);
+          }, getSpeedProfile().autoPlayDelayMs);
         }
       });
     }
@@ -582,7 +582,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
             if (autoPlaying && viewEl.contains(cardEl)) {
               selectLetter((cur + 1) % 26, true);
             }
-          }, 1250);
+          }, getSpeedProfile().autoPlayDelayMs);
         }
       });
     }
