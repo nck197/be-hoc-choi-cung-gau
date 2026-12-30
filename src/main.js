@@ -11,7 +11,17 @@ import { AGE_TOPICS } from './data/topics.js';
 import { TOPIC_ICON_SVGS } from './components/topicArt.js';
 import { getLang, t, formatSay, filterSpeech, LANG_OPTIONS } from './data/i18n.js';
 import { store } from './services/storage.js';
-import { sfx, speakSeq, stopSpeech, muteActivePlayback, unlockAudioOnGesture, setActiveAge } from './services/audio.js';
+import {
+  sfx,
+  speakSeq,
+  stopSpeech,
+  muteActivePlayback,
+  unlockAudioOnGesture,
+  primeAudioInGesture,
+  resumeAudioOnForeground,
+  onAudioBlockedChange,
+  setActiveAge
+} from './services/audio.js';
 import { hapticTap } from './services/haptics.js';
 import { renderBear, animateBear } from './components/bear.js';
 import { setWorldByAge } from './components/worldScene.js';
@@ -24,6 +34,7 @@ const $ = (id) => document.getElementById(id);
 const viewEl = $('view');
 const overlayEl = $('ov');
 const toastEl = $('toast');
+const audioUnlockEl = $('audio-unlock-bar');
 
 let currentAge = null;
 let currentTopic = null;
@@ -170,7 +181,7 @@ function showAgeMenu() {
   const lang = getLang();
   const ui = t();
   const greet = formatSay(`Hello, ${p.name}!`, `Xin chào, ${p.name}!`);
-  const subText = lang === 'both' ? ui.agePromptSub : lang === 'en' ? ui.agePromptSub : ui.agePromptSub;
+  const subText = ui.agePromptSub;
 
   const quest = store.getDailyQuest();
   const qDone = Math.min(quest.gamesToday, quest.target);
@@ -553,16 +564,45 @@ $('gear').addEventListener('click', () => {
   parentCtrl.openFromGear();
 });
 
-// --- Bộ đếm thời gian chơi thông minh ---
+// --- Bộ đếm thời gian chơi thông minh & Tự phục hồi âm thanh trên máy tính bảng ---
 document.addEventListener('visibilitychange', () => {
   appForeground = document.visibilityState === 'visible';
   if (!appForeground) stopSpeech();
+  else resumeAudioOnForeground();
 });
+
+window.addEventListener('pageshow', () => {
+  resumeAudioOnForeground();
+});
+
+window.addEventListener('focus', () => {
+  resumeAudioOnForeground();
+});
+
+if (audioUnlockEl) {
+  onAudioBlockedChange((blocked) => {
+    const soundEnabled = store.settings.tts || store.settings.sfx;
+    if (blocked && soundEnabled) {
+      audioUnlockEl.textContent =
+        getLang() === 'en' ? '🔊 Tap here to turn on sound' : '🔊 Chạm vào đây để bật âm thanh';
+      audioUnlockEl.hidden = false;
+    } else {
+      audioUnlockEl.hidden = true;
+    }
+  });
+
+  audioUnlockEl.addEventListener('click', () => {
+    hapticTap();
+    primeAudioInGesture(true);
+    sfx('pop');
+  });
+}
 
 if (Capacitor.isNativePlatform()) {
   App.addListener('appStateChange', ({ isActive }) => {
     appForeground = isActive;
     if (!isActive) stopSpeech();
+    else resumeAudioOnForeground();
   }).catch(() => {});
 }
 

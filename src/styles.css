@@ -967,6 +967,12 @@ button:focus-visible {
   }
 }
 
+@media (min-width: 900px) {
+  .animal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .animal-tile {
   border: 3px solid rgba(255, 255, 255, 0.85);
   border-radius: 28px;
@@ -1141,6 +1147,12 @@ button:focus-visible {
 
 :root[data-theme="dark"] .lt.special {
   color: #fcd34d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lt.special {
+    color: #fcd34d;
+  }
 }
 
 .vi-legend {
@@ -2152,11 +2164,33 @@ button:focus-visible {
   background: rgba(15, 23, 42, 0.8);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .topic-bar {
+    background: rgba(30, 41, 59, 0.88);
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+  :root:not([data-theme="light"]) .topic-banner-pill {
+    background: #1e293b;
+    color: #fda4af;
+  }
+  :root:not([data-theme="light"]) .topic-mode-badge {
+    background: rgba(15, 23, 42, 0.8);
+  }
+}
+
 @media (min-width: 720px) {
   .topic-card-grid {
     grid-template-columns: repeat(3, 1fr);
     max-width: 820px;
     gap: 18px;
+  }
+}
+
+@media (min-width: 940px) {
+  .topic-card-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 880px;
+    gap: 16px;
   }
 }
 
@@ -2183,6 +2217,12 @@ button:focus-visible {
 
 [data-theme="dark"] .quest-strip.done {
   background: linear-gradient(90deg, #14532d 0%, #1e293b 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .quest-strip.done {
+    background: linear-gradient(90deg, #14532d 0%, #1e293b 100%);
+  }
 }
 
 .quest-info {
@@ -2300,6 +2340,12 @@ button:focus-visible {
   background: #14532d;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wardrobe-card.equipped {
+    background: #14532d;
+  }
+}
+
 .wardrobe-card.can-buy {
   border-color: #f59e0b;
 }
@@ -2348,12 +2394,45 @@ button:focus-visible {
 /* Màn hình Tập tô nét chữ & số bằng ngón tay (Tracing) */
 .trace-screen {
   width: 100%;
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.trace-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.trace-left,
+.trace-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 760px) {
+  .trace-body {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+  }
+  .trace-left {
+    flex: 0 0 340px;
+  }
+  .trace-right {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .trace-head {
@@ -2488,6 +2567,37 @@ button:focus-visible {
   background: var(--card);
   color: var(--cloth);
   border: 1px solid rgba(232, 80, 58, 0.3);
+}
+
+/* Nút kiểm tra loa trong Góc phụ huynh & Thanh bật âm thanh dự phòng trên Tablet */
+.alt-test-btn {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--sun);
+  color: #3a2a1e;
+  box-shadow: 0 3px 0 rgba(180, 120, 0, 0.25);
+}
+
+.audio-unlock-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+  transform: translateX(-50%);
+  z-index: 65;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  padding: 11px 22px;
+  background: linear-gradient(180deg, #ff7b54 0%, #e8503a 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 16px;
+  white-space: nowrap;
+  box-shadow: 0 6px 0 #b91c1c, 0 12px 24px rgba(0, 0, 0, 0.24);
+  animation: pulse 0.9s ease-in-out infinite alternate;
+}
+
+.audio-unlock-bar[hidden] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

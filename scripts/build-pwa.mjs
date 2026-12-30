@@ -16,14 +16,14 @@ execSync('npx vite build --outDir docs/app --emptyOutDir', {
   stdio: 'inherit'
 });
 
-// 2. Quét toàn bộ file tĩnh trong docs/app để precache 100% offline trên iPhone/iPad
+// 2. Quét toàn bộ file tĩnh trong docs/app để precache 100% offline trên iPhone/iPad/Android Tablet
 function walk(dir, base = '') {
   const list = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const rel = base ? `${base}/${entry.name}` : entry.name;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      // Giọng đọc MP3 được cache tự động ngay khi phát để trang mở tức thì (< 0.5s)
+      // File MP3 giọng đọc được lưu riêng vào AUDIO_CACHE khi phát để app mở tức thì (< 0.5s)
       if (rel === 'audio') continue;
       list.push(...walk(full, rel));
     } else if (entry.name !== 'sw.js') {
@@ -34,10 +34,14 @@ function walk(dir, base = '') {
 }
 
 const filesToCache = ['./', ...walk(outDir)];
-const cacheVersion = `behocchoi-pwa-v2-${Date.now().toString(36)}`;
+const cacheVersion = `behocchoi-app-v3-${Date.now().toString(36)}`;
+const audioCacheName = 'behocchoi-audio-v3';
 
-const swCode = `// Service Worker offline-first cho Bé học chơi cùng Gấu (Web/PWA trên iPhone & iPad)
+const swCode = `// Service Worker offline-first tối ưu cho iPhone, iPad & máy tính bảng Android (v3)
+// - Bỏ qua mọi request có header Range để không bao giờ phá vỡ HTTP 206 Partial Content của <audio> Safari iPadOS
+// - Cache riêng tệp MP3 (fetch thường từ Web Audio API) vào AUDIO_CACHE, không bao giờ trả index.html thay cho MP3
 const CACHE = ${JSON.stringify(cacheVersion)};
+const AUDIO_CACHE = ${JSON.stringify(audioCacheName)};
 const ASSETS = ${JSON.stringify(filesToCache, null, 2)};
 
 self.addEventListener('install', (event) => {
@@ -49,16 +53,30 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== CACHE && k !== AUDIO_CACHE)
+            .map((k) => caches.delete(k))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  if (event.request.mode === 'navigate') {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  // QUAN TRỌNG CHO IPAD/IOS SAFARI: Tuyệt đối không chặn các yêu cầu Range (bytes=...) của <audio>
+  if (req.headers.has('range')) return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
+      fetch(req)
         .then((resp) => {
           if (resp && resp.status === 200) {
             const copy = resp.clone();
@@ -70,18 +88,40 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((resp) => {
-          if (resp && resp.status === 200 && resp.type === 'basic') {
-            const copy = resp.clone();
-            caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+
+  // Xử lý riêng tệp âm thanh .mp3 (fetch từ Web Audio API): cache bền vững & không bao giờ trả nhầm HTML
+  if (url.pathname.endsWith('.mp3')) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached && cached.status === 200) {
+            const ct = (cached.headers.get('content-type') || '').toLowerCase();
+            if (!ct.includes('text/html')) return cached;
           }
-          return resp;
+          return fetch(req).then((resp) => {
+            const ct = (resp.headers.get('content-type') || '').toLowerCase();
+            if (resp && resp.status === 200 && resp.type === 'basic' && !ct.includes('text/html')) {
+              cache.put(req, resp.clone());
+            }
+            return resp;
+          });
         })
-        .catch(() => caches.match('./index.html'));
+      )
+    );
+    return;
+  }
+
+  // Các tài nguyên tĩnh khác (JS/CSS/PNG/manifest)
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((resp) => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const copy = resp.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return resp;
+      });
     })
   );
 });
@@ -89,10 +129,10 @@ self.addEventListener('fetch', (event) => {
 
 fs.writeFileSync(path.join(outDir, 'sw.js'), swCode, 'utf8');
 
-// 3. Nhúng đoạn đăng ký Service Worker riêng vào docs/app/index.html
+// 3. Nhúng đoạn đăng ký & tự động cập nhật Service Worker riêng vào docs/app/index.html
 const indexPath = path.join(outDir, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
-const swRegisterTag = `<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>`;
+const swRegisterTag = `<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){if(reg&&reg.update)reg.update().catch(function(){});}).catch(function(){});});}</script>`;
 if (!html.includes('sw.js')) {
   html = html.replace('</body>', `  ${swRegisterTag}\n</body>`);
   fs.writeFileSync(indexPath, html, 'utf8');

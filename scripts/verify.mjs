@@ -166,12 +166,27 @@ store.updateSettings({ language: 'vi' });
 check('Chế độ Tiếng Việt chỉ đọc giọng vi-VN và hiển thị UI tiếng Việt', filterSpeech([['Hello', 'en-US'], ['Xin chào', 'vi-VN']]).every(([, l]) => l === 'vi-VN') && t().chooseLang === 'Chọn ngôn ngữ' && formatSay('Hello', 'Xin chào').primary === 'Xin chào');
 store.updateSettings({ language: 'both' });
 
-console.log('\n2. Kiểm tra bản build Web & đồng bộ iOS');
+console.log('\n2. Kiểm tra bản build Web, PWA Service Worker (Tablet Audio) & đồng bộ iOS');
 const distHtml = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
 const iosHtml = fs.readFileSync(path.join(root, 'ios/App/App/public/index.html'), 'utf8');
+const audioSrc = fs.readFileSync(path.join(root, 'src/services/audio.js'), 'utf8');
+const pwaSw = fs.readFileSync(path.join(root, 'docs/app/sw.js'), 'utf8');
 check('dist/index.html đã xóa sạch meta claude:search', !distHtml.includes('claude:search'));
 check('Bản iOS không đăng ký Service Worker (tránh lỗi cache WKWebView)', !iosHtml.includes('serviceWorker'));
 check('ios/App/App/public/index.html khớp với dist/index.html', distHtml === iosHtml);
+check(
+  'Engine âm thanh Tablet hỗ trợ Web Audio decodeAudioData, audioSession=playback & phục hồi trạng thái interrupted',
+  audioSrc.includes('decodeAudioData') &&
+    audioSrc.includes('audioSession') &&
+    audioSrc.includes("ctx.state !== 'running'") &&
+    audioSrc.includes('SILENT_WAV_URI')
+);
+check(
+  'Service Worker PWA bỏ qua HTTP Range request (chống mất tiếng Safari iPadOS) & cache riêng MP3 không trả nhầm index.html',
+  pwaSw.includes("req.headers.has('range')") &&
+    pwaSw.includes('AUDIO_CACHE') &&
+    pwaSw.includes("url.pathname.endsWith('.mp3')")
+);
 
 console.log('\n3. Kiểm tra App Icon & Splash Screen chuẩn Apple App Store');
 const appIconPath = path.join(root, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png');

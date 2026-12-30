@@ -182,6 +182,9 @@ export function runQuiz({
   let currentRound = null;
   let missed = false;
   let busy = false;
+  let currentStageEl = null;
+
+  const isAlive = () => Boolean(currentStageEl && viewEl.contains(currentStageEl));
 
   function renderNext() {
     currentRound = buildRound(roundIdx);
@@ -216,6 +219,7 @@ export function runQuiz({
         <div id="choices" class="choices"></div>
       </section>
     `;
+    currentStageEl = viewEl.querySelector('.game-stage');
 
     const setSay = (en, vi) => {
       const a = viewEl.querySelector('#en');
@@ -303,8 +307,10 @@ export function runQuiz({
           );
 
       speakSeq(winSpeech, () => {
+        if (!isAlive()) return;
         const { nextDelayMs } = getSpeedProfile();
         setTimeout(() => {
+          if (!isAlive()) return;
           roundIdx++;
           if (roundIdx < rounds) {
             renderNext();

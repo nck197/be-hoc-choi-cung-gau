@@ -73,24 +73,30 @@ export function createTraceGames({ viewEl, onCelebrate, onToast }) {
           <div class="trace-sub">${hintText}</div>
         </div>
 
-        <div class="trace-pad-wrap">
-          <canvas id="tr-canvas" class="trace-canvas" width="320" height="320"></canvas>
-          <div class="trace-done-badge" id="tr-badge" hidden>🎉 Tuyệt vời!</div>
-        </div>
+        <div class="trace-body">
+          <div class="trace-left">
+            <div class="trace-pad-wrap">
+              <canvas id="tr-canvas" class="trace-canvas" width="320" height="320"></canvas>
+              <div class="trace-done-badge" id="tr-badge" hidden>🎉 Tuyệt vời!</div>
+            </div>
 
-        <div class="trace-meter">
-          <div class="trace-meter-bar"><i id="tr-bar" style="width:0%"></i></div>
-          <span id="tr-pct">0%</span>
-        </div>
+            <div class="trace-meter">
+              <div class="trace-meter-bar"><i id="tr-bar" style="width:0%"></i></div>
+              <span id="tr-pct">0%</span>
+            </div>
 
-        <div class="nav trace-nav">
-          <button class="big" id="tr-pv" aria-label="Trước">◀</button>
-          <button class="big alt" id="tr-clear" aria-label="Tô lại">🧹</button>
-          <button class="big" id="tr-sp" aria-label="Nghe lại">🔊</button>
-          <button class="big" id="tr-nx" aria-label="Tiếp theo">▶</button>
-        </div>
+            <div class="nav trace-nav">
+              <button class="big" id="tr-pv" aria-label="Trước">◀</button>
+              <button class="big alt" id="tr-clear" aria-label="Tô lại">🧹</button>
+              <button class="big" id="tr-sp" aria-label="Nghe lại">🔊</button>
+              <button class="big" id="tr-nx" aria-label="Tiếp theo">▶</button>
+            </div>
+          </div>
 
-        <div class="grid trace-grid ${mode === 'traceVi' ? 'vi-grid' : ''}" id="tr-grid"></div>
+          <div class="trace-right">
+            <div class="grid trace-grid ${mode === 'traceVi' ? 'vi-grid' : ''}" id="tr-grid"></div>
+          </div>
+        </div>
       </section>
     `;
 
@@ -320,24 +326,41 @@ export function createTraceGames({ viewEl, onCelebrate, onToast }) {
       return checkpoints.some((c) => {
         const dx = c.x - pt.x;
         const dy = c.y - pt.y;
-        return dx * dx + dy * dy <= 34 * 34;
+        return dx * dx + dy * dy <= 38 * 38;
       });
     }
 
-    function markHits(pt) {
+    function markHits(pt, prevPt = null) {
       let changed = false;
-      checkpoints.forEach((c) => {
-        if (!c.hit) {
-          const dx = c.x - pt.x;
-          const dy = c.y - pt.y;
-          if (dx * dx + dy * dy <= 28 * 28) {
-            c.hit = true;
-            changed = true;
+      const samples = [pt];
+      if (prevPt) {
+        const dist = Math.hypot(pt.x - prevPt.x, pt.y - prevPt.y);
+        if (dist > 10) {
+          const steps = Math.min(20, Math.ceil(dist / 10));
+          for (let s = 1; s < steps; s++) {
+            const k = s / steps;
+            samples.push({ x: prevPt.x + (pt.x - prevPt.x) * k, y: prevPt.y + (pt.y - prevPt.y) * k });
           }
         }
-      });
+      }
+      for (const sp of samples) {
+        for (const c of checkpoints) {
+          if (!c.hit) {
+            const dx = c.x - sp.x;
+            const dy = c.y - sp.y;
+            if (dx * dx + dy * dy <= 30 * 30) {
+              c.hit = true;
+              changed = true;
+            }
+          }
+        }
+      }
       if (changed) updateProgress();
     }
+
+    // Chặn Safari iPadOS cuộn trang khi bé tô nét bằng ngón tay
+    canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
     canvas.addEventListener('pointerdown', (e) => {
       if (isFinished) return;
@@ -360,8 +383,9 @@ export function createTraceGames({ viewEl, onCelebrate, onToast }) {
       e.preventDefault();
       const pt = getCanvasPt(e);
       if (nearGlyph(pt)) {
+        const prevPt = activeStroke[activeStroke.length - 1];
         activeStroke.push(pt);
-        markHits(pt);
+        markHits(pt, prevPt);
         drawGuideAndInk();
       } else {
         // Nếu bé kéo chệch hẳn ra ngoài chữ thì tạm ngắt nét để không tô lem lung tung

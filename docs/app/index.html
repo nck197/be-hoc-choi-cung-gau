@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>Bé học chơi cùng Gấu</title>
-  <meta name="description" content="Ứng dụng học chữ cái, số, toán và tiếng Anh song ngữ Việt - Anh an toàn, không quảng cáo cho trẻ 2-11 tuổi.">
+  <meta name="description" content="Ứng dụng học theo chủ đề song ngữ Việt - Anh miễn phí, không quảng cáo cho trẻ 1–11 tuổi: 12 con vật tiếng kêu thật, 29 chữ cái Việt, tập tô nét, ghép vần, toán & tiếng Anh.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bé học chơi cùng Gấu – 18 trò chơi song ngữ cho bé 2–11 tuổi">
-  <meta property="og:description" content="Chơi ngay miễn phí trên iPhone, iPad, Android & máy tính! Học chữ cái, đếm số, màu sắc, toán, trí nhớ & sưu tầm 20 Sticker. Không quảng cáo.">
+  <meta property="og:title" content="Bé học chơi cùng Gấu – Học theo chủ đề song ngữ miễn phí cho bé 1–11 tuổi">
+  <meta property="og:description" content="Chơi ngay miễn phí trên iPhone, iPad, máy tính bảng Android & máy tính! Động vật tiếng kêu thật, 29 chữ cái Việt, tập tô nét, ghép vần, toán, tủ đồ Gấu & 24 Sticker. Không quảng cáo.">
   <meta property="og:url" content="https://nck197.github.io/be-hoc-choi-cung-gau/app/">
   <meta property="og:image" content="https://nck197.github.io/be-hoc-choi-cung-gau/share-banner.png">
   <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-hG41fO48.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CSp_J-yC.css">
+  <script type="module" crossorigin src="./assets/index-Bf50qbSp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DfkvIkfb.css">
 </head>
 <body>
   <div id="world-scene" class="world-scene" aria-hidden="true"></div>
@@ -49,8 +49,9 @@
 
   <main id="view" role="main"></main>
   <div id="ov" class="overlay" hidden role="dialog" aria-modal="true"></div>
+  <button id="audio-unlock-bar" class="audio-unlock-bar" hidden type="button"></button>
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){if(reg&&reg.update)reg.update().catch(function(){});}).catch(function(){});});}</script>
 </body>
 </html>

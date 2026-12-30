@@ -481,11 +481,15 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     });
   }
 
-  // 1. Học chữ cái A-Z
+  // 1. Học chữ cái A-Z (hỗ trợ Tự chạy & ghi nhận Nhiệm vụ mỗi ngày)
   function learn() {
     stopSpeech();
     let cur = 0;
     const visited = new Set();
+    let autoPlaying = false;
+    let autoTimer = null;
+    const autoOnTxt = getLang() === 'en' ? '⏸️ Pause' : '⏸️ Dừng';
+    const autoOffTxt = getLang() === 'en' ? '▶️ Auto' : '▶️ Tự chạy';
 
     viewEl.innerHTML = `
       <section class="learn-layout">
@@ -495,6 +499,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
             <button class="big" id="pv" aria-label="Previous">◀</button>
             <button class="big" id="sp" aria-label="Replay">🔊</button>
             <button class="big" id="nx" aria-label="Next">▶</button>
+            <button class="big alt auto-btn" id="en-auto" aria-label="Auto play">${autoOffTxt}</button>
           </div>
         </div>
         <div class="learn-right">
@@ -504,6 +509,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     `;
 
     const grid = viewEl.querySelector('#letter-grid');
+    const cardEl = viewEl.querySelector('#card');
+    const autoBtn = viewEl.querySelector('#en-auto');
     LETTERS.forEach((item, idx) => {
       const b = document.createElement('button');
       b.className = 'lt';
@@ -512,17 +519,35 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
       grid.appendChild(b);
     });
 
-    function selectLetter(i) {
+    function stopAuto() {
+      autoPlaying = false;
+      clearTimeout(autoTimer);
+      if (autoBtn) {
+        autoBtn.textContent = autoOffTxt;
+        autoBtn.classList.remove('active');
+      }
+    }
+
+    function selectLetter(i, fromAuto = false) {
+      if (!viewEl.contains(cardEl)) {
+        stopAuto();
+        return;
+      }
+      clearTimeout(autoTimer);
+      if (!fromAuto && autoPlaying) stopAuto();
       cur = i;
       const x = LETTERS[i];
       const lang = getLang();
       if (!visited.has(i)) {
         visited.add(i);
         if (visited.size === 5) {
-          store.recordGameResult('learn', { correctFirst: 5, total: 5 });
+          const res = store.recordGameResult('learn', { correctFirst: 5, total: 5 });
+          if (res.questCompleted && onToast) {
+            onToast(lang === 'en' ? '🎯 Daily Goal Complete! +3 ⭐' : '🎯 Hoàn thành Nhiệm vụ hôm nay! +3 ⭐');
+          }
         }
       }
-      viewEl.querySelector('#card').innerHTML = `
+      cardEl.innerHTML = `
         <div class="L">${x.c} ${x.c.toLowerCase()}</div>
         <div class="E"><span class="b">${x.e}</span></div>
         <div class="en">${lang === 'vi' ? cap(x.vi) : x.ph}</div>
@@ -551,13 +576,31 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
                 [x.fx, 'en-US'],
                 [x.vi, 'vi-VN']
               ];
-      speakSeq(speech);
+      speakSeq(speech, () => {
+        if (autoPlaying && viewEl.contains(cardEl)) {
+          autoTimer = setTimeout(() => {
+            if (autoPlaying && viewEl.contains(cardEl)) {
+              selectLetter((cur + 1) % 26, true);
+            }
+          }, 1250);
+        }
+      });
     }
 
     viewEl.querySelector('#pv').addEventListener('click', () => selectLetter((cur + 25) % 26));
     viewEl.querySelector('#nx').addEventListener('click', () => selectLetter((cur + 1) % 26));
     viewEl.querySelector('#sp').addEventListener('click', () => selectLetter(cur));
-    viewEl.querySelector('#card').addEventListener('click', () => selectLetter(cur));
+    cardEl.addEventListener('click', () => selectLetter(cur));
+    autoBtn.addEventListener('click', () => {
+      hapticTap();
+      if (autoPlaying) stopAuto();
+      else {
+        autoPlaying = true;
+        autoBtn.textContent = autoOnTxt;
+        autoBtn.classList.add('active');
+        selectLetter(cur, true);
+      }
+    });
 
     selectLetter(0);
   }
@@ -811,9 +854,11 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
       ])
     );
 
+    const memGridEl = viewEl.querySelector('#mem-grid');
     const cards = Array.from(viewEl.querySelectorAll('.mem-card'));
     const enEl = viewEl.querySelector('#mem-en');
     const viEl = viewEl.querySelector('#mem-vi');
+    const isMemAlive = () => Boolean(memGridEl && viewEl.contains(memGridEl));
 
     cards.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
@@ -857,6 +902,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
                 [first.card.vi, 'vi-VN']
               ]),
               () => {
+                if (!isMemAlive()) return;
                 lockBoard = false;
                 if (matchedIds.size === pairCount) {
                   const scoreFirst = moves <= pairCount + 2 ? pairCount : Math.max(1, pairCount - 1);
@@ -878,6 +924,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
             sfx('bad');
             animateBear(viewEl, 'tilt');
             setTimeout(() => {
+              if (!isMemAlive()) return;
               first.btn.classList.remove('open');
               second.btn.classList.remove('open');
               flipped = [];
@@ -929,8 +976,10 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         </section>
       `;
 
+      const spellStageEl = viewEl.querySelector('.game-stage');
       const updateSlots = () => {
-        viewEl.querySelector('#sl').textContent = fill.join(' ');
+        const sl = viewEl.querySelector('#sl');
+        if (sl) sl.textContent = fill.join(' ');
       };
       updateSlots();
 
@@ -988,6 +1037,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
                   { keepEnglishWord: true }
                 ),
                 () => {
+                  if (!spellStageEl || !viewEl.contains(spellStageEl)) return;
                   r++;
                   if (r < words.length) {
                     nextWord();

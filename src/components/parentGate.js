@@ -5,7 +5,7 @@ import { AVATARS, GAME_META } from '../data/content.js';
 import { PRIVACY_HTML } from '../data/privacyContent.js';
 import { getLang, t, LANG_OPTIONS } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, stopSpeech } from '../services/audio.js';
+import { sfx, stopSpeech, muteActivePlayback, testTabletSound } from '../services/audio.js';
 import { hapticTap, hapticError, hapticSuccess } from '../services/haptics.js';
 import { renderBear } from './bear.js';
 
@@ -376,6 +376,10 @@ export function createParentController({
             </label>
           </div>
 
+          <button class="btn-sm alt-test-btn" id="test-sound-btn" type="button">
+            ${lang === 'en' ? '🔊 Test Speaker & Voice' : '🔊 Kiểm tra loa & giọng đọc'}
+          </button>
+
           <div class="seg-group">
             <span>${ui.setRate}</span>
             <div class="seg-btns">
@@ -536,12 +540,34 @@ export function createParentController({
       });
 
       overlayEl.querySelector('#set-tts').addEventListener('change', (e) => {
-        store.updateSettings({ tts: e.target.checked });
+        const on = e.target.checked;
+        store.updateSettings({ tts: on });
+        if (!on) muteActivePlayback(true);
+        else muteActivePlayback(false);
       });
       overlayEl.querySelector('#set-sfx').addEventListener('change', (e) => {
-        store.updateSettings({ sfx: e.target.checked });
-        if (e.target.checked) sfx('pop');
+        const on = e.target.checked;
+        store.updateSettings({ sfx: on });
+        if (on) {
+          muteActivePlayback(false);
+          sfx('pop');
+        }
       });
+      const testSoundBtn = overlayEl.querySelector('#test-sound-btn');
+      if (testSoundBtn) {
+        testSoundBtn.addEventListener('click', () => {
+          hapticTap();
+          if (!store.settings.tts || !store.settings.sfx) {
+            store.updateSettings({ tts: true, sfx: true });
+            const ttsCb = overlayEl.querySelector('#set-tts');
+            const sfxCb = overlayEl.querySelector('#set-sfx');
+            if (ttsCb) ttsCb.checked = true;
+            if (sfxCb) sfxCb.checked = true;
+          }
+          muteActivePlayback(false);
+          testTabletSound(getLang());
+        });
+      }
       overlayEl.querySelector('#set-haptics').addEventListener('change', (e) => {
         store.updateSettings({ haptics: e.target.checked });
         if (e.target.checked) hapticTap();
