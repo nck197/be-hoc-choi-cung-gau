@@ -476,7 +476,8 @@ button:focus-visible {
   .star-pill { font-size: 13.5px; padding: 0 8px; white-space: nowrap; }
   .lang-pill,
   .speed-pill { font-size: 12px; padding: 0 7px; white-space: nowrap; }
-  #profile-name { max-width: 44px; }
+  #profile-name { display: none; }
+  #profile-pill { width: 36px; padding: 0; justify-content: center; }
 }
 
 .star-pill,
