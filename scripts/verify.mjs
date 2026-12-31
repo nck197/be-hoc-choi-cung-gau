@@ -102,13 +102,33 @@ check(
 check('Có 16 bài ghép vần & 14 bài luyện 6 thanh điệu Tiếng Việt', VI_SYLLABLES.length === 16 && VI_TONES.length === 14);
 const audioKeys = Object.keys(AUDIO_MANIFEST);
 check(
-  'Gói giọng đọc MP3 có >= 480 clip hợp lệ (> 1.2KB, không có file 0-byte)',
-  audioKeys.length >= 480 &&
+  'Gói giọng đọc MP3 có >= 750 clip hợp lệ (> 1.2KB, không có file 0-byte, phủ 100% kể cả Từ nâng cao & 24 Sticker)',
+  audioKeys.length >= 750 &&
     audioKeys.every((k) => {
       const fp = path.join(root, 'public', AUDIO_MANIFEST[k].replace(/^\.\//, ''));
       return fs.existsSync(fp) && fs.statSync(fp).size > 1200;
     }),
   `count=${audioKeys.length}`
+);
+check(
+  '100% Từ nâng cao (9–11t), 24 Sticker, Cơ thể bé & Gia đình đều có file MP3 thu sẵn cả Việt & Anh',
+  VOCAB_HARD.every(
+    (w) =>
+      Boolean(AUDIO_MANIFEST[`en|${w.en.toLowerCase()}`]) &&
+      Boolean(AUDIO_MANIFEST[`vi|${w.vi.toLowerCase()}`])
+  ) &&
+    STICKERS.every(
+      (s) =>
+        Boolean(AUDIO_MANIFEST[`en|${s.en.toLowerCase()}`]) &&
+        Boolean(AUDIO_MANIFEST[`vi|${s.vi.toLowerCase()}`])
+    ) &&
+    [...BODY_DECK, ...FAMILY_DECK].every(
+      (it) =>
+        Boolean(AUDIO_MANIFEST[`vi|${it.vi.toLowerCase()}`]) &&
+        Boolean(AUDIO_MANIFEST[`en|${it.en.toLowerCase()}`]) &&
+        Boolean(AUDIO_MANIFEST[`vi|${it.labelVi.toLowerCase()} ở đâu nhỉ?`]) &&
+        Boolean(AUDIO_MANIFEST[`en|where is the ${it.en.toLowerCase()}?`])
+    )
 );
 check(
   '100% 29 chữ cái Việt & 16 bài ghép vần đều có file MP3 thu sẵn',
@@ -175,12 +195,14 @@ check('dist/index.html đã xóa sạch meta claude:search', !distHtml.includes(
 check('Bản iOS không đăng ký Service Worker (tránh lỗi cache WKWebView)', !iosHtml.includes('serviceWorker'));
 check('ios/App/App/public/index.html khớp với dist/index.html', distHtml === iosHtml);
 check(
-  'Engine âm thanh Tablet hỗ trợ Web Audio decodeAudioData, audioSession=playback, tự chỉnh tốc độ giữ cao độ & phục hồi trạng thái interrupted',
+  'Engine âm thanh Tablet hỗ trợ Web Audio decodeAudioData, audioSession=playback, tự chỉnh tốc độ giữ cao độ, retry mạng & watchdog chống treo',
   audioSrc.includes('decodeAudioData') &&
     audioSrc.includes('audioSession') &&
     audioSrc.includes("ctx.state !== 'running'") &&
     audioSrc.includes('SILENT_WAV_URI') &&
     audioSrc.includes('fetchBlobUrl') &&
+    audioSrc.includes('startWatchdog') &&
+    audioSrc.includes('fetchMp3ArrayBuffer') &&
     audioSrc.includes('clampSpeed')
 );
 const { clampSpeed, clampAutoDelay, getSpeedProfile } = await import('../src/services/audio.js');

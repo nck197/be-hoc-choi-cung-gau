@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { LETTERS, PICNIC_ITEMS, VOCAB_BASIC, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
+import { LETTERS, PICNIC_ITEMS, VOCAB_BASIC, VOCAB_HARD, COLORS, SHAPES, MEMORY_POOL, CHEERS } from '../src/data/content.js';
+import { STICKERS } from '../src/data/stickers.js';
 import { VI_LETTERS, VI_SYLLABLES, VI_TONES } from '../src/data/vietnamese.js';
 import { ANIMALS } from '../src/data/animals.js';
 import { TOPIC_DECKS } from '../src/data/topics.js';
@@ -122,6 +123,20 @@ for (const m of MEMORY_POOL) {
 for (const w of VOCAB_BASIC) {
   add('en', `${w.en}!`);
   add('vi', w.vi);
+}
+
+// 9c. 100% Từ vựng nâng cao (9–11 tuổi)
+for (const w of VOCAB_HARD) {
+  add('en', `${w.en}!`);
+  add('vi', w.vi);
+}
+
+// 9d. 100% 24 Sticker & luật mở khóa trong Sổ Sticker
+for (const s of STICKERS) {
+  add('en', `${s.en}!`);
+  add('vi', s.vi);
+  add('en', s.ruleEn);
+  add('vi', s.rule);
 }
 
 // 10. Toàn bộ lời khen & lời hướng dẫn cốt lõi

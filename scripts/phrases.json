@@ -3493,6 +3493,870 @@
   },
   {
     "lang": "en",
+    "text": "library!",
+    "key": "en|library",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "thư viện",
+    "key": "vi|thư viện",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "elephant!",
+    "key": "en|elephant",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "con voi",
+    "key": "vi|con voi",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "beautiful!",
+    "key": "en|beautiful",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "xinh đẹp",
+    "key": "vi|xinh đẹp",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "mountain!",
+    "key": "en|mountain",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "ngọn núi",
+    "key": "vi|ngọn núi",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "kitchen!",
+    "key": "en|kitchen",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "nhà bếp",
+    "key": "vi|nhà bếp",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "hospital!",
+    "key": "en|hospital",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bệnh viện",
+    "key": "vi|bệnh viện",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "weather!",
+    "key": "en|weather",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "thời tiết",
+    "key": "vi|thời tiết",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "breakfast!",
+    "key": "en|breakfast",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bữa sáng",
+    "key": "vi|bữa sáng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "holiday!",
+    "key": "en|holiday",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "kỳ nghỉ",
+    "key": "vi|kỳ nghỉ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "neighbor!",
+    "key": "en|neighbor",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hàng xóm",
+    "key": "vi|hàng xóm",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "dangerous!",
+    "key": "en|dangerous",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "nguy hiểm",
+    "key": "vi|nguy hiểm",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "important!",
+    "key": "en|important",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "quan trọng",
+    "key": "vi|quan trọng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "adventure!",
+    "key": "en|adventure",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cuộc phiêu lưu",
+    "key": "vi|cuộc phiêu lưu",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "knowledge!",
+    "key": "en|knowledge",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "kiến thức",
+    "key": "vi|kiến thức",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "vegetable!",
+    "key": "en|vegetable",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "rau củ",
+    "key": "vi|rau củ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "strange!",
+    "key": "en|strange",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "kỳ lạ",
+    "key": "vi|kỳ lạ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "science!",
+    "key": "en|science",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "khoa học",
+    "key": "vi|khoa học",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "planet!",
+    "key": "en|planet",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hành tinh",
+    "key": "vi|hành tinh",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "bridge!",
+    "key": "en|bridge",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cây cầu",
+    "key": "vi|cây cầu",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "journey!",
+    "key": "en|journey",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hành trình",
+    "key": "vi|hành trình",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "recycle!",
+    "key": "en|recycle",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "tái chế",
+    "key": "vi|tái chế",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "friendly!",
+    "key": "en|friendly",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "thân thiện",
+    "key": "vi|thân thiện",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "curious!",
+    "key": "en|curious",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "tò mò",
+    "key": "vi|tò mò",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "universe!",
+    "key": "en|universe",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "vũ trụ",
+    "key": "vi|vũ trụ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Teddy Bear!",
+    "key": "en|teddy bear",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Gấu bông chào bé",
+    "key": "vi|gấu bông chào bé",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Welcome gift",
+    "key": "en|welcome gift",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Quà tặng làm quen",
+    "key": "vi|quà tặng làm quen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Rising Star!",
+    "key": "en|rising star",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Ngôi sao đầu tiên",
+    "key": "vi|ngôi sao đầu tiên",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish your 1st game",
+    "key": "en|finish your 1st game",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành 1 trò chơi bất kỳ",
+    "key": "vi|hoàn thành 1 trò chơi bất kỳ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Sweet Apple!",
+    "key": "en|sweet apple",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Táo đỏ chăm ngoan",
+    "key": "vi|táo đỏ chăm ngoan",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Earn 10 stars",
+    "key": "en|earn 10 stars",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 10 ngôi sao",
+    "key": "vi|đạt 10 ngôi sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Butterfly!",
+    "key": "en|butterfly",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bướm xinh bay cao",
+    "key": "vi|bướm xinh bay cao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Earn 25 stars",
+    "key": "en|earn 25 stars",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 25 ngôi sao",
+    "key": "vi|đạt 25 ngôi sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Rainbow!",
+    "key": "en|rainbow",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cầu vồng rực rỡ",
+    "key": "vi|cầu vồng rực rỡ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Earn 50 stars",
+    "key": "en|earn 50 stars",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 50 ngôi sao",
+    "key": "vi|đạt 50 ngôi sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Space Rocket!",
+    "key": "en|space rocket",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Tên lửa siêu sao",
+    "key": "vi|tên lửa siêu sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Earn 100 stars",
+    "key": "en|earn 100 stars",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 100 ngôi sao",
+    "key": "vi|đạt 100 ngôi sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Golden Crown!",
+    "key": "en|golden crown",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Vương miện học giỏi",
+    "key": "vi|vương miện học giỏi",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Earn 200 stars",
+    "key": "en|earn 200 stars",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 200 ngôi sao",
+    "key": "vi|đạt 200 ngôi sao",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Perfect Score!",
+    "key": "en|perfect score",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Điểm tuyệt đối",
+    "key": "vi|điểm tuyệt đối",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Get 3 stars in a game",
+    "key": "en|get 3 stars in a game",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 3 sao hoàn hảo trong 1 ván",
+    "key": "vi|đạt 3 sao hoàn hảo trong 1 ván",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Champion Trophy!",
+    "key": "en|champion trophy",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cúp vô địch",
+    "key": "vi|cúp vô địch",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Get 3 stars in 5 games",
+    "key": "en|get 3 stars in 5 games",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Đạt 3 sao ở 5 trò chơi khác nhau",
+    "key": "vi|đạt 3 sao ở 5 trò chơi khác nhau",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Explorer!",
+    "key": "en|explorer",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Nhà thám hiểm nhí",
+    "key": "vi|nhà thám hiểm nhí",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Try 3 different games",
+    "key": "en|try 3 different games",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Thử 3 trò chơi khác nhau",
+    "key": "vi|thử 3 trò chơi khác nhau",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Adventurer!",
+    "key": "en|adventurer",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Chinh phục bản đồ",
+    "key": "vi|chinh phục bản đồ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Try 8 different games",
+    "key": "en|try 8 different games",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Thử 8 trò chơi khác nhau",
+    "key": "vi|thử 8 trò chơi khác nhau",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Alphabet Friend!",
+    "key": "en|alphabet friend",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bạn của chữ cái",
+    "key": "vi|bạn của chữ cái",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Play Learn or Find ABCs",
+    "key": "en|play learn or find abcs",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Học chữ hoặc Tìm chữ cái",
+    "key": "vi|hoàn thành học chữ hoặc tìm chữ cái",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Picnic Basket!",
+    "key": "en|picnic basket",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Chuyên gia picnic",
+    "key": "vi|chuyên gia picnic",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish Bear’s Picnic",
+    "key": "en|finish bear’s picnic",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Gấu đi picnic",
+    "key": "vi|hoàn thành gấu đi picnic",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Little Artist!",
+    "key": "en|little artist",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Họa sĩ nhí",
+    "key": "vi|họa sĩ nhí",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Play Colors or Shapes",
+    "key": "en|play colors or shapes",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Màu sắc hoặc Hình dạng",
+    "key": "vi|hoàn thành màu sắc hoặc hình dạng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Wise Owl!",
+    "key": "en|wise owl",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Cú mèo siêu trí nhớ",
+    "key": "vi|cú mèo siêu trí nhớ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish Memory Match",
+    "key": "en|finish memory match",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Lật thẻ trí nhớ",
+    "key": "vi|hoàn thành lật thẻ trí nhớ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Spelling Bee!",
+    "key": "en|spelling bee",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Ong chăm đánh vần",
+    "key": "vi|ong chăm đánh vần",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish a Spelling game",
+    "key": "en|finish a spelling game",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Ghép chữ",
+    "key": "vi|hoàn thành ghép chữ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Math Wizard!",
+    "key": "en|math wizard",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Phù thủy toán học",
+    "key": "vi|phù thủy toán học",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish any Math game",
+    "key": "en|finish any math game",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành 1 trò Toán học",
+    "key": "vi|hoàn thành 1 trò toán học",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Word Master!",
+    "key": "en|word master",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Kho từ vựng",
+    "key": "vi|kho từ vựng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish a Vocabulary game",
+    "key": "en|finish a vocabulary game",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành trò Từ vựng",
+    "key": "vi|hoàn thành trò từ vựng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "3-Day Streak!",
+    "key": "en|3-day streak",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Chăm học 3 ngày liền",
+    "key": "vi|chăm học 3 ngày liền",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Play 3 days in a row",
+    "key": "en|play 3 days in a row",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Học 3 ngày liên tiếp",
+    "key": "vi|học 3 ngày liên tiếp",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Animal Friend!",
+    "key": "en|animal friend",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bạn nhỏ của thú cưng",
+    "key": "vi|bạn nhỏ của thú cưng",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Meet or Find Animals (Ages 1–2)",
+    "key": "en|meet or find animals (ages 1–2)",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Chơi Làm quen hoặc Tìm con vật (1–2 tuổi)",
+    "key": "vi|chơi làm quen hoặc tìm con vật (1–2 tuổi)",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Sound Detective!",
+    "key": "en|sound detective",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Tai thính nghe tiếng kêu",
+    "key": "vi|tai thính nghe tiếng kêu",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish Who Says That?",
+    "key": "en|finish who says that?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Con nào kêu thế nhỉ?",
+    "key": "vi|hoàn thành con nào kêu thế nhỉ?",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Lotus Learner!",
+    "key": "en|lotus learner",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Bé yêu Tiếng Việt",
+    "key": "vi|bé yêu tiếng việt",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Play Vietnamese Letters",
+    "key": "en|play vietnamese letters",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Chơi 29 Chữ cái hoặc Tìm chữ Việt",
+    "key": "vi|chơi 29 chữ cái hoặc tìm chữ việt",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Phonics Scholar!",
+    "key": "en|phonics scholar",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Trạng nguyên ghép vần",
+    "key": "vi|trạng nguyên ghép vần",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Finish Syllables or Tones",
+    "key": "en|finish syllables or tones",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành Tập ghép vần hoặc Luyện dấu thanh",
+    "key": "vi|hoàn thành tập ghép vần hoặc luyện dấu thanh",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Magic Unicorn!",
+    "key": "en|magic unicorn",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Kỳ lân diệu kỳ",
+    "key": "vi|kỳ lân diệu kỳ",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "Complete 15 total games",
+    "key": "en|complete 15 total games",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "Hoàn thành tổng cộng 15 ván chơi",
+    "key": "vi|hoàn thành tổng cộng 15 ván chơi",
+    "expressive": false
+  },
+  {
+    "lang": "en",
     "text": "Hooray!",
     "key": "en|hooray",
     "expressive": false
