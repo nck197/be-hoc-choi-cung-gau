@@ -34,8 +34,8 @@ function walk(dir, base = '') {
 }
 
 const filesToCache = ['./', ...walk(outDir)];
-const cacheVersion = `behocchoi-app-v4-${Date.now().toString(36)}`;
-const audioCacheName = 'behocchoi-audio-v4';
+const cacheVersion = `behocchoi-app-v5-${Date.now().toString(36)}`;
+const audioCacheName = 'behocchoi-audio-v5';
 
 const swCode = `// Service Worker offline-first tối ưu cho iPhone, iPad & máy tính bảng Android (v3)
 // - Bỏ qua mọi request có header Range để không bao giờ phá vỡ HTTP 206 Partial Content của <audio> Safari iPadOS

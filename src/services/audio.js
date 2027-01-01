@@ -1147,6 +1147,99 @@ export function speakSingle(text, lang = 'en-US') {
   }
 }
 
+const VI_UNITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+const VI_TEENS = [
+  'mười', 'mười một', 'mười hai', 'mười ba', 'mười bốn', 'mười lăm',
+  'mười sáu', 'mười bảy', 'mười tám', 'mười chín'
+];
+const VI_TENS = ['', '', 'hai mươi', 'ba mươi', 'bốn mươi', 'năm mươi', 'sáu mươi', 'bảy mươi', 'tám mươi', 'chín mươi'];
+
+const EN_UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const EN_TEENS = [
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+  'sixteen', 'seventeen', 'eighteen', 'nineteen'
+];
+const EN_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+// Chuyển mọi số nguyên 0..999 thành chuỗi các mảnh MP3 thu sẵn tự nhiên (100% không cần TTS hệ thống!)
+export function numberToSpeech(n, lang = 'vi-VN', trailingPauseMs = undefined) {
+  const num = Math.round(Number(n));
+  if (!Number.isFinite(num) || num < 0 || num > 999) {
+    return [[String(n), lang, trailingPauseMs]];
+  }
+  const isVi = lang.startsWith('vi');
+  const tokens = [];
+
+  if (isVi) {
+    if (num < 10) {
+      tokens.push(VI_UNITS[num]);
+    } else if (num < 20) {
+      tokens.push(VI_TEENS[num - 10]);
+    } else if (num < 100) {
+      const t = Math.floor(num / 10);
+      const u = num % 10;
+      tokens.push(VI_TENS[t]);
+      if (u === 1) tokens.push('mốt');
+      else if (u === 5) tokens.push('lăm');
+      else if (u > 0) tokens.push(VI_UNITS[u]);
+    } else {
+      const h = Math.floor(num / 100);
+      const rem = num % 100;
+      if (h === 1) tokens.push('một trăm');
+      else {
+        tokens.push(VI_UNITS[h]);
+        tokens.push('trăm');
+      }
+      if (rem > 0 && rem < 10) {
+        tokens.push('lẻ');
+        tokens.push(VI_UNITS[rem]);
+      } else if (rem >= 10 && rem < 20) {
+        tokens.push(VI_TEENS[rem - 10]);
+      } else if (rem >= 20) {
+        const t = Math.floor(rem / 10);
+        const u = rem % 10;
+        tokens.push(VI_TENS[t]);
+        if (u === 1) tokens.push('mốt');
+        else if (u === 5) tokens.push('lăm');
+        else if (u > 0) tokens.push(VI_UNITS[u]);
+      }
+    }
+  } else {
+    if (num < 10) {
+      tokens.push(EN_UNITS[num]);
+    } else if (num < 20) {
+      tokens.push(EN_TEENS[num - 10]);
+    } else if (num < 100) {
+      const t = Math.floor(num / 10);
+      const u = num % 10;
+      tokens.push(EN_TENS[t]);
+      if (u > 0) tokens.push(EN_UNITS[u]);
+    } else {
+      const h = Math.floor(num / 100);
+      const rem = num % 100;
+      if (h === 1) tokens.push('one hundred');
+      else {
+        tokens.push(EN_UNITS[h]);
+        tokens.push('hundred');
+      }
+      if (rem > 0 && rem < 10) tokens.push(EN_UNITS[rem]);
+      else if (rem >= 10 && rem < 20) tokens.push(EN_TEENS[rem - 10]);
+      else if (rem >= 20) {
+        const t = Math.floor(rem / 10);
+        const u = rem % 10;
+        tokens.push(EN_TENS[t]);
+        if (u > 0) tokens.push(EN_UNITS[u]);
+      }
+    }
+  }
+
+  return tokens.map((tok, idx) => [
+    tok,
+    lang,
+    idx < tokens.length - 1 ? 30 : trailingPauseMs
+  ]);
+}
+
 export function speakSeq(items, onComplete) {
   const my = ++speechToken;
   pendingReplayItems = null;
@@ -1165,7 +1258,7 @@ export function speakSeq(items, onComplete) {
     const { pauseMs } = getSpeedProfile();
     for (let i = 0; i < items.length; i++) {
       if (my !== speechToken) return;
-      const [text, lang] = items[i];
+      const [text, lang, customPause] = items[i];
       const status = await speakOnce(text, lang, my);
       if (my !== speechToken) return;
       if (status === 'blocked') {
@@ -1177,7 +1270,8 @@ export function speakSeq(items, onComplete) {
         break;
       }
       if (i < items.length - 1) {
-        await waitMs(lang === 'sfx' ? 220 : pauseMs, my);
+        const gap = typeof customPause === 'number' ? customPause : (lang === 'sfx' ? 220 : pauseMs);
+        await waitMs(gap, my);
       }
     }
     if (my === speechToken && typeof onComplete === 'function') {

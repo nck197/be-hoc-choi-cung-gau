@@ -4356,6 +4356,390 @@
     "expressive": false
   },
   {
+    "lang": "vi",
+    "text": "không",
+    "key": "vi|không",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "một",
+    "key": "vi|một",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hai",
+    "key": "vi|hai",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "ba",
+    "key": "vi|ba",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bốn",
+    "key": "vi|bốn",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "năm",
+    "key": "vi|năm",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "sáu",
+    "key": "vi|sáu",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bảy",
+    "key": "vi|bảy",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "tám",
+    "key": "vi|tám",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "chín",
+    "key": "vi|chín",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười",
+    "key": "vi|mười",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười một",
+    "key": "vi|mười một",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười hai",
+    "key": "vi|mười hai",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười ba",
+    "key": "vi|mười ba",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười bốn",
+    "key": "vi|mười bốn",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười lăm",
+    "key": "vi|mười lăm",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười sáu",
+    "key": "vi|mười sáu",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười bảy",
+    "key": "vi|mười bảy",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười tám",
+    "key": "vi|mười tám",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mười chín",
+    "key": "vi|mười chín",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "hai mươi",
+    "key": "vi|hai mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "ba mươi",
+    "key": "vi|ba mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bốn mươi",
+    "key": "vi|bốn mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "năm mươi",
+    "key": "vi|năm mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "sáu mươi",
+    "key": "vi|sáu mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bảy mươi",
+    "key": "vi|bảy mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "tám mươi",
+    "key": "vi|tám mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "chín mươi",
+    "key": "vi|chín mươi",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "một trăm",
+    "key": "vi|một trăm",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "trăm",
+    "key": "vi|trăm",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "lẻ",
+    "key": "vi|lẻ",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mốt",
+    "key": "vi|mốt",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "lăm",
+    "key": "vi|lăm",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "cộng",
+    "key": "vi|cộng",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "trừ",
+    "key": "vi|trừ",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "nhân",
+    "key": "vi|nhân",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "chia",
+    "key": "vi|chia",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "bằng mấy?",
+    "key": "vi|bằng mấy?",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "mở ngoặc",
+    "key": "vi|mở ngoặc",
+    "expressive": false
+  },
+  {
+    "lang": "vi",
+    "text": "đóng ngoặc",
+    "key": "vi|đóng ngoặc",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "eleven",
+    "key": "en|eleven",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "twelve",
+    "key": "en|twelve",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "thirteen",
+    "key": "en|thirteen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "fourteen",
+    "key": "en|fourteen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "fifteen",
+    "key": "en|fifteen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "sixteen",
+    "key": "en|sixteen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "seventeen",
+    "key": "en|seventeen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "eighteen",
+    "key": "en|eighteen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "nineteen",
+    "key": "en|nineteen",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "twenty",
+    "key": "en|twenty",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "thirty",
+    "key": "en|thirty",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "forty",
+    "key": "en|forty",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "fifty",
+    "key": "en|fifty",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "sixty",
+    "key": "en|sixty",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "seventy",
+    "key": "en|seventy",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "eighty",
+    "key": "en|eighty",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "ninety",
+    "key": "en|ninety",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "hundred",
+    "key": "en|hundred",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "one hundred",
+    "key": "en|one hundred",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "What is",
+    "key": "en|what is",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "plus",
+    "key": "en|plus",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "minus",
+    "key": "en|minus",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "times",
+    "key": "en|times",
+    "expressive": false
+  },
+  {
+    "lang": "en",
+    "text": "divided by",
+    "key": "en|divided by",
+    "expressive": false
+  },
+  {
     "lang": "en",
     "text": "Hooray!",
     "key": "en|hooray",

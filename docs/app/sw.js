@@ -1,16 +1,16 @@
 // Service Worker offline-first tối ưu cho iPhone, iPad & máy tính bảng Android (v3)
 // - Bỏ qua mọi request có header Range để không bao giờ phá vỡ HTTP 206 Partial Content của <audio> Safari iPadOS
 // - Cache riêng tệp MP3 (fetch thường từ Web Audio API) vào AUDIO_CACHE, không bao giờ trả index.html thay cho MP3
-const CACHE = "behocchoi-app-v4-myble8o5";
-const AUDIO_CACHE = "behocchoi-audio-v4";
+const CACHE = "behocchoi-app-v5-myc9yuu9";
+const AUDIO_CACHE = "behocchoi-audio-v5";
 const ASSETS = [
   "./",
-  "./assets/index-B-NcypbZ.js",
   "./assets/index-BfZ--t2V.css",
-  "./assets/web-CZS8bYCy.js",
-  "./assets/web-D8QetgK-.js",
-  "./assets/web-DPLmM5JU.js",
-  "./assets/web-XhfBdTKy.js",
+  "./assets/index-BjeYHKLa.js",
+  "./assets/web-BBke3Xla.js",
+  "./assets/web-Cb6hocdY.js",
+  "./assets/web-CXtoFBEl.js",
+  "./assets/web-DUwYG7vr.js",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

@@ -43,12 +43,27 @@ function buildTraceItems(mode) {
     titleEn: `${x.c} for ${x.en}`,
     emoji: x.e,
     special: false,
-    speech: () =>
-      filterSpeech([
+    speech: () => {
+      const lang = getLang();
+      // Chữ cái ABC: luôn đọc tên chữ cái tiếng Anh (A..Z) kể cả ở chế độ Tiếng Việt!
+      if (lang === 'en') {
+        return [
+          [`${x.c}!`, 'en-US'],
+          [x.fx, 'en-US']
+        ];
+      }
+      if (lang === 'vi') {
+        return [
+          [`${x.c}!`, 'en-US'],
+          [x.vi, 'vi-VN']
+        ];
+      }
+      return [
         [`${x.c}!`, 'en-US'],
         [x.fx, 'en-US'],
         [x.vi, 'vi-VN']
-      ])
+      ];
+    }
   }));
 }
 

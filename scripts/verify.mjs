@@ -205,7 +205,7 @@ check(
     audioSrc.includes('fetchMp3ArrayBuffer') &&
     audioSrc.includes('clampSpeed')
 );
-const { clampSpeed, clampAutoDelay, getSpeedProfile } = await import('../src/services/audio.js');
+const { clampSpeed, clampAutoDelay, getSpeedProfile, numberToSpeech, lookupAudioUrl } = await import('../src/services/audio.js');
 store.updateSettings({ speechSpeedMode: 'custom', customSpeed: 0.75, autoPlayDelayMs: 2250 });
 const spCustom = getSpeedProfile();
 check(
@@ -218,6 +218,18 @@ check(
     spCustom.autoPlayDelayMs === 2250
 );
 store.updateSettings({ speechSpeedMode: 'auto', customSpeed: 1.0, autoPlayDelayMs: 1300 });
+let allNumsCovered = true;
+for (let n = 0; n <= 200; n++) {
+  for (const l of ['vi-VN', 'en-US']) {
+    for (const [tok, tl] of numberToSpeech(n, l)) {
+      if (!lookupAudioUrl(tok, tl)) allNumsCovered = false;
+    }
+  }
+}
+const mathOpsOk = ['cộng', 'trừ', 'nhân', 'chia', 'bằng mấy?', 'mở ngoặc', 'đóng ngoặc'].every((s) =>
+  Boolean(lookupAudioUrl(s, 'vi-VN'))
+) && ['What is', 'plus', 'minus', 'times', 'divided by'].every((s) => Boolean(lookupAudioUrl(s, 'en-US')));
+check('100% số từ 0–200 & mọi phép toán (+, −, ×, ÷) đều có đủ mảnh MP3 thu sẵn VI & EN', allNumsCovered && mathOpsOk);
 check(
   'Service Worker PWA bỏ qua HTTP Range request (chống mất tiếng Safari iPadOS) & cache riêng MP3 không trả nhầm index.html',
   pwaSw.includes("req.headers.has('range')") &&

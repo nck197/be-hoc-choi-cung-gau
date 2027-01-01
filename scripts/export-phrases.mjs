@@ -139,6 +139,21 @@ for (const s of STICKERS) {
   add('vi', s.rule);
 }
 
+// 9e. 100% bộ số (0–999 ghép linh hoạt) & phép toán (+, −, ×, ÷) cho Toán cộng trừ, Toán vui, Toán nhanh & Quy luật số
+[
+  'không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười',
+  'mười một', 'mười hai', 'mười ba', 'mười bốn', 'mười lăm', 'mười sáu', 'mười bảy', 'mười tám', 'mười chín',
+  'hai mươi', 'ba mươi', 'bốn mươi', 'năm mươi', 'sáu mươi', 'bảy mươi', 'tám mươi', 'chín mươi',
+  'một trăm', 'trăm', 'lẻ', 'mốt', 'lăm',
+  'cộng', 'trừ', 'nhân', 'chia', 'bằng mấy?', 'mở ngoặc', 'đóng ngoặc'
+].forEach((s) => add('vi', s));
+
+[
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen',
+  'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred', 'one hundred',
+  'What is', 'plus', 'minus', 'times', 'divided by'
+].forEach((s) => add('en', s));
+
 // 10. Toàn bộ lời khen & lời hướng dẫn cốt lõi
 for (const [en, vi] of CHEERS) {
   add('en', en);

@@ -15,7 +15,7 @@ import { ANIMALS } from '../data/animals.js';
 import { ANIMAL_SVGS } from '../components/animalArt.js';
 import { getLang, t, formatSay, filterSpeech } from '../data/i18n.js';
 import { store } from '../services/storage.js';
-import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech, getSpeedProfile } from '../services/audio.js';
+import { sfx, animalSfx, speakSeq, speakSingle, stopSpeech, getSpeedProfile, numberToSpeech } from '../services/audio.js';
 import { hapticTap, hapticSuccess, hapticError } from '../services/haptics.js';
 import { renderBear, animateBear } from '../components/bear.js';
 import { createTopicDeckGames } from './topicGames.js';
@@ -1121,6 +1121,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           opts: m.opts,
           answerIndex: m.answerIndex,
           txt: true,
+          nm: mapOf(VOCAB_BASIC, (x) => (lang === 'vi' ? cap(x.vi) : x.en), (x) => `${x.en}!`),
+          nmVi: mapOf(VOCAB_BASIC, (x) => (lang === 'vi' ? cap(x.vi) : x.en), (x) => x.vi),
           win: [
             [`${tItem.en}!`, 'en-US'],
             [tItem.vi, 'vi-VN']
@@ -1132,22 +1134,52 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
     });
   }
 
-  function mathRound(preHtml, txt, spokenVi, spokenEn, ans) {
+  // Tạo chuỗi đọc phép toán 100% từ MP3 thu sẵn (không phụ thuộc TTS hệ thống trên máy tính bảng!)
+  function buildBinaryMathSay(a, opVi, opEn, b) {
+    return [
+      ['What is', 'en-US', 45],
+      ...numberToSpeech(a, 'en-US', 45),
+      [opEn, 'en-US', 45],
+      ...numberToSpeech(b, 'en-US'),
+      ...numberToSpeech(a, 'vi-VN', 45),
+      [opVi, 'vi-VN', 45],
+      ...numberToSpeech(b, 'vi-VN', 45),
+      ['bằng mấy?', 'vi-VN']
+    ];
+  }
+
+  function buildParenMathSay(a, b, c) {
+    return [
+      ['What is', 'en-US', 45],
+      ...numberToSpeech(a, 'en-US', 40),
+      ['plus', 'en-US', 40],
+      ...numberToSpeech(b, 'en-US', 160),
+      ['times', 'en-US', 45],
+      ...numberToSpeech(c, 'en-US'),
+      ['mở ngoặc', 'vi-VN', 45],
+      ...numberToSpeech(a, 'vi-VN', 40),
+      ['cộng', 'vi-VN', 40],
+      ...numberToSpeech(b, 'vi-VN', 45),
+      ['đóng ngoặc', 'vi-VN', 90],
+      ['nhân', 'vi-VN', 45],
+      ...numberToSpeech(c, 'vi-VN', 45),
+      ['bằng mấy?', 'vi-VN']
+    ];
+  }
+
+  function mathRound(preHtml, txt, sayPairs, ans) {
     const m = makeNumChoices(ans, { min: 0 });
     return {
       vis: `${preHtml ? `<div class="math-vis">${preHtml}</div>` : ''}<div class="bigt">${txt} = ?</div>`,
       en: 'Calculate!',
       vi: 'Bằng mấy nhỉ?',
-      say: [
-        [`What is ${spokenEn}?`, 'en-US'],
-        [`${spokenVi} bằng mấy?`, 'vi-VN']
-      ],
+      say: sayPairs,
       opts: m.opts,
       answerIndex: m.answerIndex,
       num: true,
       win: [
-        [String(ans), 'en-US'],
-        [String(ans), 'vi-VN']
+        ...numberToSpeech(ans, 'en-US'),
+        ...numberToSpeech(ans, 'vi-VN')
       ],
       we: `${txt} = ${ans}`,
       wv: `${txt} = ${ans}`
@@ -1170,8 +1202,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           return mathRound(
             `${e.repeat(a)} <span class="op">+</span> ${e.repeat(b)}`,
             `${a} + ${b}`,
-            `${a} cộng ${b}`,
-            `${a} plus ${b}`,
+            buildBinaryMathSay(a, 'cộng', 'plus', b),
             a + b
           );
         }
@@ -1179,7 +1210,7 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         const b = 1 + rnd(a - 1);
         const keepHtml = e.repeat(a - b);
         const crossHtml = Array.from({ length: b }, () => `<span class="crossed">${e}</span>`).join('');
-        return mathRound(`${keepHtml}${crossHtml}`, `${a} − ${b}`, `${a} trừ ${b}`, `${a} minus ${b}`, a - b);
+        return mathRound(`${keepHtml}${crossHtml}`, `${a} − ${b}`, buildBinaryMathSay(a, 'trừ', 'minus', b), a - b);
       }
     });
   }
@@ -1198,16 +1229,16 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         if (type === 0) {
           const a = 10 + rnd(41);
           const b = 10 + rnd(90 - a);
-          return mathRound('', `${a} + ${b}`, `${a} cộng ${b}`, `${a} plus ${b}`, a + b);
+          return mathRound('', `${a} + ${b}`, buildBinaryMathSay(a, 'cộng', 'plus', b), a + b);
         }
         if (type === 1) {
           const a = 30 + rnd(70);
           const b = 10 + rnd(a - 19);
-          return mathRound('', `${a} − ${b}`, `${a} trừ ${b}`, `${a} minus ${b}`, a - b);
+          return mathRound('', `${a} − ${b}`, buildBinaryMathSay(a, 'trừ', 'minus', b), a - b);
         }
         const a = 2 + rnd(9);
         const b = 2 + rnd(9);
-        return mathRound('', `${a} × ${b}`, `${a} nhân ${b}`, `${a} times ${b}`, a * b);
+        return mathRound('', `${a} × ${b}`, buildBinaryMathSay(a, 'nhân', 'times', b), a * b);
       }
     });
   }
@@ -1226,24 +1257,18 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
         if (type === 0) {
           const a = 6 + rnd(7);
           const b = 6 + rnd(7);
-          return mathRound('', `${a} × ${b}`, `${a} nhân ${b}`, `${a} times ${b}`, a * b);
+          return mathRound('', `${a} × ${b}`, buildBinaryMathSay(a, 'nhân', 'times', b), a * b);
         }
         if (type === 1) {
           const b = 2 + rnd(11);
           const c = 2 + rnd(11);
           const a = b * c;
-          return mathRound('', `${a} ÷ ${b}`, `${a} chia ${b}`, `${a} divided by ${b}`, c);
+          return mathRound('', `${a} ÷ ${b}`, buildBinaryMathSay(a, 'chia', 'divided by', b), c);
         }
         const a = 1 + rnd(9);
         const b = 1 + rnd(9);
         const c = 2 + rnd(8);
-        return mathRound(
-          '',
-          `(${a} + ${b}) × ${c}`,
-          `mở ngoặc ${a} cộng ${b}, đóng ngoặc, nhân ${c}`,
-          `${a} plus ${b}, times ${c}`,
-          (a + b) * c
-        );
+        return mathRound('', `(${a} + ${b}) × ${c}`, buildParenMathSay(a, b, c), (a + b) * c);
       }
     });
   }
@@ -1288,8 +1313,8 @@ export function createGames({ viewEl, onMenu, onCelebrate, onToast, getAgeId }) 
           answerIndex: m.answerIndex,
           num: true,
           win: [
-            [String(s[4]), 'en-US'],
-            [String(s[4]), 'vi-VN']
+            ...numberToSpeech(s[4], 'en-US'),
+            ...numberToSpeech(s[4], 'vi-VN')
           ],
           we: `Next is ${s[4]}!`,
           wv: `Số tiếp theo là ${s[4]}`
